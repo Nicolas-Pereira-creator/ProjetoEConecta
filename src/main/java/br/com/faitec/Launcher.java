@@ -1,4 +1,4 @@
-package br.com.faitec.econecta;
+package com.example.econecta;
 
 import javafx.application.Application;
 
