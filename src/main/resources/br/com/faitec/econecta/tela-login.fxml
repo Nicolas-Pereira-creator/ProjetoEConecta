@@ -7,6 +7,9 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Background?>
+<?import javafx.scene.layout.BackgroundImage?>
+<?import javafx.scene.layout.BackgroundSize?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
@@ -16,7 +19,19 @@
 
 <?import javafx.scene.text.Text?>
 
-<GridPane hgap="36" prefHeight="580" prefWidth="1000" style="-fx-font-family: &quot;Segoe UI&quot;; -fx-font-size: 14px; -fx-padding: 26 28 26 36; -fx-background-image: url(&quot;/assets/fundo_tela_login.jpeg&quot;); -fx-background-size: stretch; -fx-background-position: center; -fx-background-repeat: no-repeat;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaLogin">
+<GridPane hgap="36" prefHeight="580" prefWidth="1000" style="-fx-font-family: &quot;Segoe UI&quot;; -fx-font-size: 14px; -fx-padding: 26 28 26 36;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaLogin">
+    <background>
+        <Background>
+            <images>
+                <BackgroundImage repeatX="NO_REPEAT" repeatY="NO_REPEAT">
+                    <image><Image url="@../../../../assets/fundo_tela_login.jpeg" /></image>
+                    <size>
+                        <BackgroundSize width="1" height="1" widthAsPercentage="true" heightAsPercentage="true" contain="false" cover="false" />
+                    </size>
+                </BackgroundImage>
+            </images>
+        </Background>
+    </background>
     <columnConstraints>
         <ColumnConstraints hgrow="ALWAYS" percentWidth="48" />
         <ColumnConstraints hgrow="ALWAYS" percentWidth="52" />
