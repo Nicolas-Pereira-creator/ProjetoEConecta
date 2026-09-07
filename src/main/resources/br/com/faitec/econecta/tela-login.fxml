@@ -19,22 +19,36 @@
     </columnConstraints>
     <rowConstraints><RowConstraints percentHeight="100" vgrow="ALWAYS" /></rowConstraints>
     <VBox alignment="CENTER" spacing="24" GridPane.columnIndex="0">
-        <VBox alignment="CENTER"><HBox alignment="CENTER" />
+        <VBox alignment="CENTER"><HBox alignment="CENTER"><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #000000;" text="Eco" /><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #000000;" text="necta" /></HBox>
+            <Label style="-fx-font-size: 16px; -fx-padding: 2 0 0 0; -fx-text-fill: #141414;" text="Conectando pessoas&#10;a um futuro melhor" textAlignment="CENTER" />
+        </VBox>
+        <VBox alignment="CENTER_LEFT" maxWidth="460" spacing="18" style="-fx-padding: 28 16; -fx-background-color: rgba(255,255,255,0.65); -fx-background-radius: 20; -fx-border-color: #0099ff; -fx-border-width: 2; -fx-border-radius: 20;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+    <VBox><Label style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #141414;" text="Sustentabilidade" /><Label style="-fx-font-size: 14px; -fx-text-fill: #141414;" text="Pequenas ações, grandes mudanças." wrapText="true" /></VBox>
+</HBox>
+<HBox alignment="CENTER_LEFT" spacing="10">
+    <StackPane minWidth="34" prefWidth="34.0" />
+    <VBox>
+               <Label style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #141414;" text="Conexão" />
+               <Label style="-fx-font-size: 14px; -fx-text-fill: #141414;" text="Pessoas que fazem a diferença." wrapText="true" /></VBox>
+</HBox>
+<HBox alignment="CENTER_LEFT" spacing="10">
+    <StackPane minWidth="34" prefWidth="34" />
+    <VBox><Label style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #141414;" text="Impacto" /><Label style="-fx-font-size: 14px; -fx-text-fill: #141414;" text="Um futuro mais consciente, juntos." wrapText="true" /></VBox>
+</HBox>
         </VBox>
     </VBox>
     <VBox alignment="CENTER" fillWidth="true" spacing="24" style="-fx-padding: 30; -fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #858585; -fx-border-width: 1; -fx-border-radius: 20;" GridPane.columnIndex="1">
-        <VBox alignment="CENTER"><HBox alignment="CENTER"><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #21952e;" text="Eco" /><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #008bfa;" text="necta" /></HBox>
+        <VBox alignment="CENTER"><HBox alignment="CENTER"><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #000000;" text="Eco" /><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #000000;" text="necta" /></HBox>
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #141414;" text="Bem-vindo(a)!" />
+            <Label style="-fx-font-size: 13px; -fx-text-fill: #141414;" text="Faça login para continuar" />
         </VBox>
         <VBox maxWidth="330" spacing="28">
             <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 12; -fx-background-color: white; -fx-border-color: #b5b5b5; -fx-border-radius: 2; -fx-background-radius: 2; -fx-min-height: 52;">
                 <TextField fx:id="campoUsuario" accessibleText="Usuário" promptText="Usuário" style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 5 0; -fx-prompt-text-fill: #333333; -fx-text-fill: #141414; -fx-pref-width: 150;" HBox.hgrow="ALWAYS" />
             </HBox>
             <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 12; -fx-background-color: white; -fx-border-color: #b5b5b5; -fx-border-radius: 2; -fx-background-radius: 2; -fx-min-height: 52;">
-                <StackPane minWidth="32" prefWidth="32">
-               <children>
-                      <PasswordField fx:id="campoSenha" accessibleText="Senha" prefHeight="28.0" prefWidth="73.0" promptText="Senha" style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 5 0; -fx-prompt-text-fill: #333333; -fx-text-fill: #141414; -fx-pref-width: 150;" />
-               </children>
-                </StackPane>
+                <PasswordField fx:id="campoSenha" accessibleText="Senha" promptText="Senha" style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 5 0; -fx-prompt-text-fill: #333333; -fx-text-fill: #141414; -fx-pref-width: 150;" HBox.hgrow="ALWAYS" />
             </HBox>
          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Esqueceu senha" />
          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Cadastre-se" />
