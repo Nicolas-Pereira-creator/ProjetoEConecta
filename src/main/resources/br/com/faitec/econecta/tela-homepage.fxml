@@ -57,7 +57,7 @@
       </VBox>
 
       <HBox layoutX="297.0" layoutY="120.0" spacing="18.0">
-         <Pane prefHeight="90.0" prefWidth="492.0" style="-fx-background-color: #cffff0; -fx-background-radius: 9; -fx-border-color: #38bdf8; -fx-border-radius: 9;">
+         <Pane onMouseClicked="#onDoarClick" prefHeight="90.0" prefWidth="492.0" style="-fx-background-color: #cffff0; -fx-background-radius: 9; -fx-border-color: #38bdf8; -fx-border-radius: 9; -fx-cursor: hand;">
             <children>
                <Pane layoutX="24.0" layoutY="16.0" prefHeight="58.0" prefWidth="58.0" style="-fx-background-color: #64b96f; -fx-background-radius: 40;">
                   <children>
@@ -73,7 +73,7 @@
             </children>
          </Pane>
 
-         <Pane prefHeight="90.0" prefWidth="492.0" style="-fx-background-color: #e4f5ff; -fx-background-radius: 9; -fx-border-color: #38bdf8; -fx-border-radius: 9;">
+         <Pane onMouseClicked="#onReceberClick" prefHeight="90.0" prefWidth="492.0" style="-fx-background-color: #e4f5ff; -fx-background-radius: 9; -fx-border-color: #38bdf8; -fx-border-radius: 9; -fx-cursor: hand;">
             <children>
                <Pane layoutX="24.0" layoutY="16.0" prefHeight="58.0" prefWidth="58.0" style="-fx-background-color: #0076d9; -fx-background-radius: 40;">
                   <children>

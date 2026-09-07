@@ -1,9 +1,12 @@
 package br.com.faitec.econecta.controladorTela;
 
+import br.com.faitec.econecta.controlador.ControladorDeCena;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
+
+import java.io.IOException;
 
 public class ControladorTelaHomePage {
     public static final String FXML_PATH = "tela-homepage.fxml";
@@ -45,13 +48,15 @@ public class ControladorTelaHomePage {
     }
 
     @FXML
-    private void onDoarClick() {
+    private void onDoarClick() throws IOException {
         selecionarMenu(botaoDoar);
+        ControladorDeCena.trocarCena("tela-cadastro-recurso.fxml");
     }
 
     @FXML
-    private void onReceberClick() {
+    private void onReceberClick() throws IOException {
         selecionarMenu(botaoReceber);
+        ControladorDeCena.trocarCena("tela-principal-RecursosDisponiveis.fxml");
     }
 
     private void selecionarMenu(Button botaoSelecionado) {

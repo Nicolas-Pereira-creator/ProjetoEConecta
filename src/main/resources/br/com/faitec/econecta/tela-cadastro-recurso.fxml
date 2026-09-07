@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Pane prefHeight="600.0" prefWidth="210.0" style="-fx-background-color: #34495e; -fx-background-radius: 0 40 40 0;">
          <children>
@@ -13,7 +13,7 @@
                <children>
                   <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="25.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../assets/user.png" />
+                        <Image url="@../../../../assets/icons/icone_usuario.png" />
                      </image>
                   </ImageView>
                   <Label layoutX="56.0" layoutY="173.0" text="Nome Usuário" textFill="WHITE">
@@ -23,12 +23,12 @@
                </children></Pane>
             <ImageView fitHeight="36.0" fitWidth="43.0" layoutX="5.0" layoutY="550.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../../assets/settings.png" />
+                  <Image url="@../../../../assets/icons/icone_home.png" />
                </image>
             </ImageView>
             <ImageView fitHeight="30.0" fitWidth="29.0" layoutX="9.0" layoutY="512.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../../assets/logout.png" />
+                  <Image url="@../../../../assets/icons/icone_receber.png" />
                </image>
             </ImageView>
          </children></Pane>
@@ -39,7 +39,7 @@
       </Label>
       <ImageView fitHeight="151.0" fitWidth="170.0" layoutX="231.0" layoutY="167.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../assets/camera-slash.png" />
+            <Image url="@../../../../assets/icons/icone_quero_doar.png" />
          </image>
       </ImageView>
       <Label layoutX="382.0" layoutY="167.0" prefHeight="21.0" prefWidth="56.0" text="Descrição:" />
