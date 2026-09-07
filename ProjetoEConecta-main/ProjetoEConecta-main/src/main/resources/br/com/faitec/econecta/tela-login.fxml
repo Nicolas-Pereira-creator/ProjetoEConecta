@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <TextField fx:id="campoUsuario" layoutX="363.0" layoutY="263.0" prefHeight="25.0" prefWidth="301.0" promptText="Informe um usuário" />
+      <Label layoutX="363.0" layoutY="228.0" prefHeight="35.0" prefWidth="134.0" text="Usuário/Empresa">
+         <font>
+            <Font name="System Bold" size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="363.0" layoutY="310.0" text="Senha">
+         <font>
+            <Font name="Arial Bold" size="16.0" />
+         </font>
+      </Label>
+      <PasswordField fx:id="compoSenha" layoutX="363.0" layoutY="340.0" prefHeight="25.0" prefWidth="301.0" promptText="Digite a senha" />
+      <Pane layoutY="-4.0" prefHeight="607.0" prefWidth="210.0" style="-fx-background-color: #34495e; -fx-background-radius: 0 40 40 0;">
+         <children>
+            <ImageView fitHeight="150.0" fitWidth="183.0" layoutX="30.0" layoutY="35.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../../assets/imagem-projeto.png" />
+               </image></ImageView>
+         </children></Pane>
+      <Button layoutX="536.0" layoutY="389.0" mnemonicParsing="false" onAction="#onLoginClick" prefHeight="25.0" prefWidth="128.0" style="-fx-background-color: #3498db;" text="Login" textAlignment="CENTER">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
+      <Button layoutX="366.0" layoutY="389.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="128.0" style="-fx-background-color: #3498db;" text="Cadastrar" textAlignment="CENTER">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
+      <Label layoutX="367.0" layoutY="569.0" prefHeight="17.0" prefWidth="293.0" text="2026 Sistema E-Conecta. Todos os diereitos reservados" />
+      <Label layoutX="397.0" layoutY="103.0" text="Entrar no Sistema">
+         <font>
+            <Font name="System Bold" size="28.0" />
+         </font></Label>
+   </children>
+</AnchorPane>
