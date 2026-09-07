@@ -1,7 +1,7 @@
-package br.com.faitec.econecta.usuarios;
+package br.com.faitec.econecta.cadastros;
 
 import br.com.faitec.econecta.apoio.Identificacao;
-import br.com.faitec.econecta.manipulacaoarquivo.ControladorArquivoIdentificacao;
+import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoIdentificacao;
 
 public abstract class Usuario {
     private int id;
@@ -9,7 +9,7 @@ public abstract class Usuario {
     private String nome;
     private String senha;
 
-    public Usuario(String nome String senha,String tipo){
+    public Usuario(String nome, String senha, String tipo) {
         this.tipo = tipo;
         this.nome = nome;
         this.senha = senha;
