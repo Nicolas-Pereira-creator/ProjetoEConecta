@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+   <children>
+      <Pane prefHeight="600.0" prefWidth="210.0" style="-fx-background-color: #34495e; -fx-background-radius: 0 40 40 0;">
+         <children>
+            <Pane layoutX="5.0" prefHeight="197.0" prefWidth="200.0">
+               <children>
+                  <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="25.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../../assets/user.png" />
+                     </image>
+                  </ImageView>
+                  <Label layoutX="56.0" layoutY="173.0" text="Nome Usuário" textFill="WHITE">
+                     <font>
+                        <Font size="14.0" />
+                     </font></Label>
+               </children></Pane>
+            <ImageView fitHeight="36.0" fitWidth="43.0" layoutX="5.0" layoutY="550.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../../assets/settings.png" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="30.0" fitWidth="29.0" layoutX="9.0" layoutY="512.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../../assets/logout.png" />
+               </image>
+            </ImageView>
+         </children></Pane>
+      <Label layoutX="400.0" layoutY="86.0" text="Cadastro de Novo Recurso">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="151.0" fitWidth="170.0" layoutX="231.0" layoutY="167.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../assets/camera-slash.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="382.0" layoutY="167.0" prefHeight="21.0" prefWidth="56.0" text="Descrição:" />
+      <TextField layoutX="439.0" layoutY="165.0" prefHeight="25.0" prefWidth="261.0" promptText="Descreva sobre o item que esta sendo doado." />
+      <Label layoutX="383.0" layoutY="199.0" text="Categoria:" />
+      <ChoiceBox layoutX="439.0" layoutY="195.0" prefHeight="25.0" prefWidth="196.0" />
+      <Label layoutX="383.0" layoutY="234.0" text="Estado de Conservação: " />
+      <TextField layoutX="512.0" layoutY="230.0" prefHeight="25.0" prefWidth="196.0" />
+      <Label layoutX="245.0" layoutY="318.0" text="Adicionar Foto do Item" />
+      <Label layoutX="383.0" layoutY="266.0" text="Telefone:" />
+      <TextField layoutX="438.0" layoutY="262.0" promptText="(XX)X XXXX-XXXX" />
+   </children>
+</AnchorPane>
