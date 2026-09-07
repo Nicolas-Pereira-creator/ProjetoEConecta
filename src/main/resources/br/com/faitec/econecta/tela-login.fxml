@@ -1,53 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+
 <?import javafx.scene.text.Text?>
 
-<GridPane hgap="36" prefHeight="580" prefWidth="1000" style="-fx-font-family: &quot;Segoe UI&quot;; -fx-font-size: 14px; -fx-padding: 26 28 26 36; -fx-background-image: url(&quot;/assets/fundo_tela_login.png.jpeg&quot;); -fx-background-size: stretch; -fx-background-position: center; -fx-background-repeat: no-repeat;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaLogin">
+<GridPane hgap="36" prefHeight="580" prefWidth="1000" style="-fx-font-family: &quot;Segoe UI&quot;; -fx-font-size: 14px; -fx-padding: 26 28 26 36; -fx-background-image: url(&quot;/assets/fundo_tela_login.jpeg&quot;); -fx-background-size: stretch; -fx-background-position: center; -fx-background-repeat: no-repeat;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaLogin">
     <columnConstraints>
         <ColumnConstraints hgrow="ALWAYS" percentWidth="48" />
         <ColumnConstraints hgrow="ALWAYS" percentWidth="52" />
     </columnConstraints>
     <rowConstraints><RowConstraints percentHeight="100" vgrow="ALWAYS" /></rowConstraints>
     <VBox alignment="CENTER" spacing="24" GridPane.columnIndex="0">
-        <VBox alignment="CENTER"><HBox alignment="CENTER"><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #000000;" text="Eco" /><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #000000;" text="necta" /></HBox>
+        <VBox alignment="CENTER">
+            <ImageView fitHeight="88" fitWidth="112" preserveRatio="true"><image><Image url="@../../../../assets/logo_econecta.png" /></image><viewport><Rectangle2D height="540" minX="485" minY="190" width="710" /></viewport></ImageView><HBox alignment="CENTER"><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #21952e;" text="Eco" /><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #008bfa;" text="necta" /></HBox>
             <Label style="-fx-font-size: 16px; -fx-padding: 2 0 0 0; -fx-text-fill: #141414;" text="Conectando pessoas&#10;a um futuro melhor" textAlignment="CENTER" />
         </VBox>
         <VBox alignment="CENTER_LEFT" maxWidth="460" spacing="18" style="-fx-padding: 28 16; -fx-background-color: rgba(255,255,255,0.65); -fx-background-radius: 20; -fx-border-color: #0099ff; -fx-border-width: 2; -fx-border-radius: 20;">
             <HBox alignment="CENTER_LEFT" spacing="10">
+    <StackPane minWidth="34" prefWidth="34"><ImageView fitHeight="32" fitWidth="32" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_sustentabilidade.png" /></image></ImageView></StackPane>
     <VBox><Label style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #141414;" text="Sustentabilidade" /><Label style="-fx-font-size: 14px; -fx-text-fill: #141414;" text="Pequenas ações, grandes mudanças." wrapText="true" /></VBox>
 </HBox>
 <HBox alignment="CENTER_LEFT" spacing="10">
-    <StackPane minWidth="34" prefWidth="34.0" />
-    <VBox>
-               <Label style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #141414;" text="Conexão" />
-               <Label style="-fx-font-size: 14px; -fx-text-fill: #141414;" text="Pessoas que fazem a diferença." wrapText="true" /></VBox>
+    <StackPane minWidth="34" prefWidth="34"><ImageView fitHeight="32" fitWidth="32" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_conexao.png" /></image></ImageView></StackPane>
+    <VBox><Label style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #141414;" text="Conexão" /><Label style="-fx-font-size: 14px; -fx-text-fill: #141414;" text="Pessoas que fazem a diferença." wrapText="true" /></VBox>
 </HBox>
 <HBox alignment="CENTER_LEFT" spacing="10">
-    <StackPane minWidth="34" prefWidth="34" />
+    <StackPane minWidth="34" prefWidth="34"><ImageView fitHeight="32" fitWidth="32" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_impacto.png" /></image></ImageView></StackPane>
     <VBox><Label style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: #141414;" text="Impacto" /><Label style="-fx-font-size: 14px; -fx-text-fill: #141414;" text="Um futuro mais consciente, juntos." wrapText="true" /></VBox>
 </HBox>
         </VBox>
     </VBox>
     <VBox alignment="CENTER" fillWidth="true" spacing="24" style="-fx-padding: 30; -fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #858585; -fx-border-width: 1; -fx-border-radius: 20;" GridPane.columnIndex="1">
-        <VBox alignment="CENTER"><HBox alignment="CENTER"><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #000000;" text="Eco" /><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #000000;" text="necta" /></HBox>
+        <VBox alignment="CENTER">
+            <ImageView fitHeight="88" fitWidth="112" preserveRatio="true"><image><Image url="@../../../../assets/logo_econecta.png" /></image><viewport><Rectangle2D height="540" minX="485" minY="190" width="710" /></viewport></ImageView><HBox alignment="CENTER"><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #21952e;" text="Eco" /><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #008bfa;" text="necta" /></HBox>
             <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #141414;" text="Bem-vindo(a)!" />
             <Label style="-fx-font-size: 13px; -fx-text-fill: #141414;" text="Faça login para continuar" />
         </VBox>
         <VBox maxWidth="330" spacing="28">
             <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 12; -fx-background-color: white; -fx-border-color: #b5b5b5; -fx-border-radius: 2; -fx-background-radius: 2; -fx-min-height: 52;">
+                 <ImageView fitHeight="32" fitWidth="32" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_usuario.png" /></image></ImageView>
                 <TextField fx:id="campoUsuario" accessibleText="Usuário" promptText="Usuário" style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 5 0; -fx-prompt-text-fill: #333333; -fx-text-fill: #141414; -fx-pref-width: 150;" HBox.hgrow="ALWAYS" />
             </HBox>
             <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 12; -fx-background-color: white; -fx-border-color: #b5b5b5; -fx-border-radius: 2; -fx-background-radius: 2; -fx-min-height: 52;">
+                <StackPane minWidth="32" prefWidth="32">
+                    <ImageView fitHeight="32" fitWidth="32" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_senha.png" /></image></ImageView>
+                </StackPane>
                 <PasswordField fx:id="campoSenha" accessibleText="Senha" promptText="Senha" style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 5 0; -fx-prompt-text-fill: #333333; -fx-text-fill: #141414; -fx-pref-width: 150;" HBox.hgrow="ALWAYS" />
             </HBox>
          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Esqueceu senha" />
