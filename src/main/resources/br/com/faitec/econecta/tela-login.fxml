@@ -19,7 +19,7 @@
 
 <?import javafx.scene.text.Text?>
 
-<GridPane hgap="36" prefHeight="580" prefWidth="1000" style="-fx-font-family: &quot;Segoe UI&quot;; -fx-font-size: 14px; -fx-padding: 26 28 26 36;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaLogin">
+<GridPane hgap="36" prefHeight="580" prefWidth="1000" style="-fx-font-family: &quot;Segoe UI&quot;; -fx-font-size: 14px; -fx-padding: 26 28 26 36;" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaLogin">
     <background>
         <Background>
             <images>
