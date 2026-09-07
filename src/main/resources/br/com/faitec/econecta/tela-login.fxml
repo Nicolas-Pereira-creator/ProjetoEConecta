@@ -1,46 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaLogin">
-   <children>
-      <TextField fx:id="campoUsuario" layoutX="363.0" layoutY="263.0" prefHeight="25.0" prefWidth="301.0" promptText="Informe um usuário" />
-      <Label layoutX="363.0" layoutY="228.0" prefHeight="35.0" prefWidth="134.0" text="Usuário/Empresa">
-         <font>
-            <Font name="System Bold" size="16.0" />
-         </font>
-      </Label>
-      <Label layoutX="363.0" layoutY="310.0" text="Senha">
-         <font>
-            <Font name="Arial Bold" size="16.0" />
-         </font>
-      </Label>
-      <PasswordField fx:id="campoSenha" layoutX="363.0" layoutY="340.0" prefHeight="25.0" prefWidth="301.0" promptText="Digite a senha" />
-      <Pane layoutY="-4.0" prefHeight="607.0" prefWidth="210.0" style="-fx-background-color: #34495e; -fx-background-radius: 0 40 40 0;">
-         <children>
-            <ImageView fitHeight="150.0" fitWidth="183.0" layoutX="30.0" layoutY="35.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../../assets/imagem-projeto.png" />
-               </image></ImageView>
-         </children></Pane>
-      <Button layoutX="536.0" layoutY="389.0" mnemonicParsing="false" onAction="#onLoginClick" prefHeight="25.0" prefWidth="128.0" style="-fx-background-color: #3498db;" text="Login" textAlignment="CENTER">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Button>
-      <Button layoutX="366.0" layoutY="389.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="128.0" style="-fx-background-color: #3498db;" text="Cadastrar" textAlignment="CENTER">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Button>
-      <Label layoutX="367.0" layoutY="569.0" prefHeight="17.0" prefWidth="293.0" text="2026 Sistema E-Conecta. Todos os diereitos reservados" />
-      <Label layoutX="397.0" layoutY="103.0" text="Entrar no Sistema">
-         <font>
-            <Font name="System Bold" size="28.0" />
-         </font></Label>
-   </children>
-</AnchorPane>
+<GridPane hgap="36" prefHeight="580" prefWidth="1000" style="-fx-font-family: &quot;Segoe UI&quot;; -fx-font-size: 14px; -fx-padding: 26 28 26 36; -fx-background-image: url(&quot;/assets/fundo_tela_login.png.jpeg&quot;); -fx-background-size: stretch; -fx-background-position: center; -fx-background-repeat: no-repeat;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaLogin">
+    <columnConstraints>
+        <ColumnConstraints hgrow="ALWAYS" percentWidth="48" />
+        <ColumnConstraints hgrow="ALWAYS" percentWidth="52" />
+    </columnConstraints>
+    <rowConstraints><RowConstraints percentHeight="100" vgrow="ALWAYS" /></rowConstraints>
+    <VBox alignment="CENTER" spacing="24" GridPane.columnIndex="0">
+        <VBox alignment="CENTER"><HBox alignment="CENTER" />
+        </VBox>
+    </VBox>
+    <VBox alignment="CENTER" fillWidth="true" spacing="24" style="-fx-padding: 30; -fx-background-color: white; -fx-background-radius: 20; -fx-border-color: #858585; -fx-border-width: 1; -fx-border-radius: 20;" GridPane.columnIndex="1">
+        <VBox alignment="CENTER"><HBox alignment="CENTER"><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #21952e;" text="Eco" /><Label style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #008bfa;" text="necta" /></HBox>
+        </VBox>
+        <VBox maxWidth="330" spacing="28">
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 12; -fx-background-color: white; -fx-border-color: #b5b5b5; -fx-border-radius: 2; -fx-background-radius: 2; -fx-min-height: 52;">
+                <TextField fx:id="campoUsuario" accessibleText="Usuário" promptText="Usuário" style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 5 0; -fx-prompt-text-fill: #333333; -fx-text-fill: #141414; -fx-pref-width: 150;" HBox.hgrow="ALWAYS" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 12; -fx-background-color: white; -fx-border-color: #b5b5b5; -fx-border-radius: 2; -fx-background-radius: 2; -fx-min-height: 52;">
+                <StackPane minWidth="32" prefWidth="32">
+               <children>
+                      <PasswordField fx:id="campoSenha" accessibleText="Senha" prefHeight="28.0" prefWidth="73.0" promptText="Senha" style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 5 0; -fx-prompt-text-fill: #333333; -fx-text-fill: #141414; -fx-pref-width: 150;" />
+               </children>
+                </StackPane>
+            </HBox>
+         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Esqueceu senha" />
+         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Cadastre-se" />
+            <HBox alignment="CENTER_RIGHT"><Button defaultButton="true" mnemonicParsing="false" onAction="#onLoginClick" style="-fx-background-color: #8dcf82; -fx-background-radius: 22; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-pref-width: 160; -fx-pref-height: 52; -fx-cursor: hand;" text="Entrar" /></HBox>
+        </VBox>
+    </VBox>
+</GridPane>
