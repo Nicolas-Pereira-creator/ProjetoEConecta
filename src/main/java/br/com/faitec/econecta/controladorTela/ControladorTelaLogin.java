@@ -17,6 +17,11 @@ public class ControladorTelaLogin {
     private PasswordField campoSenha;
 
     @FXML
+    private void onCadastroClick() throws IOException {
+        ControladorDeCena.trocarCena("tela-cadastro.fxml");
+    }
+
+    @FXML
     private void onLoginClick() throws IOException {
         String usuario = campoUsuario.getText();
         String senha = campoSenha.getText();
