@@ -18,7 +18,7 @@ public class ControladorTelaLogin {
 
     @FXML
     private void onCadastroClick() throws IOException {
-        ControladorDeCena.trocarCena("tela-cadastro.fxml");
+        ControladorDeCena.trocarCena("tela-cadastro-usuario.fxml");
     }
 
     @FXML
