@@ -20,7 +20,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
 
-<VBox minHeight="350.0" minWidth="610.0" prefHeight="350.0" prefWidth="610.0" style="-fx-background-color: white; -fx-font-family: 'Segoe UI'; -fx-font-size: 12px; -fx-text-fill: #333333; -fx-accent: #0076df; -fx-focus-color: #0076df;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox minHeight="350.0" minWidth="610.0" prefHeight="350.0" prefWidth="610.0" style="-fx-background-color: white; -fx-font-family: 'Segoe UI'; -fx-font-size: 12px; -fx-text-fill: #333333; -fx-accent: #0076df; -fx-focus-color: #0076df;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaCadastroCliente">
     <padding><Insets bottom="10" left="5" right="5" top="24" /></padding>
 
     <VBox spacing="5">
@@ -103,6 +103,6 @@
         </RadioButton>
         <Region HBox.hgrow="ALWAYS" />
         <Button fx:id="botaoCancelar" mnemonicParsing="false" style="-fx-background-color: #d4f3e1; -fx-background-radius: 8; -fx-text-fill: black; -fx-font-size: 12px; -fx-font-weight: bold; -fx-min-width: 75; -fx-pref-height: 32; -fx-cursor: hand;" text="Cancelar" />
-        <Button fx:id="botaoCadastrar" mnemonicParsing="false" style="-fx-background-color: #d4f3e1; -fx-background-radius: 8; -fx-text-fill: black; -fx-font-size: 12px; -fx-font-weight: bold; -fx-min-width: 75; -fx-pref-height: 32; -fx-cursor: hand;" text="Cadastrar" />
+        <Button fx:id="botaoCadastrar" mnemonicParsing="false" onAction="#onCadastrarClick" style="-fx-background-color: #d4f3e1; -fx-background-radius: 8; -fx-text-fill: black; -fx-font-size: 12px; -fx-font-weight: bold; -fx-min-width: 75; -fx-pref-height: 32; -fx-cursor: hand;" text="Cadastrar" />
     </HBox>
 </VBox>
