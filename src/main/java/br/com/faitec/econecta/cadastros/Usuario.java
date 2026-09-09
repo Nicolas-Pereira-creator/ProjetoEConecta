@@ -1,30 +1,22 @@
 package br.com.faitec.econecta.cadastros;
 
-import br.com.faitec.econecta.apoio.Identificacao;
-import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoIdentificacao;
-
-public abstract class Usuario {
-    private int id;
-    private String tipo;
+public class Usuario {
     private String nome;
+    private String email;
+    private String telefone;
+    private String cpfCnpj;
     private String senha;
+    private String tipo;
+    private String tipoCadastro;
 
-    public Usuario(String nome, String senha, String tipo) {
-        this.tipo = tipo;
+    public Usuario(String nome, String email, String telefone, String cpfCnpj, String senha, String tipo, String tipoCadastro) {
         this.nome = nome;
+        this.email = email;
+        this.telefone = telefone;
+        this.cpfCnpj = cpfCnpj;
         this.senha = senha;
-
-        Identificacao identificacao = ControladorArquivoIdentificacao.lerArquivoIdentificacao();
-        this.id = identificacao.gerarIDUsuario();
-        ControladorArquivoIdentificacao.salvarArquivoIdentificacao(identificacao);
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public String getTipo() {
-        return tipo;
+        this.tipo = tipo;
+        this.tipoCadastro = tipoCadastro;
     }
 
     public String getNome() {
@@ -33,5 +25,25 @@ public abstract class Usuario {
 
     public String getSenha() {
         return senha;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public String getCpfCnpj() {
+        return cpfCnpj;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public String getTipoCadastro() {
+        return tipoCadastro;
     }
 }
