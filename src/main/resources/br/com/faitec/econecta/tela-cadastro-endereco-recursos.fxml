@@ -8,6 +8,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -33,6 +34,15 @@
                 <HBox><Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #21952e;" text="Eco" /><Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #00a4ef;" text="necta" /></HBox>
             </HBox>
             <Button alignment="CENTER_LEFT" graphicTextGap="10" maxWidth="Infinity" prefHeight="38" style="-fx-background-color: transparent; -fx-background-radius: 24; -fx-text-fill: #111111; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 5 8; -fx-cursor: hand;" text="Início"><graphic><ImageView fitHeight="28" fitWidth="28" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_home.png" /></image></ImageView></graphic></Button>
+            <Button text="Doar" alignment="CENTER_LEFT" graphicTextGap="10" maxWidth="Infinity" prefHeight="38" style="-fx-background-color: #008cf0; -fx-background-radius: 24; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 5 8; -fx-cursor: hand;">
+                <graphic><ImageView fitWidth="28" fitHeight="28" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_doar.png"/></image><effect><ColorAdjust brightness="1"/></effect></ImageView></graphic>
+            </Button>
+            <Button text="Receber" alignment="CENTER_LEFT" graphicTextGap="10" maxWidth="Infinity" prefHeight="38" style="-fx-background-color: transparent; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 5 8; -fx-cursor: hand;">
+                <graphic><ImageView fitWidth="28" fitHeight="28" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_receber.png"/></image></ImageView></graphic>
+            </Button>
+            <Button text="Minhas Doações" alignment="CENTER_LEFT" graphicTextGap="4" maxWidth="Infinity" prefHeight="38" style="-fx-background-color: transparent; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 2; -fx-cursor: hand;">
+                <graphic><SVGPath fill="BLACK" scaleX="0.78" scaleY="0.78" content="M 2 12 H 30 V 19 H 2 Z M 4 21 H 28 V 36 H 4 Z M 14 12 V 36 H 18 V 12 Z M 15 10 C 0 10 4 -3 12 3 L 16 10 L 20 3 C 28 -3 32 10 17 10 L 17 7 C 27 7 24 0 21 5 L 17 12 H 15 L 11 5 C 8 0 5 7 15 7 Z"/></graphic>
+            </Button>
         </VBox>
     </left>
     <center>
@@ -67,25 +77,24 @@
                     <VBox layoutX="500" layoutY="202" prefWidth="168" spacing="8">
                         <VBox spacing="5">
                             <Label style="-fx-font-weight: bold;" text="Forma de entrega" />
-                            <RadioButton fx:id="opcaoRetirada" style="-fx-mark-color: #0879ef;" text="Retirada no local" userData="RETIRADA">
-                        <toggleGroup>
-                           <ToggleGroup fx:id="formaEntrega" />
-                        </toggleGroup></RadioButton>
+                            <RadioButton fx:id="opcaoRetirada" style="-fx-mark-color: #0879ef;" text="Retirada no local" userData="RETIRADA" toggleGroup="$formaEntrega" />
                             <RadioButton fx:id="opcaoEntregaPessoal" selected="true" style="-fx-mark-color: #0879ef;" text="Entregar pessoalmente" toggleGroup="$formaEntrega" userData="PESSOALMENTE" />
                             <RadioButton fx:id="opcaoOutraEntrega" style="-fx-mark-color: #0879ef;" text="Outro (descrever)" toggleGroup="$formaEntrega" userData="OUTRO" />
                         </VBox>
                         <VBox spacing="5">
                             <Label style="-fx-font-weight: bold;" text="Disponibilidade" />
-                            <RadioButton fx:id="opcaoImediata" selected="true" style="-fx-mark-color: #0879ef;" text="Imediata" userData="IMEDIATA">
-                        <toggleGroup>
-                           <ToggleGroup fx:id="disponibilidade" />
-                        </toggleGroup></RadioButton>
+                            <RadioButton fx:id="opcaoImediata" selected="true" style="-fx-mark-color: #0879ef;" text="Imediata" userData="IMEDIATA" toggleGroup="$disponibilidade" />
                             <RadioButton fx:id="opcaoAPartirData" style="-fx-mark-color: #0879ef;" text="A partir de uma data" toggleGroup="$disponibilidade" userData="DATA" />
                         </VBox>
                         <DatePicker fx:id="campoDataDisponibilidade" accessibleText="Data de disponibilidade" disable="${!opcaoAPartirData.selected}" maxWidth="Infinity" prefHeight="31" promptText="Selecione uma data" style="-fx-font-size: 11px; -fx-background-color: white; -fx-border-color: #777777; -fx-border-radius: 10; -fx-background-radius: 10; -fx-opacity: 1;" />
                     </VBox>
                     <Button fx:id="botaoVoltar" graphicTextGap="10" prefHeight="37" prefWidth="133" style="-fx-background-color: white; -fx-border-color: #555555; -fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 6 10; -fx-cursor: hand;" text="Voltar" AnchorPane.bottomAnchor="15" AnchorPane.leftAnchor="10">
                         <graphic><SVGPath content="M 26 6 H 7 V 0 L 0 9 L 7 18 V 12 H 26 Z" fill="BLACK" /></graphic>
+                    </Button>
+                    <Button fx:id="botaoContinuar" text="Continuar" graphicTextGap="8" contentDisplay="RIGHT" prefWidth="133" prefHeight="37"
+                            AnchorPane.rightAnchor="32" AnchorPane.bottomAnchor="15"
+                            style="-fx-background-color: #19a508; -fx-border-color: #285321; -fx-background-radius: 10; -fx-border-radius: 10; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 6 8; -fx-cursor: hand;">
+                        <graphic><SVGPath fill="WHITE" content="M 0 6 H 23 V 0 L 30 9 L 23 18 V 12 H 0 Z"/></graphic>
                     </Button>
                 </AnchorPane>
             </content>
