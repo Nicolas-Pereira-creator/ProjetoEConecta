@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Rectangle2D?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.ColorAdjust?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane prefWidth="842" prefHeight="474"
+            style="-fx-background-color: white; -fx-border-color: #62c953; -fx-font-family: 'Arial'; -fx-font-size: 13px;"
+            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1">
+    <left>
+        <VBox maxWidth="154" minWidth="154" prefWidth="154" spacing="16" style="-fx-padding: 12 8; -fx-border-color: transparent #d9ead7 transparent transparent;">
+            <HBox alignment="CENTER_LEFT" spacing="6" style="-fx-padding: 0 4 18 4;">
+                <ImageView fitHeight="23" fitWidth="26" preserveRatio="true">
+                    <image><Image url="@../../../../assets/logo_econecta.png" /></image>
+                    <viewport><Rectangle2D height="540" minX="485" minY="190" width="710" /></viewport>
+                </ImageView>
+                <HBox><Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #21952e;" text="Eco" /><Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #00a4ef;" text="necta" /></HBox>
+            </HBox>
+            <Button alignment="CENTER_LEFT" graphicTextGap="10" maxWidth="Infinity" prefHeight="38" style="-fx-background-color: transparent; -fx-background-radius: 24; -fx-text-fill: #111111; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 5 8; -fx-cursor: hand;" text="Início"><graphic><ImageView fitHeight="28" fitWidth="28" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_home.png" /></image></ImageView></graphic></Button>
+            <Button text="Doar" alignment="CENTER_LEFT" graphicTextGap="10" maxWidth="Infinity" prefHeight="38" style="-fx-background-color: #008cf0; -fx-background-radius: 24; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 5 8; -fx-cursor: hand;">
+                <graphic><ImageView fitWidth="28" fitHeight="28" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_doar.png"/></image><effect><ColorAdjust brightness="1"/></effect></ImageView></graphic>
+            </Button>
+            <Button text="Receber" alignment="CENTER_LEFT" graphicTextGap="10" maxWidth="Infinity" prefHeight="38" style="-fx-background-color: transparent; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 5 8; -fx-cursor: hand;">
+                <graphic><ImageView fitWidth="28" fitHeight="28" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_receber.png"/></image></ImageView></graphic>
+            </Button>
+            <Button text="Minhas Doações" alignment="CENTER_LEFT" graphicTextGap="4" maxWidth="Infinity" prefHeight="38" style="-fx-background-color: transparent; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 2; -fx-cursor: hand;">
+                <graphic><SVGPath fill="BLACK" scaleX="0.78" scaleY="0.78" content="M 2 12 H 30 V 19 H 2 Z M 4 21 H 28 V 36 H 4 Z M 14 12 V 36 H 18 V 12 Z M 15 10 C 0 10 4 -3 12 3 L 16 10 L 20 3 C 28 -3 32 10 17 10 L 17 7 C 27 7 24 0 21 5 L 17 12 H 15 L 11 5 C 8 0 5 7 15 7 Z"/></graphic>
+            </Button>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background: white; -fx-background-color: transparent; -fx-padding: 0;">
+            <content>
+                <AnchorPane minWidth="680" minHeight="470" prefWidth="686" prefHeight="472" style="-fx-background-color: white;">
+                    <StackPane layoutX="74" layoutY="60" prefWidth="496" prefHeight="52">
+                        <Pane maxHeight="1" translateY="-12" style="-fx-background-color: #666666;"/>
+                        <HBox alignment="TOP_CENTER" spacing="34">
+                            <VBox alignment="TOP_CENTER" spacing="3" minWidth="90" prefWidth="90">
+                                <Label text="1" alignment="CENTER" minWidth="27" minHeight="27" style="-fx-background-color: white; -fx-background-radius: 16; -fx-border-radius: 16; -fx-border-color: #222222; -fx-font-size: 18px;"/>
+                                <Label text="Informações" style="-fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="TOP_CENTER" spacing="3" minWidth="90" prefWidth="90">
+                                <Label text="2" alignment="CENTER" minWidth="27" minHeight="27" style="-fx-background-color: white; -fx-background-radius: 16; -fx-border-radius: 16; -fx-border-color: #222222; -fx-font-size: 18px;"/>
+                                <Label text="Entrega" style="-fx-font-weight: bold;"/>
+                            </VBox>
+                            <VBox alignment="TOP_CENTER" spacing="3" minWidth="90" prefWidth="90">
+                                <Label text="3" alignment="CENTER" minWidth="27" minHeight="27" style="-fx-background-color: #19a508; -fx-text-fill: white; -fx-background-radius: 16; -fx-border-radius: 16; -fx-border-color: #19a508; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                                <Label text="Revisar" style="-fx-font-weight: bold;"/>
+                            </VBox>
+                        </HBox>
+                    </StackPane>
+                    <!-- Foto e informações serão preenchidas pelo controlador da revisão. -->
+                    <StackPane layoutX="44" layoutY="158" prefWidth="158" prefHeight="238" style="-fx-background-color: white; -fx-border-color: #888888;">
+                        <ImageView fx:id="imagemRecurso" fitWidth="156" fitHeight="236" preserveRatio="true" accessibleText="Foto do recurso"/>
+                    </StackPane>
+                    <VBox layoutX="216" layoutY="170" prefWidth="408" spacing="12">
+                        <HBox spacing="6"><Label text="Categoria:" style="-fx-font-weight: bold;"/><Label fx:id="textoCategoria" wrapText="true"/></HBox>
+                        <HBox spacing="6"><Label text="Quantidade:" style="-fx-font-weight: bold;"/><Label fx:id="textoQuantidade" wrapText="true"/></HBox>
+                        <HBox spacing="6"><Label text="Estado:" style="-fx-font-weight: bold;"/><Label fx:id="textoEstado" wrapText="true"/></HBox>
+                        <HBox spacing="6"><Label text="Descrição:" style="-fx-font-weight: bold;"/><Label fx:id="textoDescricao" wrapText="true" maxWidth="300"/></HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <StackPane minWidth="26" prefWidth="26">
+                                <SVGPath fill="#265bd6" fillRule="EVEN_ODD" content="M 12 0 C 0 0 0 13 5 20 L 12 30 L 19 20 C 24 13 24 0 12 0 Z M 12 5 A 5 5 0 1 0 12 15 A 5 5 0 1 0 12 5"/>
+                            </StackPane>
+                            <Label text="Localização:" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="textoLocalizacao" wrapText="true" maxWidth="260"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <StackPane minWidth="26" prefWidth="26"><SVGPath fill="#265bd6" content="M 0 12 L 13 0 L 26 12 H 22 V 27 H 16 V 17 H 10 V 27 H 4 V 12 Z"/></StackPane>
+                            <Label text="Retirada:" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="textoRetirada" wrapText="true" maxWidth="280"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <StackPane minWidth="26" prefWidth="26">
+                                <SVGPath fill="#265bd6" fillRule="EVEN_ODD" content="M 14 0 A 14 14 0 1 0 14 28 A 14 14 0 1 0 14 0 Z M 13 5 H 15 V 14 L 21 18 L 20 20 L 13 15 Z M 13 2 H 15 V 4 H 13 Z M 24 13 H 26 V 15 H 24 Z M 13 24 H 15 V 26 H 13 Z M 2 13 H 4 V 15 H 2 Z"/>
+                            </StackPane>
+                            <Label text="Disponibilidade:" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="textoDisponibilidade" wrapText="true" maxWidth="240"/>
+                        </HBox>
+                    </VBox>
+                    <Button fx:id="botaoVoltar" text="Voltar" graphicTextGap="10" prefWidth="133" prefHeight="37"
+                            AnchorPane.leftAnchor="10" AnchorPane.bottomAnchor="15"
+                            style="-fx-background-color: white; -fx-border-color: #555555; -fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 6 10; -fx-cursor: hand;">
+                        <graphic><SVGPath fill="BLACK" content="M 26 6 H 7 V 0 L 0 9 L 7 18 V 12 H 26 Z"/></graphic>
+                    </Button>
+                    <Button fx:id="botaoContinuar" text="Continuar" graphicTextGap="8" contentDisplay="RIGHT" prefWidth="133" prefHeight="37"
+                            AnchorPane.rightAnchor="32" AnchorPane.bottomAnchor="15"
+                            style="-fx-background-color: #19a508; -fx-border-color: #285321; -fx-background-radius: 10; -fx-border-radius: 10; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 6 8; -fx-cursor: hand;">
+                        <graphic><SVGPath fill="WHITE" content="M 0 6 H 23 V 0 L 30 9 L 23 18 V 12 H 0 Z"/></graphic>
+                    </Button>
+                </AnchorPane>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
