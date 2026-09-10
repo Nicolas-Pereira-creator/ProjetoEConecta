@@ -19,7 +19,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<BorderPane prefHeight="474" prefWidth="842" style="-fx-background-color: white; -fx-border-color: #62c953; -fx-font-family: 'Arial'; -fx-font-size: 13px;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="474" prefWidth="842" style="-fx-background-color: white; -fx-border-color: #62c953; -fx-font-family: 'Arial'; -fx-font-size: 13px;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaCadastroEnderecoRecursos">
     <fx:define>
         <ToggleGroup fx:id="formaEntrega" />
         <ToggleGroup fx:id="disponibilidade" />
@@ -88,10 +88,10 @@
                         </VBox>
                         <DatePicker fx:id="campoDataDisponibilidade" accessibleText="Data de disponibilidade" disable="${!opcaoAPartirData.selected}" maxWidth="Infinity" prefHeight="31" promptText="Selecione uma data" style="-fx-font-size: 11px; -fx-background-color: white; -fx-border-color: #777777; -fx-border-radius: 10; -fx-background-radius: 10; -fx-opacity: 1;" />
                     </VBox>
-                    <Button fx:id="botaoVoltar" graphicTextGap="10" prefHeight="37" prefWidth="133" style="-fx-background-color: white; -fx-border-color: #555555; -fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 6 10; -fx-cursor: hand;" text="Voltar" AnchorPane.bottomAnchor="15" AnchorPane.leftAnchor="10">
+                    <Button fx:id="botaoVoltar" onAction="#onVoltarClick" graphicTextGap="10" prefHeight="37" prefWidth="133" style="-fx-background-color: white; -fx-border-color: #555555; -fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 6 10; -fx-cursor: hand;" text="Voltar" AnchorPane.bottomAnchor="15" AnchorPane.leftAnchor="10">
                         <graphic><SVGPath content="M 26 6 H 7 V 0 L 0 9 L 7 18 V 12 H 26 Z" fill="BLACK" /></graphic>
                     </Button>
-                    <Button fx:id="botaoContinuar" text="Continuar" graphicTextGap="8" contentDisplay="RIGHT" prefWidth="133" prefHeight="37"
+                    <Button fx:id="botaoContinuar" text="Continuar" onAction="#onContinuarClick" graphicTextGap="8" contentDisplay="RIGHT" prefWidth="133" prefHeight="37"
                             AnchorPane.rightAnchor="32" AnchorPane.bottomAnchor="15"
                             style="-fx-background-color: #19a508; -fx-border-color: #285321; -fx-background-radius: 10; -fx-border-radius: 10; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 6 8; -fx-cursor: hand;">
                         <graphic><SVGPath fill="WHITE" content="M 0 6 H 23 V 0 L 30 9 L 23 18 V 12 H 0 Z"/></graphic>
