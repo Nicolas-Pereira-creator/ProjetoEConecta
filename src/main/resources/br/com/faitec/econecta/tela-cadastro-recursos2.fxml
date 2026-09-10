@@ -8,7 +8,7 @@
 
 <BorderPane prefWidth="842" prefHeight="474"
             style="-fx-background-color: white; -fx-border-color: #62c953; -fx-font-family: 'Arial'; -fx-font-size: 13px;"
-            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1">
+            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaRevisaoRecurso">
     <left>
         <VBox maxWidth="154" minWidth="154" prefWidth="154" spacing="16" style="-fx-padding: 12 8; -fx-border-color: transparent #d9ead7 transparent transparent;">
             <HBox alignment="CENTER_LEFT" spacing="6" style="-fx-padding: 0 4 18 4;">
@@ -52,9 +52,18 @@
                         </HBox>
                     </StackPane>
                     <!-- Foto e informações serão preenchidas pelo controlador da revisão. -->
-                    <StackPane layoutX="44" layoutY="158" prefWidth="158" prefHeight="238" style="-fx-background-color: white; -fx-border-color: #888888;">
-                        <ImageView fx:id="imagemRecurso" fitWidth="156" fitHeight="236" preserveRatio="true" accessibleText="Foto do recurso"/>
-                    </StackPane>
+                    <VBox layoutX="44" layoutY="158" prefWidth="158" prefHeight="238" alignment="CENTER" style="-fx-background-color: white; -fx-border-color: #888888;">
+                        <StackPane prefHeight="174" VBox.vgrow="ALWAYS">
+                            <ImageView fx:id="imagemRecurso" fitWidth="156" fitHeight="174" preserveRatio="true" accessibleText="Foto do recurso"/>
+                            <Label fx:id="mensagemFoto" text="Nenhuma foto adicionada" wrapText="true" maxWidth="142" textAlignment="CENTER" style="-fx-font-size: 12px; -fx-text-fill: #555555;"/>
+                        </StackPane>
+                        <HBox fx:id="navegacaoFotos" alignment="CENTER" spacing="8" visible="false" managed="false" prefHeight="32">
+                            <Button fx:id="botaoFotoAnterior" text="‹" onAction="#onFotoAnteriorClick" accessibleText="Foto anterior" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand;"/>
+                            <Label fx:id="contadorFotos" style="-fx-font-size: 12px;"/>
+                            <Button fx:id="botaoProximaFoto" text="›" onAction="#onProximaFotoClick" accessibleText="Próxima foto" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-cursor: hand;"/>
+                        </HBox>
+                        <Button fx:id="botaoRemoverFoto" text="Remover foto" onAction="#onRemoverFotoClick" visible="false" managed="false" prefHeight="28" style="-fx-background-color: transparent; -fx-text-fill: #b00020; -fx-font-size: 12px; -fx-cursor: hand;"/>
+                    </VBox>
                     <VBox layoutX="216" layoutY="170" prefWidth="408" spacing="12">
                         <HBox spacing="6"><Label text="Categoria:" style="-fx-font-weight: bold;"/><Label fx:id="textoCategoria" wrapText="true"/></HBox>
                         <HBox spacing="6"><Label text="Quantidade:" style="-fx-font-weight: bold;"/><Label fx:id="textoQuantidade" wrapText="true"/></HBox>
@@ -80,7 +89,7 @@
                             <Label fx:id="textoDisponibilidade" wrapText="true" maxWidth="240"/>
                         </HBox>
                     </VBox>
-                    <Button fx:id="botaoVoltar" text="Voltar" graphicTextGap="10" prefWidth="133" prefHeight="37"
+                    <Button fx:id="botaoVoltar" onAction="#onVoltarClick" text="Voltar" graphicTextGap="10" prefWidth="133" prefHeight="37"
                             AnchorPane.leftAnchor="10" AnchorPane.bottomAnchor="15"
                             style="-fx-background-color: white; -fx-border-color: #555555; -fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 6 10; -fx-cursor: hand;">
                         <graphic><SVGPath fill="BLACK" content="M 26 6 H 7 V 0 L 0 9 L 7 18 V 12 H 26 Z"/></graphic>
