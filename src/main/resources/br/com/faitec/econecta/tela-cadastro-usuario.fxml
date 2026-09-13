@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.geometry.Rectangle2D?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
 
-<VBox minWidth="628" minHeight="360" prefWidth="628" prefHeight="360" spacing="0"
+<StackPane fx:id="areaCadastro" prefWidth="1280" prefHeight="720" style="-fx-background-color: white;"
+           xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaCadastroCliente">
+    <Group>
+<VBox fx:id="conteudoCadastro" maxWidth="628" maxHeight="360" minWidth="628" minHeight="360" prefWidth="628" prefHeight="360" spacing="0"
       style="-fx-background-color: white; -fx-border-color: #888888; -fx-padding: 24 6 10 6; -fx-font-family: 'Segoe UI'; -fx-font-size: 12px; -fx-accent: #0076df;"
-      xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaCadastroCliente">
+      >
     <VBox spacing="5">
         <HBox alignment="CENTER_LEFT" spacing="4">
             <ImageView fitHeight="16" fitWidth="18" preserveRatio="true">
@@ -22,7 +26,7 @@
         <Label text="Conte um pouco sobre você e já começa a fazer a diferença!" style="-fx-font-size: 9px; -fx-text-fill: #333333;"/>
     </VBox>
     <HBox spacing="10" style="-fx-padding: 16 14 0 0;">
-        <Button fx:id="botaoFotoPerfil" accessibleText="Adicionar foto de perfil" minWidth="122" prefWidth="122" minHeight="140" prefHeight="140"
+        <Button fx:id="botaoFotoPerfil" onAction="#onFotoPerfilClick" accessibleText="Adicionar foto de perfil" minWidth="122" prefWidth="122" minHeight="140" prefHeight="140"
                 style="-fx-background-color: white; -fx-border-color: #999999; -fx-padding: 10 5; -fx-cursor: hand;">
             <graphic>
                 <VBox alignment="CENTER" spacing="5">
@@ -81,3 +85,5 @@
         <Button fx:id="botaoCadastrar" mnemonicParsing="false" onAction="#onCadastrarClick" style="-fx-background-color: #d4f3e1; -fx-background-radius: 8; -fx-text-fill: black; -fx-font-size: 12px; -fx-font-weight: bold; -fx-min-width: 75; -fx-pref-height: 32; -fx-cursor: hand;" text="Cadastrar" />
     </HBox>
 </VBox>
+    </Group>
+</StackPane>

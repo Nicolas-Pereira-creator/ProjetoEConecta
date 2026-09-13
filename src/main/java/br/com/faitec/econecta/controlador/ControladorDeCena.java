@@ -21,5 +21,8 @@ public class ControladorDeCena {
         stage.setMinWidth(800);
         stage.setMinHeight(600);
         stage.setScene(new Scene(root));
+        if ("tela-cadastro-usuario.fxml".equals(fxmlPath)) {
+            stage.setMaximized(true);
+        }
     }
 }
