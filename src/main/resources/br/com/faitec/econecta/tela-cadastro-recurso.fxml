@@ -4,95 +4,27 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.SVGPath?>
-<?import javafx.scene.text.*?>
-
-<BorderPane prefWidth="1040" prefHeight="584" style="-fx-background-color: white; -fx-border-color: #62c953; -fx-font-family: 'Arial'; -fx-font-size: 16px;"
-            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaCadastroRecurso">
-    <fx:define><ToggleGroup fx:id="estadoItem"/></fx:define>
-    <left>
-        <VBox prefWidth="190" minWidth="190" maxWidth="190" spacing="16" style="-fx-padding: 18 8; -fx-border-color: transparent #d9ead7 transparent transparent;">
-            <HBox alignment="CENTER_LEFT" spacing="8" style="-fx-padding: 0 8 18 8;">
-                <ImageView fitWidth="32" fitHeight="28" preserveRatio="true">
-                    <image><Image url="@../../../../assets/logo_econecta.png"/></image>
-                    <viewport><Rectangle2D minX="485" minY="190" width="710" height="540"/></viewport>
-                </ImageView>
-                <HBox><Label text="Eco" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #21952e;"/><Label text="necta" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #00a4ef;"/></HBox>
-            </HBox>
-            <Button text="Início" alignment="CENTER_LEFT" graphicTextGap="12" maxWidth="Infinity" prefHeight="52" style="-fx-background-color: transparent; -fx-background-radius: 30; -fx-text-fill: #151515; -fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 6 12; -fx-cursor: hand;"><graphic><ImageView fitWidth="34" fitHeight="34" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_home.png"/></image></ImageView></graphic></Button>
-            <Button text="Doar" alignment="CENTER_LEFT" graphicTextGap="12" maxWidth="Infinity" prefHeight="52" style="-fx-background-color: #008cf0; -fx-background-radius: 30; -fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold; -fx-padding: 6 12; -fx-cursor: hand;"><graphic><ImageView fitWidth="34" fitHeight="34" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_doar.png"/></image></ImageView></graphic></Button>
-            <Button text="Receber" alignment="CENTER_LEFT" graphicTextGap="12" maxWidth="Infinity" prefHeight="52" style="-fx-background-color: transparent; -fx-background-radius: 30; -fx-text-fill: #151515; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 6 12; -fx-cursor: hand;"><graphic><ImageView fitWidth="34" fitHeight="34" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_receber.png"/></image></ImageView></graphic></Button>
-            <Button text="Minhas Doações" alignment="CENTER_LEFT" graphicTextGap="10" maxWidth="Infinity" prefHeight="52"
-                    style="-fx-background-color: transparent; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 6 5; -fx-cursor: hand;">
-                <graphic><SVGPath fill="BLACK" content="M 2 12 H 30 V 19 H 2 Z M 4 21 H 28 V 36 H 4 Z M 14 12 V 36 H 18 V 12 Z M 15 10 C 0 10 4 -3 12 3 L 16 10 L 20 3 C 28 -3 32 10 17 10 L 17 7 C 27 7 24 0 21 5 L 17 12 H 15 L 11 5 C 8 0 5 7 15 7 Z"/></graphic>
-            </Button>
-        </VBox>
-    </left>
-    <center>
-        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background: white; -fx-background-color: transparent; -fx-padding: 0;" hbarPolicy="AS_NEEDED">
-            <content>
-                <AnchorPane minWidth="740" minHeight="580" prefWidth="848" prefHeight="582" style="-fx-background-color: white;">
-                    <!-- Etapas do cadastro -->
-                    <StackPane layoutX="30" layoutY="128" prefWidth="612" prefHeight="64">
-                        <Pane maxHeight="1" style="-fx-background-color: #444444;" translateY="-16"/>
-                        <HBox alignment="TOP_CENTER" spacing="44">
-                            <VBox alignment="TOP_CENTER" spacing="3" prefWidth="110" minWidth="110">
-                                <Label text="1" alignment="CENTER" minWidth="34" minHeight="34" style="-fx-background-color: #229431; -fx-background-radius: 18; -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
-                                <Label text="Informações" style="-fx-font-weight: bold;"/>
-                            </VBox>
-                            <VBox alignment="TOP_CENTER" spacing="3" prefWidth="110" minWidth="110">
-                                <Label text="2" alignment="CENTER" minWidth="34" minHeight="34" style="-fx-background-color: white; -fx-border-color: #333333; -fx-border-width: 2; -fx-border-radius: 18; -fx-background-radius: 18; -fx-font-size: 22px;"/>
-                                <Label text="Entrega" style="-fx-font-weight: bold;"/>
-                            </VBox>
-                            <VBox alignment="TOP_CENTER" spacing="3" prefWidth="110" minWidth="110">
-                                <Label text="3" alignment="CENTER" minWidth="34" minHeight="34" style="-fx-background-color: white; -fx-border-color: #333333; -fx-border-width: 2; -fx-border-radius: 18; -fx-background-radius: 18; -fx-font-size: 22px;"/>
-                                <Label text="Revisar" style="-fx-font-weight: bold;"/>
-                            </VBox>
-                        </HBox>
-                    </StackPane>
-                    <VBox layoutX="30" layoutY="216" spacing="18" prefWidth="224">
-                        <VBox spacing="2">
-                            <HBox><Label text="Categoria" style="-fx-font-weight: bold;"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox>
-                            <TextField fx:id="campoCategoria" accessibleText="Categoria obrigatória" prefHeight="36" style="-fx-background-color: white; -fx-border-color: #777777; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 8;"/>
-                        </VBox>
-                        <VBox spacing="2">
-                            <HBox><Label text="Descrição" style="-fx-font-weight: bold;"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox>
-                            <TextArea fx:id="campoDescricao" accessibleText="Descrição obrigatória" wrapText="true" prefHeight="88" style="-fx-background-color: white; -fx-border-color: #777777; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 8; -fx-control-inner-background: white; -fx-background-insets: 0;"/>
-                        </VBox>
-                    </VBox>
-                    <VBox layoutX="352" layoutY="218" spacing="16" prefWidth="270">
-                        <VBox spacing="2">
-                            <HBox><Label text="Quantidade" style="-fx-font-weight: bold;"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox>
-                            <TextField fx:id="campoQuantidade" accessibleText="Quantidade obrigatória" maxWidth="120" prefHeight="36" style="-fx-background-color: white; -fx-border-color: #777777; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 8;"/>
-                        </VBox>
-                        <VBox spacing="9">
-                            <HBox><Label text="Estado do item" style="-fx-font-weight: bold;"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox>
-                            <RadioButton text="Novo" toggleGroup="$estadoItem" userData="NOVO" style="-fx-mark-color: #3469ff;"/>
-                            <RadioButton text="Usado - ótimo estado" toggleGroup="$estadoItem" userData="OTIMO" selected="true" style="-fx-mark-color: #3469ff;"/>
-                            <RadioButton text="Usado - com sinais de uso" toggleGroup="$estadoItem" userData="SINAIS_DE_USO" style="-fx-mark-color: #3469ff;"/>
-                            <RadioButton text="Usado - bom estado" toggleGroup="$estadoItem" userData="BOM" style="-fx-mark-color: #3469ff;"/>
-                        </VBox>
-                    </VBox>
-                    <VBox layoutX="30" layoutY="418" spacing="1" prefWidth="420">
-                        <HBox><Label text="Adicione fotos a sua doação" style="-fx-font-weight: bold;"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox>
-                        <Label text="Fotos reais ajudam a gerar mais confiança." style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
-                        <Button fx:id="botaoAdicionarFotos" onAction="#onAdicionarFotosClick" onDragOver="#onFotosDragOver" onDragDropped="#onFotosDragDropped" accessibleText="Adicionar fotos à doação" maxWidth="Infinity" prefHeight="118"
-                                style="-fx-background-color: white; -fx-border-color: #777777; -fx-border-radius: 12; -fx-background-radius: 12; -fx-cursor: hand;">
-                            <graphic>
-                                <TextFlow textAlignment="CENTER" maxHeight="-Infinity">
-                                    <Text text="Clique para adicionar fotos" style="-fx-fill: #3266ff; -fx-font-size: 12px; -fx-font-weight: bold;"/>
-                                    <Text text=" ou arraste aqui" style="-fx-font-size: 12px;"/>
-                                </TextFlow>
-                            </graphic>
-                        </Button>
-                    </VBox>
-                    <Button fx:id="botaoContinuar" text="Continuar" onAction="#onContinuarClick" graphicTextGap="12" contentDisplay="RIGHT" prefWidth="164" prefHeight="45"
-                            AnchorPane.rightAnchor="56" AnchorPane.bottomAnchor="12"
-                            style="-fx-background-color: #19a508; -fx-border-color: #285321; -fx-background-radius: 12; -fx-border-radius: 12; -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 8 10; -fx-cursor: hand;">
-                        <graphic><SVGPath fill="WHITE" content="M 0 8 H 23 V 1 L 32 11 L 23 21 V 14 H 0 Z"/></graphic>
-                    </Button>
-                </AnchorPane>
-            </content>
-        </ScrollPane>
-    </center>
+<BorderPane prefWidth="1100" prefHeight="660" style="-fx-background-color: white; -fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-accent: #008cf0; -fx-focus-color: #008cf0;" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaCadastroRecurso">
+<left><VBox prefWidth="175" minWidth="175" maxWidth="175" spacing="18" style="-fx-padding: 16 8; -fx-border-color: transparent #e1eee1 transparent transparent;">
+<HBox alignment="CENTER_LEFT" spacing="5"><ImageView fitWidth="24" fitHeight="20" preserveRatio="true"><image><Image url="@../../../../assets/logo_econecta.png"/></image><viewport><Rectangle2D minX="485" minY="190" width="710" height="540"/></viewport></ImageView><Label text="Econecta" style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #008bdc;"/></HBox>
+<Button text="Início" onAction="#onInicioClick" alignment="CENTER_LEFT" maxWidth="Infinity" prefHeight="48" graphicTextGap="10" style="-fx-background-color: transparent; -fx-background-radius: 26; -fx-text-fill: black; -fx-font-weight: bold; -fx-padding: 8; -fx-cursor: hand;"><graphic><ImageView fitWidth="28" fitHeight="28" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_home.png"/></image></ImageView></graphic></Button>
+<Button text="Doar"  alignment="CENTER_LEFT" maxWidth="Infinity" prefHeight="48" graphicTextGap="10" style="-fx-background-color: #008cf0; -fx-background-radius: 26; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8; -fx-cursor: hand;"><graphic><ImageView fitWidth="28" fitHeight="28" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_doar.png"/></image></ImageView></graphic></Button>
+<Button text="Receber"  alignment="CENTER_LEFT" maxWidth="Infinity" prefHeight="48" graphicTextGap="10" style="-fx-background-color: transparent; -fx-background-radius: 26; -fx-text-fill: black; -fx-font-weight: bold; -fx-padding: 8; -fx-cursor: hand;"><graphic><ImageView fitWidth="28" fitHeight="28" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_receber.png"/></image></ImageView></graphic></Button>
+<Button text="Minhas Doações"  alignment="CENTER_LEFT" maxWidth="Infinity" prefHeight="48" graphicTextGap="10" style="-fx-font-size: 12px; -fx-background-color: transparent; -fx-background-radius: 26; -fx-text-fill: black; -fx-font-weight: bold; -fx-padding: 8; -fx-cursor: hand;"><graphic><ImageView fitWidth="28" fitHeight="28" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_quero_doar.png"/></image></ImageView></graphic></Button>
+</VBox></left>
+<center><VBox spacing="22" style="-fx-padding: 12 22 18 12;"><GridPane alignment="CENTER" prefHeight="70" maxWidth="740"><columnConstraints><ColumnConstraints percentWidth="50"/><ColumnConstraints percentWidth="50"/></columnConstraints><VBox alignment="CENTER" spacing="5" GridPane.columnIndex="0"><Label text="1" alignment="CENTER" minWidth="30" minHeight="30" style="-fx-background-color: #229431; -fx-text-fill: white; -fx-border-color: #229431; -fx-border-radius: 18; -fx-background-radius: 18; -fx-font-size: 18px; -fx-font-weight: bold;"/><Label text="Informações" style="-fx-font-weight: bold;"/></VBox><VBox alignment="CENTER" spacing="5" GridPane.columnIndex="1"><Label text="2" alignment="CENTER" minWidth="30" minHeight="30" style="-fx-background-color: white; -fx-text-fill: black; -fx-border-color: black; -fx-border-radius: 18; -fx-background-radius: 18; -fx-font-size: 18px; -fx-font-weight: bold;"/><Label text="Revisar" style="-fx-font-weight: bold;"/></VBox></GridPane>
+<GridPane hgap="26" vgap="28"><columnConstraints><ColumnConstraints percentWidth="34" hgrow="ALWAYS"/><ColumnConstraints percentWidth="31" hgrow="ALWAYS"/><ColumnConstraints percentWidth="35" hgrow="ALWAYS"/></columnConstraints>
+<VBox spacing="6" GridPane.columnIndex="0"><Label text="Adicione fotos à sua doação*" style="-fx-font-weight: bold; -fx-font-size: 15px;"/><Label text="Fotos reais ajudam a gerar mais confiança." wrapText="true" style="-fx-font-size: 12px;"/>
+<Button fx:id="botaoAdicionarFotos" onAction="#onAdicionarFotosClick" onDragOver="#onFotosDragOver" onDragDropped="#onFotosDragDropped" maxWidth="Infinity" prefHeight="155" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10; -fx-cursor: hand;"><graphic><VBox alignment="CENTER" mouseTransparent="true"><Label text="Clique para adicionar fotos" style="-fx-text-fill: blue; -fx-font-size: 12px;"/><Label text="ou arraste aqui" style="-fx-font-size: 12px;"/></VBox></graphic></Button></VBox>
+<VBox spacing="10" GridPane.columnIndex="1"><Label text="Descrição*" style="-fx-font-weight: bold; -fx-font-size: 15px;"/><TextArea fx:id="campoDescricao" accessibleText="Descrição" wrapText="true" prefHeight="92" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10; -fx-control-inner-background: white;"/><VBox spacing="5"><Label text="Categoria*" style="-fx-font-weight: bold; -fx-font-size: 15px;"/><TextField fx:id="campoCategoria" accessibleText="Categoria" prefHeight="38" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;"/></VBox></VBox>
+<VBox spacing="10" GridPane.columnIndex="2" GridPane.rowSpan="2"><VBox spacing="5"><Label text="Status*" style="-fx-font-weight: bold; -fx-font-size: 15px;"/><TextField fx:id="campoStatus" accessibleText="Status" prefHeight="38" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;"/></VBox><VBox spacing="5"><Label text="Quantidade*" style="-fx-font-weight: bold; -fx-font-size: 15px;"/><TextField fx:id="campoQuantidade" accessibleText="Quantidade" prefHeight="38" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;"/></VBox><Label text="Estado do item*" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+<RadioButton text="Novo" userData="NOVO"><toggleGroup><ToggleGroup fx:id="estadoItem"/></toggleGroup></RadioButton>
+<RadioButton text="Usado - ótimo estado" selected="true" toggleGroup="$estadoItem" userData="OTIMO"/>
+<RadioButton text="Usado - com sinais de uso" toggleGroup="$estadoItem" userData="SINAIS_DE_USO"/>
+<RadioButton text="Usado - bom estado" toggleGroup="$estadoItem" userData="BOM"/>
+</VBox>
+<VBox spacing="14" GridPane.rowIndex="1"><Label text="Informe a localização da doação." style="-fx-font-size: 12px;"/><VBox spacing="5"><Label text="Estado / UF*" style="-fx-font-weight: bold; -fx-font-size: 15px;"/><TextField fx:id="campoEstadoEndereco" accessibleText="Estado / UF" prefHeight="38" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;"/></VBox><VBox spacing="5"><Label text="Cidade*" style="-fx-font-weight: bold; -fx-font-size: 15px;"/><TextField fx:id="campoCidade" accessibleText="Cidade" prefHeight="38" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;"/></VBox></VBox>
+<VBox spacing="14" GridPane.columnIndex="1" GridPane.rowIndex="1"><VBox spacing="5"><Label text="Endereço (opcional)" style="-fx-font-weight: bold; -fx-font-size: 15px;"/><TextField fx:id="campoEndereco" accessibleText="Endereço (opcional)" prefHeight="38" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;"/></VBox><VBox spacing="5"><Label text="Contato (opcional)" style="-fx-font-weight: bold; -fx-font-size: 15px;"/><TextField fx:id="campoContato" accessibleText="Contato (opcional)" prefHeight="38" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;"/></VBox></VBox>
+</GridPane>
+<Region VBox.vgrow="ALWAYS"/><HBox alignment="CENTER_RIGHT"><Button fx:id="botaoContinuar" text="Continuar  ➜" onAction="#onContinuarClick" style="-fx-background-color: #18a608; -fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: #147408; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 17px; -fx-padding: 9 16; -fx-cursor: hand;"/></HBox></VBox></center>
 </BorderPane>
