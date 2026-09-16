@@ -13,6 +13,12 @@ public class SistemaEConecta extends Application {
     public void start(Stage stage) throws IOException {
         ControladorDeCena.setSceneStage(stage);
         ControladorDeCena.trocarCena(ControladorTelaLogin.FXML_PATH);
+        stage.setMinWidth(1366);
+        stage.setMinHeight(768);
+        stage.setMaxWidth(1920);
+        stage.setMaxHeight(1080);
+        stage.setWidth(1366);
+        stage.setHeight(768);
         stage.show();
     }
 
