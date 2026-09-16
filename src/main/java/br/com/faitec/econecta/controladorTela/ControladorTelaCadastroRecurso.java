@@ -1,6 +1,10 @@
 package br.com.faitec.econecta.controladorTela;
 
 import br.com.faitec.econecta.controlador.ControladorDeCena;
+import br.com.faitec.econecta.cadastros.RascunhoDoacao;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.TextArea;
 import javafx.fxml.FXML;
 import br.com.faitec.econecta.manipulacaoArquivo.ArquivoFotosDoacao;
 import javafx.geometry.Pos;
@@ -21,6 +25,15 @@ import java.nio.file.Path;
 import java.util.List;
 
 public class ControladorTelaCadastroRecurso {
+    @FXML private TextField campoCategoria;
+    @FXML private TextField campoQuantidade;
+    @FXML private TextField campoStatus;
+    @FXML private TextField campoEstadoEndereco;
+    @FXML private TextField campoCidade;
+    @FXML private TextField campoEndereco;
+    @FXML private TextField campoContato;
+    @FXML private TextArea campoDescricao;
+    @FXML private ToggleGroup estadoItem;
     private final ArquivoFotosDoacao fotos = new ArquivoFotosDoacao();
 
     @FXML
@@ -28,6 +41,17 @@ public class ControladorTelaCadastroRecurso {
 
     @FXML
     private void initialize() {
+        var dados = RascunhoDoacao.atual;
+        campoCategoria.setText(dados.categoria);
+        campoQuantidade.setText(dados.quantidade);
+        campoDescricao.setText(dados.descricao);
+        campoStatus.setText(dados.status);
+        campoEstadoEndereco.setText(dados.estadoEndereco);
+        campoCidade.setText(dados.cidade);
+        campoEndereco.setText(dados.endereco);
+        campoContato.setText(dados.contato);
+        estadoItem.getToggles().stream().filter(t -> dados.estadoItem.equals(t.getUserData()))
+                .findFirst().ifPresent(estadoItem::selectToggle);
         atualizarPrevia();
     }
 
@@ -97,14 +121,37 @@ public class ControladorTelaCadastroRecurso {
 
     private void mostrarErro(String mensagem) {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
-        alerta.setTitle("Fotos da doação");
-        alerta.setHeaderText("Não foi possível carregar uma ou mais fotos");
+        alerta.setTitle("Cadastro de doação");
+        alerta.setHeaderText(null);
         alerta.setContentText(mensagem);
         alerta.showAndWait();
     }
 
     @FXML
     private void onContinuarClick() throws IOException {
-        ControladorDeCena.trocarCena("tela-cadastro-endereco-recursos.fxml");
+        var dados = RascunhoDoacao.atual;
+        dados.categoria = campoCategoria.getText().trim();
+        dados.quantidade = campoQuantidade.getText().trim();
+        dados.descricao = campoDescricao.getText().trim();
+        dados.estadoItem = estadoItem.getSelectedToggle() == null ? "" : estadoItem.getSelectedToggle().getUserData().toString();
+        dados.status = campoStatus.getText().trim();
+        dados.estadoEndereco = campoEstadoEndereco.getText().trim();
+        dados.cidade = campoCidade.getText().trim();
+        dados.endereco = campoEndereco.getText().trim();
+        dados.contato = campoContato.getText().trim();
+        try {
+            dados.validar();
+            if (fotos.listar().isEmpty()) {
+                throw new IllegalArgumentException("Adicione pelo menos uma foto da doação.");
+            }
+            ControladorDeCena.trocarCena("tela-cadastro-recursos2.fxml");
+        } catch (IllegalArgumentException | IOException erro) {
+            mostrarErro(erro.getMessage());
+        }
+    }
+
+    @FXML
+    private void onInicioClick() throws IOException {
+        ControladorDeCena.trocarCena("tela-homepage.fxml");
     }
 }
