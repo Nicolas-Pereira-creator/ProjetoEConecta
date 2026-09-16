@@ -1,6 +1,8 @@
 module br.com.faitec.econecta {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.desktop;
+    requires webcam.capture;
 
     opens br.com.faitec.econecta.controladorTela to javafx.fxml;
 

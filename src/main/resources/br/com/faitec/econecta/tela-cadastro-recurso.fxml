@@ -8,7 +8,7 @@
 <?import javafx.scene.text.*?>
 
 <BorderPane prefWidth="1040" prefHeight="584" style="-fx-background-color: white; -fx-border-color: #62c953; -fx-font-family: 'Arial'; -fx-font-size: 16px;"
-            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1">
+            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaCadastroRecurso">
     <fx:define><ToggleGroup fx:id="estadoItem"/></fx:define>
     <left>
         <VBox prefWidth="190" minWidth="190" maxWidth="190" spacing="16" style="-fx-padding: 18 8; -fx-border-color: transparent #d9ead7 transparent transparent;">
@@ -76,7 +76,7 @@
                     <VBox layoutX="30" layoutY="418" spacing="1" prefWidth="420">
                         <HBox><Label text="Adicione fotos a sua doação" style="-fx-font-weight: bold;"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox>
                         <Label text="Fotos reais ajudam a gerar mais confiança." style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
-                        <Button fx:id="botaoAdicionarFotos" accessibleText="Adicionar fotos à doação" maxWidth="Infinity" prefHeight="118"
+                        <Button fx:id="botaoAdicionarFotos" onAction="#onAdicionarFotosClick" onDragOver="#onFotosDragOver" onDragDropped="#onFotosDragDropped" accessibleText="Adicionar fotos à doação" maxWidth="Infinity" prefHeight="118"
                                 style="-fx-background-color: white; -fx-border-color: #777777; -fx-border-radius: 12; -fx-background-radius: 12; -fx-cursor: hand;">
                             <graphic>
                                 <TextFlow textAlignment="CENTER" maxHeight="-Infinity">
@@ -86,7 +86,7 @@
                             </graphic>
                         </Button>
                     </VBox>
-                    <Button fx:id="botaoContinuar" text="Continuar" graphicTextGap="12" contentDisplay="RIGHT" prefWidth="164" prefHeight="45"
+                    <Button fx:id="botaoContinuar" text="Continuar" onAction="#onContinuarClick" graphicTextGap="12" contentDisplay="RIGHT" prefWidth="164" prefHeight="45"
                             AnchorPane.rightAnchor="56" AnchorPane.bottomAnchor="12"
                             style="-fx-background-color: #19a508; -fx-border-color: #285321; -fx-background-radius: 12; -fx-border-radius: 12; -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 8 10; -fx-cursor: hand;">
                         <graphic><SVGPath fill="WHITE" content="M 0 8 H 23 V 1 L 32 11 L 23 21 V 14 H 0 Z"/></graphic>

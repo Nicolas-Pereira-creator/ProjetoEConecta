@@ -1,77 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.geometry.Insets?>
 <?import javafx.geometry.Rectangle2D?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.RadioButton?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ToggleGroup?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
 
-<VBox minHeight="350.0" minWidth="610.0" prefHeight="350.0" prefWidth="610.0" style="-fx-background-color: white; -fx-font-family: 'Segoe UI'; -fx-font-size: 12px; -fx-text-fill: #333333; -fx-accent: #0076df; -fx-focus-color: #0076df;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaCadastroCliente">
-    <padding><Insets bottom="10" left="5" right="5" top="24" /></padding>
-
+<StackPane fx:id="areaCadastro" prefWidth="1280" prefHeight="720" style="-fx-background-color: white;"
+           xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaCadastroCliente">
+    <Group>
+<VBox fx:id="conteudoCadastro" maxWidth="628" maxHeight="360" minWidth="628" minHeight="360" prefWidth="628" prefHeight="360" spacing="0"
+      style="-fx-background-color: white; -fx-border-color: #888888; -fx-padding: 24 6 10 6; -fx-font-family: 'Segoe UI'; -fx-font-size: 12px; -fx-accent: #0076df;"
+      >
     <VBox spacing="5">
         <HBox alignment="CENTER_LEFT" spacing="4">
             <ImageView fitHeight="16" fitWidth="18" preserveRatio="true">
-                <image><Image url="@../../../../assets/logo_econecta.png" /></image>
-                <viewport><Rectangle2D height="540" minX="485" minY="190" width="710" /></viewport>
+                <image><Image url="@../../../../assets/logo_econecta.png"/></image>
+                <viewport><Rectangle2D height="540" minX="485" minY="190" width="710"/></viewport>
             </ImageView>
-            <HBox alignment="CENTER_LEFT">
-                <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #159447;" text="Eco" />
-                <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0076df;" text="necta" />
-            </HBox>
+            <HBox><Label text="Eco" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #159447;"/><Label text="necta" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #00a4ef;"/></HBox>
         </HBox>
-        <Label style="-fx-font-family: 'Georgia'; -fx-font-size: 16px; -fx-text-fill: black;" text="Crie sua conta no Econecta" />
-        <Label style="-fx-font-size: 12px; -fx-text-fill: #333333;" text="Conte um pouco sobre você e já começa a fazer a diferença!" />
+        <Label text="Crie sua conta no Econecta" style="-fx-font-family: 'Georgia'; -fx-font-size: 16px; -fx-text-fill: black;"/>
+        <Label text="Conte um pouco sobre você e já começa a fazer a diferença!" style="-fx-font-size: 9px; -fx-text-fill: #333333;"/>
     </VBox>
-
-    <GridPane hgap="28" maxWidth="450" vgap="14">
-        <VBox.margin><Insets bottom="16" top="25" /></VBox.margin>
-        <columnConstraints>
-            <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
-            <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
-        </columnConstraints>
-        <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="0">
-            <Label text="Nome Usuário/Empresa" />
-            <TextField fx:id="nomeCliente" accessibleText="Nome Usuário/Empresa" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;" />
-        </VBox>
-        <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="0">
-            <Label text="E-mail" />
-            <TextField fx:id="emailCliente" accessibleText="E-mail" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;" />
-        </VBox>
-        <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="1">
-            <Label text="Telefone" />
-            <TextField fx:id="telefoneCliente" accessibleText="Telefone" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;" />
-        </VBox>
-        <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="1">
-            <Label text="CPF/CNPJ" />
-            <TextField fx:id="cpfCliente" accessibleText="CPF/CNPJ" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;" />
-        </VBox>
-        <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="2">
-            <Label text="Senha" />
-            <PasswordField fx:id="senhaUsuario" accessibleText="Senha" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;" />
-        </VBox>
-      <rowConstraints>
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-      </rowConstraints>
-    </GridPane>
-
-    <Region VBox.vgrow="ALWAYS" />
+    <HBox spacing="10" style="-fx-padding: 16 14 0 0;">
+        <Button fx:id="botaoFotoPerfil" onAction="#onFotoPerfilClick" accessibleText="Adicionar foto de perfil" minWidth="122" prefWidth="122" minHeight="140" prefHeight="140"
+                style="-fx-background-color: white; -fx-border-color: #999999; -fx-padding: 10 5; -fx-cursor: hand;">
+            <graphic>
+                <VBox alignment="CENTER" spacing="5">
+                    <StackPane>
+                        <Circle radius="26" fill="#0873d0"/>
+                        <SVGPath fill="WHITE" fillRule="EVEN_ODD" content="M 1 8 H 7 L 10 3 H 19 L 22 8 H 28 V 29 H 1 Z M 15 11 A 7 7 0 1 0 15 25 A 7 7 0 1 0 15 11 M 15 14 A 4 4 0 1 1 15 22 A 4 4 0 1 1 15 14" />
+                        <SVGPath translateX="-13" translateY="-13" fill="WHITE" content="M 0 4 H 4 V 0 H 7 V 4 H 11 V 7 H 7 V 11 H 4 V 7 H 0 Z"/>
+                    </StackPane>
+                    <Label text="Tire sua foto" style="-fx-font-size: 8px; -fx-font-weight: bold;"/>
+                    <Label text="Sua foto ajuda a gerar mais&#10;confiança na plataforma" textAlignment="CENTER" style="-fx-font-size: 7px; -fx-font-weight: bold;"/>
+                </VBox>
+            </graphic>
+        </Button>
+        <GridPane hgap="36" vgap="5" HBox.hgrow="ALWAYS">
+            <columnConstraints><ColumnConstraints percentWidth="50" hgrow="ALWAYS"/><ColumnConstraints percentWidth="50" hgrow="ALWAYS"/></columnConstraints>
+<VBox spacing="2" GridPane.columnIndex="0" GridPane.rowIndex="0"><HBox spacing="3"><Label text="Nome Usuário/Empresa"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox><TextField fx:id="nomeCliente" accessibleText="Nome Usuário/Empresa" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;"/></VBox>
+<VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="0"><HBox spacing="3"><Label text="E-mail"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox><TextField fx:id="emailCliente" accessibleText="E-mail" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;"/></VBox>
+<VBox spacing="2" GridPane.columnIndex="0" GridPane.rowIndex="1"><HBox spacing="3"><Label text="Telefone"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox><TextField fx:id="telefoneCliente" accessibleText="Telefone" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;"/></VBox>
+<VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="1"><HBox spacing="3"><Label text="CPF/CNPJ"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox><TextField fx:id="cpfCliente" accessibleText="CPF/CNPJ" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;"/></VBox>
+<VBox spacing="2" GridPane.columnIndex="0" GridPane.rowIndex="2"><HBox spacing="3"><Label text="Localização"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox><TextField fx:id="localizacaoCliente" accessibleText="Localização" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;"/></VBox>
+<VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="2"><HBox spacing="3"><Label text="Senha"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox><PasswordField fx:id="senhaUsuario" accessibleText="Senha" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;"/></VBox>
+        </GridPane>
+    </HBox>
+    <Region VBox.vgrow="ALWAYS"/>
     <HBox alignment="BOTTOM_LEFT" spacing="26">
         <RadioButton fx:id="pessoaFisica" accessibleText="Pessoa Física" selected="true" style="-fx-background-color: white; -fx-border-color: #8b8b8b; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 5; -fx-alignment: top-left; -fx-graphic-text-gap: 3; -fx-min-width: 156; -fx-pref-width: 156; -fx-min-height: 53; -fx-pref-height: 53; -fx-font-size: 8px; -fx-cursor: hand;" userData="pf">
             <toggleGroup>
@@ -102,7 +81,9 @@
             </graphic>
         </RadioButton>
         <Region HBox.hgrow="ALWAYS" />
-        <Button fx:id="botaoCancelar" mnemonicParsing="false" style="-fx-background-color: #d4f3e1; -fx-background-radius: 8; -fx-text-fill: black; -fx-font-size: 12px; -fx-font-weight: bold; -fx-min-width: 75; -fx-pref-height: 32; -fx-cursor: hand;" text="Cancelar" />
+        <Button fx:id="botaoCancelar" onAction="#onCancelarClick" mnemonicParsing="false" style="-fx-background-color: #d4f3e1; -fx-background-radius: 8; -fx-text-fill: black; -fx-font-size: 12px; -fx-font-weight: bold; -fx-min-width: 75; -fx-pref-height: 32; -fx-cursor: hand;" text="Cancelar" />
         <Button fx:id="botaoCadastrar" mnemonicParsing="false" onAction="#onCadastrarClick" style="-fx-background-color: #d4f3e1; -fx-background-radius: 8; -fx-text-fill: black; -fx-font-size: 12px; -fx-font-weight: bold; -fx-min-width: 75; -fx-pref-height: 32; -fx-cursor: hand;" text="Cadastrar" />
     </HBox>
 </VBox>
+    </Group>
+</StackPane>

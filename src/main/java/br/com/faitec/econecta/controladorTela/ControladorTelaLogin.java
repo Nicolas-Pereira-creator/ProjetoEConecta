@@ -5,6 +5,8 @@ import br.com.faitec.econecta.cadastros.Usuario;
 import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoUsuario;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.CheckBox;
+import br.com.faitec.econecta.manipulacaoArquivo.ArquivoPreferenciaLogin;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
@@ -13,6 +15,33 @@ import java.util.List;
 
 public class ControladorTelaLogin {
     public static final String FXML_PATH = "tela-login.fxml";
+    private final ArquivoPreferenciaLogin preferenciaLogin = new ArquivoPreferenciaLogin();
+
+    @FXML
+    private CheckBox lembrarDeMim;
+
+    @FXML
+    private void initialize() {
+        try {
+            String usuario = preferenciaLogin.lerUsuario();
+            campoUsuario.setText(usuario);
+            lembrarDeMim.setSelected(!usuario.isBlank());
+        } catch (IOException erro) {
+            mostrarAviso("Não foi possível carregar o usuário lembrado.");
+        }
+    }
+
+    @FXML
+    private void onLembrarDeMimClick() {
+        if (!lembrarDeMim.isSelected()) {
+            try {
+                preferenciaLogin.esquecerUsuario();
+            } catch (IOException erro) {
+                lembrarDeMim.setSelected(true);
+                mostrarAviso("Não foi possível apagar o usuário lembrado. Tente novamente.");
+            }
+        }
+    }
 
     @FXML
     private TextField campoUsuario;
@@ -45,6 +74,15 @@ public class ControladorTelaLogin {
 
         for (Usuario cadastrado : usuarios) {
             if (cadastrado.getNome().equals(usuario) && cadastrado.getSenha().equals(senha)) {
+                try {
+                    if (lembrarDeMim.isSelected()) {
+                        preferenciaLogin.salvarUsuario(usuario);
+                    } else {
+                        preferenciaLogin.esquecerUsuario();
+                    }
+                } catch (IOException erro) {
+                    mostrarAviso("Login realizado, mas não foi possível salvar a preferência de lembrar o usuário.");
+                }
                 try {
                     ControladorDeCena.trocarCena(ControladorTelaHomePage.FXML_PATH);
                 } catch (IOException e) {
