@@ -8,7 +8,7 @@ public class RascunhoDoacao {
     public final String id = UUID.randomUUID().toString();
     public String categoria = "";
     public String descricao = "";
-    public String status = "";
+    public String status = "Disponível";
     public String quantidade = "";
     public String estadoItem = "OTIMO";
     public String estadoEndereco = "";

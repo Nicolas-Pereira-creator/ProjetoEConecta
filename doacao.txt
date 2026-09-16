@@ -1,1 +1,10 @@
-0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;fgfgf;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png
+0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;Disponível;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png
+1efa22d6-12a0-4a51-a677-86e47d508cd7;ghdfgf;gfg;Disponível;4;OTIMO;gfgfg;gfgfg;f4;4;dados/doacoes/1efa22d6-12a0-4a51-a677-86e47d508cd7/fotos/b1dccbef-44c7-4917-bfbd-fbb68fa11069.png
+0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;Disponível;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png
+1efa22d6-12a0-4a51-a677-86e47d508cd7;ghdfgf;gfg;Disponível;4;OTIMO;gfgfg;gfgfg;f4;4;dados/doacoes/1efa22d6-12a0-4a51-a677-86e47d508cd7/fotos/b1dccbef-44c7-4917-bfbd-fbb68fa11069.png
+0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;Disponível;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png
+1efa22d6-12a0-4a51-a677-86e47d508cd7;ghdfgf;gfg;Disponível;4;OTIMO;gfgfg;gfgfg;f4;4;dados/doacoes/1efa22d6-12a0-4a51-a677-86e47d508cd7/fotos/b1dccbef-44c7-4917-bfbd-fbb68fa11069.png
+0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;Disponível;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png
+1efa22d6-12a0-4a51-a677-86e47d508cd7;ghdfgf;gfg;Disponível;4;OTIMO;gfgfg;gfgfg;f4;4;dados/doacoes/1efa22d6-12a0-4a51-a677-86e47d508cd7/fotos/b1dccbef-44c7-4917-bfbd-fbb68fa11069.png
+0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;Disponível;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png
+1efa22d6-12a0-4a51-a677-86e47d508cd7;ghdfgf;gfg;Disponível;4;OTIMO;gfgfg;gfgfg;f4;4;dados/doacoes/1efa22d6-12a0-4a51-a677-86e47d508cd7/fotos/b1dccbef-44c7-4917-bfbd-fbb68fa11069.png

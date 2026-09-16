@@ -134,7 +134,7 @@ public class ControladorTelaCadastroRecurso {
         dados.quantidade = campoQuantidade.getText().trim();
         dados.descricao = campoDescricao.getText().trim();
         dados.estadoItem = estadoItem.getSelectedToggle() == null ? "" : estadoItem.getSelectedToggle().getUserData().toString();
-        dados.status = campoStatus.getText().trim();
+        dados.status = "Disponível";
         dados.estadoEndereco = campoEstadoEndereco.getText().trim();
         dados.cidade = campoCidade.getText().trim();
         dados.endereco = campoEndereco.getText().trim();
