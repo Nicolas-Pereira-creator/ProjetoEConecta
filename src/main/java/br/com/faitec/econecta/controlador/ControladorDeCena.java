@@ -18,11 +18,6 @@ public class ControladorDeCena {
         FXMLLoader loader = new FXMLLoader(ControladorDeCena.class.getResource("/br/com/faitec/econecta/" + fxmlPath));
         Parent root = loader.load();
         stage.setTitle("E-Conecta");
-        stage.setMinWidth(800);
-        stage.setMinHeight(600);
         stage.setScene(new Scene(root));
-        if ("tela-cadastro-usuario.fxml".equals(fxmlPath)) {
-            stage.setMaximized(true);
-        }
     }
 }
