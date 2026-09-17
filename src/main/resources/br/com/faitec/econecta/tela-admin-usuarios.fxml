@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane fx:id="raiz" userData="usuarios" prefWidth="1366" prefHeight="768" styleClass="admin-home" stylesheets="@admin-home.css"
+ xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaAdminLista">
+ <left><fx:include fx:id="menuLateral" source="menu-lateral.fxml"/></left>
+ <center><VBox spacing="20" styleClass="admin-conteudo">
+  <HBox alignment="CENTER_LEFT"><Label text="Usuários" styleClass="saudacao"/><Region HBox.hgrow="ALWAYS"/><Button text="Atualizar" onAction="#atualizar" styleClass="atualizar"/></HBox>
+  <Label fx:id="mensagem" wrapText="true"/>
+  <TableView fx:id="tabela" VBox.vgrow="ALWAYS"/>
+ </VBox></center>
+</BorderPane>

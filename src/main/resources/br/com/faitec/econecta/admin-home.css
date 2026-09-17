@@ -1,0 +1,22 @@
+.admin-home { -fx-background-color: white; -fx-font-family: "Arial"; -fx-font-size: 14px; }
+.admin-scroll, .admin-scroll > .viewport { -fx-background-color: white; }
+.admin-conteudo { -fx-padding: 28 22; }
+.saudacao { -fx-font-size: 20px; -fx-font-weight: bold; }
+.subtitulo { -fx-font-size: 17px; }
+.indicador, .painel { -fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16; }
+.indicador { -fx-alignment: center; -fx-min-height: 112; -fx-spacing: 6; -fx-padding: 10; }
+.indicador > .label { -fx-font-weight: bold; -fx-text-alignment: center; }
+.indicador .numero { -fx-font-size: 34px; }
+.painel { -fx-min-height: 300; }
+.titulo-painel { -fx-font-weight: bold; }
+.legenda-categoria { -fx-font-weight: bold; -fx-font-size: 15px; }
+.chart { -fx-padding: 0; }
+.chart-pie { -fx-border-color: white; -fx-border-width: 2; }
+.foto-recente { -fx-background-color: #f4f6f4; -fx-background-radius: 8; }
+.status-recente { -fx-padding: 9; -fx-background-radius: 12; -fx-font-weight: bold; }
+.disponivel { -fx-background-color: #cfebcb; }
+.reservada { -fx-background-color: #d7f1ff; }
+.analise { -fx-background-color: #fff0c2; }
+.finalizada { -fx-background-color: #ececec; }
+.atualizar { -fx-background-color: #d0e8d3; -fx-text-fill: #218d2f; -fx-background-radius: 12; -fx-padding: 8 14; -fx-cursor: hand; }
+.erro { -fx-text-fill: #b3261e; }

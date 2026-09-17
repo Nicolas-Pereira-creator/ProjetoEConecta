@@ -24,6 +24,11 @@
             <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_home.png"/></image>
         </ImageView></graphic>
     </Button>
+    <Button fx:id="botaoUsuarios" text="Usuários" onAction="#onUsuariosClick" styleClass="menu-item" visible="false" managed="false">
+        <graphic><ImageView fx:id="iconeUsuarios" fitWidth="32" fitHeight="32" preserveRatio="true">
+            <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_usuario.png"/></image>
+        </ImageView></graphic>
+    </Button>
     <Button fx:id="botaoDoar" text="Doar" onAction="#onDoarClick" styleClass="menu-item">
         <graphic><ImageView fx:id="iconeDoar" fitWidth="32" fitHeight="32" preserveRatio="true">
             <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_doar.png"/></image>
