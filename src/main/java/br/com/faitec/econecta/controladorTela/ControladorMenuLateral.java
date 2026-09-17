@@ -25,6 +25,11 @@ public class ControladorMenuLateral {
     private Button botaoSelecionado;
     private String estiloMenu;
     @FXML private Button botaoInicio;
+    @FXML private Button botaoUsuarios;
+    @FXML private Button botaoDoacoesAdmin;
+    @FXML private ImageView iconeDoacoesAdmin;
+    @FXML private Button botaoAprovacao;
+    @FXML private ImageView iconeUsuarios;
     @FXML private Button botaoDoar;
     @FXML private Button botaoMinhasDoacoes;
     @FXML private Button botaoMinhasSolicitacoes;
@@ -39,6 +44,23 @@ public class ControladorMenuLateral {
 
     @FXML
     private void initialize() {
+        boolean admin = br.com.faitec.econecta.apoio.SessaoUsuario.administrador();
+        botaoUsuarios.setVisible(admin);
+        botaoUsuarios.setManaged(admin);
+        botaoAprovacao.setVisible(admin);
+        botaoAprovacao.setManaged(admin);
+        botaoDoacoesAdmin.setVisible(admin);
+        botaoDoacoesAdmin.setManaged(admin);
+        botaoDoar.setVisible(!admin);
+        botaoDoar.setManaged(!admin);
+        estiloMenu = menuLateral.getStyle();
+        for (Button botao : java.util.List.of(botaoInicio, botaoUsuarios, botaoDoacoesAdmin, botaoDoar,
+                botaoMinhasDoacoes, botaoMinhasSolicitacoes, botaoAprovacao)) {
+            estilosBase.put(botao, botao.getStyle());
+            botao.hoverProperty().addListener((o, anterior, atual) -> atualizarEstilo(botao));
+        }
+        icones.put(botaoUsuarios, iconeUsuarios);
+        icones.put(botaoDoacoesAdmin, iconeDoacoesAdmin);
         icones.put(botaoInicio, iconeInicio);
         icones.put(botaoDoar, iconeDoar);
         icones.put(botaoMinhasDoacoes, iconeMinhasDoacoes);
@@ -69,7 +91,7 @@ public class ControladorMenuLateral {
         switch (tela) {
             case "tela-admin-home.fxml", "tela-homepage.fxml", "tela-principal-RecursosDisponiveis.fxml" -> selecionarInicio();
             case "tela-admin-usuarios.fxml" -> selecionar(botaoUsuarios);
-            case "tela-admin-doacoes.fxml" -> selecionarDoar();
+            case "tela-admin-doacoes.fxml" -> selecionar(botaoDoacoesAdmin);
             case "tela-cadastro-recurso.fxml", "tela-cadastro-recursos2.fxml" -> selecionarDoar();
             case "tela-minhas-doacoes.fxml", "tela-principal-Pedidos.fxml" -> selecionarMinhasDoacoes();
             case "tela-minhas-solicitacoes.fxml", "tela-principal-MeusPedidos.fxml",
@@ -94,8 +116,32 @@ public class ControladorMenuLateral {
         });
     }
 
-    @FXML private void onInicioClick() { abrir("tela-homepage.fxml"); }
-    @FXML private void onDoarClick() { abrir("tela-cadastro-recurso.fxml"); }
+    private void atualizarEstilo(Button botao) {
+        botao.setStyle(estilosBase.get(botao) + (botao == botaoSelecionado
+                ? estiloSelecionado : botao.isHover() ? estiloHover : ""));
+        botao.setAccessibleHelp(botao == botaoSelecionado ? "Página atual" : null);
+    }
+
+    @FXML private void onInicioClick() {
+        abrir(br.com.faitec.econecta.apoio.SessaoUsuario.administrador()
+                ? "tela-admin-home.fxml" : "tela-homepage.fxml");
+    }
+    @FXML private void onUsuariosClick() {
+        if (br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) abrir("tela-admin-usuarios.fxml");
+    }
+    @FXML private void onDoacoesAdminClick() {
+        if (br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) abrir("tela-admin-doacoes.fxml");
+    }
+    @FXML private void onDoarClick() {
+        abrir("tela-cadastro-recurso.fxml");
+    }
+    @FXML private void onAprovacaoClick() {
+        try {
+            ControladorTelaCadastroRecurso.abrirAprovacao();
+        } catch (IOException erro) {
+            new Alert(Alert.AlertType.ERROR, "Não foi possível abrir as doações para aprovação.").showAndWait();
+        }
+    }
     @FXML private void onMinhasDoacoesClick() { abrir("tela-minhas-doacoes.fxml"); }
     @FXML private void onMinhasSolicitacoesClick() { abrir("tela-minhas-solicitacoes.fxml"); }
 
