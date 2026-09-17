@@ -21,6 +21,7 @@ public class ControladorMenuLateral {
     private static final Color VERDE = Color.web("#218D2F");
 
     @FXML private VBox menuLateral;
+    @FXML private String estiloNormal, estiloSelecionado, estiloLateral, estiloLateralInicio;
     @FXML private Button botaoInicio;
     @FXML private Button botaoUsuarios;
     @FXML private ImageView iconeUsuarios;
@@ -88,9 +89,11 @@ public class ControladorMenuLateral {
     public void selecionarMinhasSolicitacoes() { selecionar(botaoMinhasSolicitacoes); }
 
     private void selecionar(Button selecionado) {
+        menuLateral.setStyle(selecionado == botaoInicio ? estiloLateralInicio : estiloLateral);
         menuLateral.pseudoClassStateChanged(INICIO, selecionado == botaoInicio);
         icones.forEach((botao, icone) -> {
             boolean ativo = botao == selecionado;
+            botao.setStyle(ativo ? estiloSelecionado : estiloNormal);
             botao.pseudoClassStateChanged(SELECIONADO, ativo);
             botao.setAccessibleHelp(ativo ? "Página atual" : null);
             icone.setImage((ativo ? imagensSelecionadas : imagensNormais).get(botao));

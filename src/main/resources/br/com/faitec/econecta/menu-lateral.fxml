@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
 <?import javafx.geometry.Rectangle2D?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
@@ -6,40 +7,46 @@
 
 <VBox fx:id="menuLateral" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="br.com.faitec.econecta.controladorTela.ControladorMenuLateral"
-      prefWidth="292" minWidth="292" maxWidth="292" spacing="32"
-      stylesheets="@menu-lateral.css" styleClass="menu-lateral">
-    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="menu-logo">
+      prefWidth="292" minWidth="292" maxWidth="292" spacing="32" styleClass="menu-lateral" style="-fx-background-color: white; -fx-border-color: transparent; -fx-border-width: 0 1 0 0; -fx-padding: 24 12; -fx-font-family: &quot;Arial&quot;;">
+ <fx:define>
+  <String fx:id="estiloNormal" fx:value=" -fx-background-color: transparent; -fx-background-radius: 28; -fx-border-radius: 28; -fx-border-color: transparent; -fx-border-width: 1; -fx-text-fill: black; -fx-font-size: 18px; -fx-font-weight: bold; -fx-alignment: center-left; -fx-graphic-text-gap: 14; -fx-padding: 8 16; -fx-min-width: 190; -fx-min-height: 48; -fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;"/>
+  <String fx:id="estiloSelecionado" fx:value=" -fx-background-color: transparent; -fx-background-radius: 28; -fx-border-radius: 28; -fx-border-color: transparent; -fx-border-width: 1; -fx-text-fill: black; -fx-font-size: 18px; -fx-font-weight: bold; -fx-alignment: center-left; -fx-graphic-text-gap: 14; -fx-padding: 8 16; -fx-min-width: 190; -fx-min-height: 48; -fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-text-fill: #218D2F; -fx-background-color: rgba(33,141,47,0.25);"/>
+  <String fx:id="estiloLateral" fx:value=" -fx-background-color: white; -fx-border-color: transparent; -fx-border-width: 0 1 0 0; -fx-padding: 24 12; -fx-font-family: &quot;Arial&quot;;"/>
+  <String fx:id="estiloLateralInicio" fx:value=" -fx-background-color: white; -fx-border-color: transparent; -fx-border-width: 0 1 0 0; -fx-padding: 24 12; -fx-font-family: &quot;Arial&quot;; -fx-border-color: #cce7cf;"/>
+ </fx:define>
+
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="menu-logo" style="-fx-padding: 0 14;">
         <ImageView fitWidth="46" fitHeight="38" preserveRatio="true">
             <image><Image url="@../../../../assets/logo_econecta.png"/></image>
             <viewport><Rectangle2D minX="485" minY="190" width="710" height="540"/></viewport>
         </ImageView>
         <HBox alignment="CENTER_LEFT" accessibleText="Econecta">
-            <Label text="Eco" styleClass="logo-eco"/>
-            <Label text="necta" styleClass="logo-necta"/>
+            <Label text="Eco" styleClass="logo-eco" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #218D2F;"/>
+            <Label text="necta" styleClass="logo-necta" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #10a5ef;"/>
         </HBox>
     </HBox>
     <Region minHeight="0" prefHeight="0"/>
-    <Button fx:id="botaoInicio" text="Início" onAction="#onInicioClick" styleClass="menu-item">
+    <Button fx:id="botaoInicio" text="Início" onAction="#onInicioClick" styleClass="menu-item" style="-fx-background-color: transparent; -fx-background-radius: 28; -fx-border-radius: 28; -fx-border-color: transparent; -fx-border-width: 1; -fx-text-fill: black; -fx-font-size: 18px; -fx-font-weight: bold; -fx-alignment: center-left; -fx-graphic-text-gap: 14; -fx-padding: 8 16; -fx-min-width: 190; -fx-min-height: 48; -fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;">
         <graphic><ImageView fx:id="iconeInicio" fitWidth="32" fitHeight="32" preserveRatio="true">
             <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_home.png"/></image>
         </ImageView></graphic>
     </Button>
-    <Button fx:id="botaoUsuarios" text="Usuários" onAction="#onUsuariosClick" styleClass="menu-item" visible="false" managed="false">
+    <Button fx:id="botaoUsuarios" text="Usuários" onAction="#onUsuariosClick" styleClass="menu-item" style="-fx-background-color: transparent; -fx-background-radius: 28; -fx-border-radius: 28; -fx-border-color: transparent; -fx-border-width: 1; -fx-text-fill: black; -fx-font-size: 18px; -fx-font-weight: bold; -fx-alignment: center-left; -fx-graphic-text-gap: 14; -fx-padding: 8 16; -fx-min-width: 190; -fx-min-height: 48; -fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;" visible="false" managed="false">
         <graphic><ImageView fx:id="iconeUsuarios" fitWidth="32" fitHeight="32" preserveRatio="true">
             <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_usuario.png"/></image>
         </ImageView></graphic>
     </Button>
-    <Button fx:id="botaoDoar" text="Doar" onAction="#onDoarClick" styleClass="menu-item">
+    <Button fx:id="botaoDoar" text="Doar" onAction="#onDoarClick" styleClass="menu-item" style="-fx-background-color: transparent; -fx-background-radius: 28; -fx-border-radius: 28; -fx-border-color: transparent; -fx-border-width: 1; -fx-text-fill: black; -fx-font-size: 18px; -fx-font-weight: bold; -fx-alignment: center-left; -fx-graphic-text-gap: 14; -fx-padding: 8 16; -fx-min-width: 190; -fx-min-height: 48; -fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;">
         <graphic><ImageView fx:id="iconeDoar" fitWidth="32" fitHeight="32" preserveRatio="true">
             <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_doar.png"/></image>
         </ImageView></graphic>
     </Button>
-    <Button fx:id="botaoMinhasDoacoes" text="Minhas Doações" onAction="#onMinhasDoacoesClick" styleClass="menu-item">
+    <Button fx:id="botaoMinhasDoacoes" text="Minhas Doações" onAction="#onMinhasDoacoesClick" styleClass="menu-item" style="-fx-background-color: transparent; -fx-background-radius: 28; -fx-border-radius: 28; -fx-border-color: transparent; -fx-border-width: 1; -fx-text-fill: black; -fx-font-size: 18px; -fx-font-weight: bold; -fx-alignment: center-left; -fx-graphic-text-gap: 14; -fx-padding: 8 16; -fx-min-width: 190; -fx-min-height: 48; -fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;">
         <graphic><ImageView fx:id="iconeMinhasDoacoes" fitWidth="32" fitHeight="32" preserveRatio="true">
             <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_quero_doar.png"/></image>
         </ImageView></graphic>
     </Button>
-    <Button fx:id="botaoMinhasSolicitacoes" text="Minhas Solicitações" onAction="#onMinhasSolicitacoesClick" styleClass="menu-item">
+    <Button fx:id="botaoMinhasSolicitacoes" text="Minhas Solicitações" onAction="#onMinhasSolicitacoesClick" styleClass="menu-item" style="-fx-background-color: transparent; -fx-background-radius: 28; -fx-border-radius: 28; -fx-border-color: transparent; -fx-border-width: 1; -fx-text-fill: black; -fx-font-size: 18px; -fx-font-weight: bold; -fx-alignment: center-left; -fx-graphic-text-gap: 14; -fx-padding: 8 16; -fx-min-width: 190; -fx-min-height: 48; -fx-cursor: hand; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;">
         <graphic><ImageView fx:id="iconeMinhasSolicitacoes" fitWidth="32" fitHeight="32" preserveRatio="true">
             <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_receber.png"/></image>
         </ImageView></graphic>
