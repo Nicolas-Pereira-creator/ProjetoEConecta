@@ -15,11 +15,13 @@ import java.nio.file.Path;
 import java.util.List;
 
 public class ControladorTelaAdminHome {
+    @FXML private String estiloLegenda, estiloFoto, estiloSelo, estiloDisponivel,
+            estiloReservada, estiloAnalise, estiloFinalizada;
     @FXML private Label totalDoacoes, doacoesDisponiveis, doacoesAnalise, doacoesFinalizadas, totalUsuarios;
     @FXML private Label mensagem, semCategorias, semRecentes;
     @FXML private PieChart graficoCategorias;
     @FXML private VBox legendaCategorias, listaRecentes;
-    private static final List<String> CORES = List.of("#df35ee", "#fa9c30", "#f33028", "#47752f");
+    @FXML private String corAlimentos, corRoupas, corEletronicos, corOutros, estiloMarcador, estiloFatia;
 
     @FXML private void initialize() { atualizar(); }
 
@@ -64,14 +66,14 @@ public class ControladorTelaAdminHome {
         semCategorias.setVisible(resumo.total() == 0);
         int indice = 0;
         for (var categoria : resumo.categorias().entrySet()) {
-            String cor = CORES.get(indice++);
+            String cor = List.of(corAlimentos, corRoupas, corEletronicos, corOutros).get(indice++);
             String texto = categoria.getKey() + " · " + categoria.getValue();
             Label marcador = new Label();
             marcador.setMinSize(16, 16);
             marcador.setMaxSize(16, 16);
-            marcador.setStyle("-fx-background-radius: 20; -fx-background-color: " + cor);
+            marcador.setStyle(estiloMarcador.formatted(cor));
             Label nome = new Label(texto);
-            nome.getStyleClass().add("legenda-categoria");
+            nome.setStyle(estiloLegenda);
             HBox linha = new HBox(9, marcador, nome);
             linha.setAlignment(Pos.CENTER_LEFT);
             legendaCategorias.getChildren().add(linha);
@@ -79,7 +81,7 @@ public class ControladorTelaAdminHome {
             PieChart.Data fatia = new PieChart.Data(categoria.getKey(), categoria.getValue());
             fatia.nodeProperty().addListener((obs, antes, node) -> {
                 if (node != null) {
-                    node.setStyle("-fx-pie-color: " + cor + ";");
+                    node.setStyle(estiloFatia.formatted(cor));
                     String detalhe = texto + String.format(java.util.Locale.forLanguageTag("pt-BR"),
                             " (%.1f%%)", 100.0 * categoria.getValue() / resumo.total());
                     Tooltip.install(node, new Tooltip(detalhe));
@@ -94,7 +96,7 @@ public class ControladorTelaAdminHome {
         StackPane foto = new StackPane(new Label("Sem foto"));
         foto.setMinSize(66, 66);
         foto.setMaxSize(66, 66);
-        foto.getStyleClass().add("foto-recente");
+        foto.setStyle(estiloFoto);
         for (String caminho : doacao.fotos()) {
             try {
                 Image imagem = new Image(Path.of(caminho).toUri().toString(), 66, 66, true, true);
@@ -112,12 +114,11 @@ public class ControladorTelaAdminHome {
         String status = ResumoAdministrativo.status(doacao.status());
         Label selo = new Label(status);
         selo.setMinWidth(Region.USE_PREF_SIZE);
-        selo.getStyleClass().add("status-recente");
-        selo.getStyleClass().add(switch (status) {
-            case "Disponível" -> "disponivel";
-            case "Reservada" -> "reservada";
-            case "Em análise" -> "analise";
-            default -> "finalizada";
+        selo.setStyle(estiloSelo + switch (status) {
+            case "Disponível" -> estiloDisponivel;
+            case "Reservada" -> estiloReservada;
+            case "Em análise" -> estiloAnalise;
+            default -> estiloFinalizada;
         });
         HBox linha = new HBox(12, foto, descricao, selo);
         linha.setAlignment(Pos.CENTER_LEFT);
