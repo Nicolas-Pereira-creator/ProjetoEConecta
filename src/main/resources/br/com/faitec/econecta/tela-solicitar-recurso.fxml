@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<BorderPane prefWidth="1366" prefHeight="768" style="-fx-background-color: white; -fx-font-family: Arial; -fx-font-size: 14px;"
+            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaSolicitarRecurso">
+    <left><fx:include fx:id="menuLateral" source="menu-lateral.fxml"/></left>
+    <center>
+        <VBox spacing="18" style="-fx-padding: 28;">
+            <Label text="Solicite o que você precisa" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Region prefHeight="20"/>
+            <HBox spacing="24" VBox.vgrow="ALWAYS">
+                <VBox spacing="10" prefWidth="340" minWidth="340">
+                    <StackPane prefHeight="184" style="-fx-border-color: #74caff; -fx-border-radius: 10;">
+                        <ImageView fx:id="imagemRecurso" fitWidth="308" fitHeight="180" preserveRatio="true"/>
+                        <Label fx:id="mensagemFoto" text="Sem foto"/>
+                    </StackPane>
+                    <Label text="Sua mensagem (opcional)"/>
+                    <TextArea fx:id="campoMensagem" wrapText="true" prefHeight="90"/>
+                    <Label text="Localização"/>
+                    <TextField fx:id="campoLocalizacao" promptText="Cidade / UF"/>
+                    <Label text="Sua localização exata não será divulgada. Informe apenas sua cidade e UF."
+                           wrapText="true" maxWidth="Infinity" style="-fx-background-color: #ffe6d5; -fx-background-radius: 10; -fx-padding: 12;"/>
+                </VBox>
+                <VBox spacing="14" HBox.hgrow="ALWAYS">
+                    <Label fx:id="textoCategoria" wrapText="true"/>
+                    <Label fx:id="textoQuantidade"/>
+                    <Label fx:id="textoEndereco" wrapText="true"/>
+                    <Label text="Descrição:" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="textoDescricao" wrapText="true" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+            <HBox alignment="CENTER_LEFT">
+                <Button text="⬅  Voltar" onAction="#onVoltarClick"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="botaoSolicitar" text="Solicitar doação  ➜" onAction="#onSolicitarClick" disable="true"
+                        style="-fx-background-color: #218D2F; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 18;"/>
+            </HBox>
+            <Label text="Após a aprovação o contato será liberado." maxWidth="Infinity" alignment="CENTER_RIGHT"/>
+        </VBox>
+    </center>
+</BorderPane>

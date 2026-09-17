@@ -2,7 +2,6 @@ package br.com.faitec.econecta.cadastros;
 
 import java.util.UUID;
 
-// Mantém os dados entre as etapas Informações e Revisar.
 public class RascunhoDoacao {
     public static RascunhoDoacao atual = new RascunhoDoacao();
     public final String id = UUID.randomUUID().toString();

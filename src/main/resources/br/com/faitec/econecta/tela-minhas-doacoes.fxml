@@ -15,7 +15,6 @@
             fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaMinhasDoacoes">
 
 
-    <!-- GRUPO DOS FILTROS -->
 
     <fx:define>
 
@@ -24,186 +23,12 @@
     </fx:define>
 
 
-    <!-- ================= MENU LATERAL ================= -->
+<left>
+    <fx:include
+            fx:id="menuLateral"
+            source="menu-lateral.fxml"/>
+</left>
 
-    <left>
-
-        <VBox prefWidth="248.0"
-              minWidth="248.0"
-              maxWidth="248.0"
-              spacing="18.0"
-              style="-fx-background-color: #ffffff;
-                     -fx-border-color: transparent #d8f0dd transparent transparent;
-                     -fx-border-width: 0 1 0 0;">
-
-            <padding>
-
-                <Insets bottom="18.0"
-                        left="22.0"
-                        right="10.0"
-                        top="20.0"/>
-
-            </padding>
-
-
-            <!-- LOGO -->
-
-            <HBox alignment="CENTER_LEFT"
-                  spacing="8.0">
-
-                <ImageView fitHeight="45.0"
-                           fitWidth="60.0"
-                           preserveRatio="true">
-
-                    <image>
-
-                        <Image url="@../../../../assets/logo_econecta.png"/>
-
-                    </image>
-
-                </ImageView>
-
-
-                <HBox>
-
-                    <Label text="Eco"
-                           style="-fx-font-size: 20px;
-                                  -fx-font-weight: bold;
-                                  -fx-text-fill: #21952e;"/>
-
-                    <Label text="necta"
-                           style="-fx-font-size: 20px;
-                                  -fx-font-weight: bold;
-                                  -fx-text-fill: #008bfa;"/>
-
-                </HBox>
-
-            </HBox>
-
-
-            <!-- INÍCIO -->
-
-            <Button text="Início"
-                    alignment="CENTER_LEFT"
-                    graphicTextGap="14.0"
-                    mnemonicParsing="false"
-                    onAction="#onInicioClick"
-                    prefHeight="54.0"
-                    prefWidth="220.0"
-                    style="-fx-background-color: transparent;
-                           -fx-text-fill: #333333;
-                           -fx-font-size: 18px;
-                           -fx-font-weight: bold;
-                           -fx-cursor: hand;">
-
-                <graphic>
-
-                    <ImageView fitHeight="28.0"
-                               fitWidth="28.0"
-                               preserveRatio="true">
-
-                        <image>
-
-                            <Image url="@../../../../assets/icons/icone_home.png"/>
-
-                        </image>
-
-                    </ImageView>
-
-                </graphic>
-
-            </Button>
-
-
-            <!-- DOAR -->
-
-            <Button text="Doar"
-                    alignment="CENTER_LEFT"
-                    graphicTextGap="14.0"
-                    mnemonicParsing="false"
-                    onAction="#onDoarClick"
-                    prefHeight="54.0"
-                    prefWidth="220.0"
-                    style="-fx-background-color: transparent;
-                           -fx-text-fill: #333333;
-                           -fx-font-size: 18px;
-                           -fx-font-weight: bold;
-                           -fx-cursor: hand;">
-
-                <graphic>
-
-                    <ImageView fitHeight="28.0"
-                               fitWidth="28.0"
-                               preserveRatio="true">
-
-                        <image>
-
-                            <Image url="@../../../../assets/icons/icone_doar.png"/>
-
-                        </image>
-
-                    </ImageView>
-
-                </graphic>
-
-            </Button>
-
-
-            <!-- RECEBER -->
-
-            <Button text="Receber"
-                    alignment="CENTER_LEFT"
-                    graphicTextGap="14.0"
-                    mnemonicParsing="false"
-                    onAction="#onReceberClick"
-                    prefHeight="54.0"
-                    prefWidth="220.0"
-                    style="-fx-background-color: transparent;
-                           -fx-text-fill: #333333;
-                           -fx-font-size: 18px;
-                           -fx-font-weight: bold;
-                           -fx-cursor: hand;">
-
-                <graphic>
-
-                    <ImageView fitHeight="28.0"
-                               fitWidth="28.0"
-                               preserveRatio="true">
-
-                        <image>
-
-                            <Image url="@../../../../assets/icons/icone_receber.png"/>
-
-                        </image>
-
-                    </ImageView>
-
-                </graphic>
-
-            </Button>
-
-
-            <!-- MINHAS DOAÇÕES SELECIONADO -->
-
-            <Button text="▣   Minhas doações"
-                    alignment="CENTER_LEFT"
-                    mnemonicParsing="false"
-                    onAction="#onMinhasDoacoesClick"
-                    prefHeight="54.0"
-                    prefWidth="220.0"
-                    style="-fx-background-color: #0784E8;
-                           -fx-background-radius: 28;
-                           -fx-text-fill: white;
-                           -fx-font-size: 18px;
-                           -fx-font-weight: bold;
-                           -fx-cursor: hand;"/>
-
-        </VBox>
-
-    </left>
-
-
-    <!-- ================= CONTEÚDO ================= -->
 
     <center>
 
@@ -220,7 +45,6 @@
             </padding>
 
 
-            <!-- TÍTULO -->
 
             <Label text="Minhas doações"
                    style="-fx-font-size: 28px;
@@ -233,8 +57,7 @@
                           -fx-text-fill: #333333;"/>
 
 
-            <!-- AVISO SOBRE DOAÇÕES ANTIGAS -->
-
+  
             <Label fx:id="avisoAntigas"
                    text="Existem doações antigas sem usuário vinculado. Elas não aparecem nesta lista."
                    wrapText="true"
@@ -246,7 +69,6 @@
                           -fx-padding: 10 14;"/>
 
 
-            <!-- ================= FILTROS ================= -->
 
             <HBox spacing="8"
                   alignment="CENTER_LEFT">
@@ -327,7 +149,6 @@
             </HBox>
 
 
-            <!-- ================= CABEÇALHO ================= -->
 
             <GridPane hgap="16"
                       style="-fx-padding: 6 16 0 16;">
@@ -376,7 +197,6 @@
             </GridPane>
 
 
-            <!-- MENSAGEM -->
 
             <Label fx:id="mensagem"
                    visible="false"
@@ -387,7 +207,6 @@
                           -fx-padding: 18;"/>
 
 
-            <!-- ================= LISTA ================= -->
 
             <ScrollPane fitToWidth="true"
                         hbarPolicy="NEVER"

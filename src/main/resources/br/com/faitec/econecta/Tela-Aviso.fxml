@@ -1,20 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-
-<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #636e72;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
-   <children>
-      <ImageView fitHeight="329.0" fitWidth="231.0" layoutX="91.0" layoutY="185.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../../assets/Perigo.png" />
-         </image>
-      </ImageView>
-      <DialogPane contentText="O  programa NÃO se responsabiliza pela entrega nem pelo estado de conservação dos itens doados." expanded="true" focusTraversable="true" headerText="AVISO" layoutX="249.0" layoutY="252.0" prefHeight="97.0" prefWidth="461.0" style="-fx-border-color: #000000;">
-         <buttonTypes>
-            <ButtonType fx:constant="NEXT" />
-         </buttonTypes>
-      </DialogPane>
-   </children>
-</AnchorPane>
+<BorderPane prefWidth="1366" prefHeight="768" style="-fx-background-color: white;"
+            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1">
+    <left><fx:include fx:id="menuLateral" source="menu-lateral.fxml"/></left>
+    <center>
+        <VBox spacing="18" alignment="CENTER" style="-fx-padding: 32;">
+            <Label text="AVISO" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label text="O programa NÃO se responsabiliza pela entrega nem pelo estado de conservação dos itens doados." wrapText="true" maxWidth="560"/>
+        </VBox>
+    </center>
+</BorderPane>

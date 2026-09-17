@@ -1,11 +1,14 @@
 package br.com.faitec.econecta.controlador;
 
+import br.com.faitec.econecta.controladorTela.ControladorMenuLateral;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.function.Consumer;
 
 public class ControladorDeCena {
     private static Stage stage;
@@ -15,8 +18,27 @@ public class ControladorDeCena {
     }
 
     public static void trocarCena(String fxmlPath) throws IOException {
+        trocarCena(fxmlPath, controlador -> {});
+    }
+
+    public static <T> void trocarCena(String fxmlPath, Consumer<T> configurar) throws IOException {
         FXMLLoader loader = new FXMLLoader(ControladorDeCena.class.getResource("/br/com/faitec/econecta/" + fxmlPath));
         Parent root = loader.load();
+        configurar.accept(loader.getController());
+        if (!fxmlPath.equals("tela-login.fxml") && !fxmlPath.equals("tela-cadastro-usuario.fxml")) {
+            ControladorMenuLateral menu = (ControladorMenuLateral) loader.getNamespace().get("menuLateralController");
+            // Novas telas também recebem o componente, mesmo sem um fx:include próprio.
+            if (menu == null) {
+                FXMLLoader menuLoader = new FXMLLoader(ControladorDeCena.class.getResource(
+                        "/br/com/faitec/econecta/menu-lateral.fxml"));
+                Parent lateral = menuLoader.load();
+                BorderPane estrutura = new BorderPane(root);
+                estrutura.setLeft(lateral);
+                root = estrutura;
+                menu = menuLoader.getController();
+            }
+            menu.selecionarTela(fxmlPath);
+        }
         stage.setTitle("E-Conecta");
         stage.setScene(new Scene(root));
     }
