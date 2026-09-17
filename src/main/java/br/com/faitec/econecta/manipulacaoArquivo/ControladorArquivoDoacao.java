@@ -10,6 +10,39 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ControladorArquivoDoacao {
+    public static synchronized void avaliarRecurso(String id, boolean aprovar) throws IOException {
+        if (!br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) {
+            throw new IllegalArgumentException("Somente administradores podem avaliar recursos.");
+        }
+        Doacao doacao = lerDoacoes().stream().filter(d -> d.id().equals(id)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Doação não encontrada."));
+        if (!"Em análise".equals(doacao.status())) {
+            throw new IllegalArgumentException("Esta doação já foi avaliada. Atualize a lista.");
+        }
+        Path arquivo = Path.of("doacao.txt").toAbsolutePath();
+        List<String> linhas = new ArrayList<>(Files.readAllLines(arquivo));
+        for (int i = 0; i < linhas.size(); i++) {
+            if (linhas.get(i).isBlank()) continue;
+            List<String> campos = separarCampos(linhas.get(i));
+            if (!id.equals(campos.getFirst())) continue;
+            campos.set(3, aprovar ? "Disponível" : "Recusada");
+            linhas.set(i, String.join(";", campos.stream().map(c -> c.replace("\\", "\\\\")
+                    .replace(";", "\\;").replace("\r", "\\r").replace("\n", "\\n")).toList()));
+        }
+        Path temporario = Files.createTempFile(arquivo.getParent(), "doacoes-", ".tmp");
+        try {
+            Files.write(temporario, linhas);
+            try {
+                Files.move(temporario, arquivo, java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            } catch (java.nio.file.AtomicMoveNotSupportedException e) {
+                Files.move(temporario, arquivo, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally {
+            Files.deleteIfExists(temporario);
+        }
+    }
+
     public static List<Doacao> lerDoacoes() throws IOException {
         List<String> linhas;
         try {
@@ -62,7 +95,7 @@ public class ControladorArquivoDoacao {
     public static void salvarDoacao(RascunhoDoacao doacao) throws IOException {
         String doador = br.com.faitec.econecta.apoio.SessaoUsuario.identificador();
         if (doador.isBlank()) throw new IllegalArgumentException("Entre na sua conta para cadastrar uma doação.");
-        doacao.status = "Disponível";
+        doacao.status = "Em análise";
         doacao.validar();
         List<Path> fotos = new ArquivoFotosDoacao().listar();
         if (fotos.isEmpty()) throw new IllegalArgumentException("Adicione pelo menos uma foto da doação.");

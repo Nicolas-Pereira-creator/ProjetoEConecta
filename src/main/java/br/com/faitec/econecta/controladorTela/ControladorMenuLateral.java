@@ -1,7 +1,6 @@
 package br.com.faitec.econecta.controladorTela;
 
 import br.com.faitec.econecta.controlador.ControladorDeCena;
-import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -16,14 +15,20 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class ControladorMenuLateral {
-    private static final PseudoClass SELECIONADO = PseudoClass.getPseudoClass("selecionado");
-    private static final PseudoClass INICIO = PseudoClass.getPseudoClass("inicio");
     private static final Color VERDE = Color.web("#218D2F");
 
     @FXML private VBox menuLateral;
-    @FXML private String estiloNormal, estiloSelecionado, estiloLateral, estiloLateralInicio;
+    @FXML private String estiloSelecionado;
+    @FXML private String estiloHover;
+    @FXML private String estiloInicio;
+    private final Map<Button, String> estilosBase = new LinkedHashMap<>();
+    private Button botaoSelecionado;
+    private String estiloMenu;
     @FXML private Button botaoInicio;
     @FXML private Button botaoUsuarios;
+    @FXML private Button botaoDoacoesAdmin;
+    @FXML private ImageView iconeDoacoesAdmin;
+    @FXML private Button botaoAprovacao;
     @FXML private ImageView iconeUsuarios;
     @FXML private Button botaoDoar;
     @FXML private Button botaoMinhasDoacoes;
@@ -42,8 +47,20 @@ public class ControladorMenuLateral {
         boolean admin = br.com.faitec.econecta.apoio.SessaoUsuario.administrador();
         botaoUsuarios.setVisible(admin);
         botaoUsuarios.setManaged(admin);
-        botaoDoar.setText(admin ? "Doações" : "Doar");
+        botaoAprovacao.setVisible(admin);
+        botaoAprovacao.setManaged(admin);
+        botaoDoacoesAdmin.setVisible(admin);
+        botaoDoacoesAdmin.setManaged(admin);
+        botaoDoar.setVisible(!admin);
+        botaoDoar.setManaged(!admin);
+        estiloMenu = menuLateral.getStyle();
+        for (Button botao : java.util.List.of(botaoInicio, botaoUsuarios, botaoDoacoesAdmin, botaoDoar,
+                botaoMinhasDoacoes, botaoMinhasSolicitacoes, botaoAprovacao)) {
+            estilosBase.put(botao, botao.getStyle());
+            botao.hoverProperty().addListener((o, anterior, atual) -> atualizarEstilo(botao));
+        }
         icones.put(botaoUsuarios, iconeUsuarios);
+        icones.put(botaoDoacoesAdmin, iconeDoacoesAdmin);
         icones.put(botaoInicio, iconeInicio);
         icones.put(botaoDoar, iconeDoar);
         icones.put(botaoMinhasDoacoes, iconeMinhasDoacoes);
@@ -74,7 +91,7 @@ public class ControladorMenuLateral {
         switch (tela) {
             case "tela-admin-home.fxml", "tela-homepage.fxml", "tela-principal-RecursosDisponiveis.fxml" -> selecionarInicio();
             case "tela-admin-usuarios.fxml" -> selecionar(botaoUsuarios);
-            case "tela-admin-doacoes.fxml" -> selecionarDoar();
+            case "tela-admin-doacoes.fxml" -> selecionar(botaoDoacoesAdmin);
             case "tela-cadastro-recurso.fxml", "tela-cadastro-recursos2.fxml" -> selecionarDoar();
             case "tela-minhas-doacoes.fxml", "tela-principal-Pedidos.fxml" -> selecionarMinhasDoacoes();
             case "tela-minhas-solicitacoes.fxml", "tela-principal-MeusPedidos.fxml",
@@ -89,22 +106,41 @@ public class ControladorMenuLateral {
     public void selecionarMinhasSolicitacoes() { selecionar(botaoMinhasSolicitacoes); }
 
     private void selecionar(Button selecionado) {
-        menuLateral.setStyle(selecionado == botaoInicio ? estiloLateralInicio : estiloLateral);
-        menuLateral.pseudoClassStateChanged(INICIO, selecionado == botaoInicio);
+        botaoSelecionado = selecionado;
+        menuLateral.setStyle(estiloMenu + (selecionado == botaoInicio ? estiloInicio : ""));
+        estilosBase.keySet().forEach(this::atualizarEstilo);
         icones.forEach((botao, icone) -> {
             boolean ativo = botao == selecionado;
-            botao.setStyle(ativo ? estiloSelecionado : estiloNormal);
-            botao.pseudoClassStateChanged(SELECIONADO, ativo);
             botao.setAccessibleHelp(ativo ? "Página atual" : null);
             icone.setImage((ativo ? imagensSelecionadas : imagensNormais).get(botao));
         });
     }
 
-    @FXML private void onInicioClick() { abrir(br.com.faitec.econecta.apoio.SessaoUsuario.telaInicial()); }
-    @FXML private void onUsuariosClick() { abrir("tela-admin-usuarios.fxml"); }
-    @FXML private void onDoarClick() {
+    private void atualizarEstilo(Button botao) {
+        botao.setStyle(estilosBase.get(botao) + (botao == botaoSelecionado
+                ? estiloSelecionado : botao.isHover() ? estiloHover : ""));
+        botao.setAccessibleHelp(botao == botaoSelecionado ? "Página atual" : null);
+    }
+
+    @FXML private void onInicioClick() {
         abrir(br.com.faitec.econecta.apoio.SessaoUsuario.administrador()
-                ? "tela-admin-doacoes.fxml" : "tela-cadastro-recurso.fxml");
+                ? "tela-admin-home.fxml" : "tela-homepage.fxml");
+    }
+    @FXML private void onUsuariosClick() {
+        if (br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) abrir("tela-admin-usuarios.fxml");
+    }
+    @FXML private void onDoacoesAdminClick() {
+        if (br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) abrir("tela-admin-doacoes.fxml");
+    }
+    @FXML private void onDoarClick() {
+        abrir("tela-cadastro-recurso.fxml");
+    }
+    @FXML private void onAprovacaoClick() {
+        try {
+            ControladorTelaCadastroRecurso.abrirAprovacao();
+        } catch (IOException erro) {
+            new Alert(Alert.AlertType.ERROR, "Não foi possível abrir as doações para aprovação.").showAndWait();
+        }
     }
     @FXML private void onMinhasDoacoesClick() { abrir("tela-minhas-doacoes.fxml"); }
     @FXML private void onMinhasSolicitacoesClick() { abrir("tela-minhas-solicitacoes.fxml"); }

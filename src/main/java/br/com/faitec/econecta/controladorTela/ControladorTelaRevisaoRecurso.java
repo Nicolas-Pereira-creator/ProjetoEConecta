@@ -44,7 +44,7 @@ public class ControladorTelaRevisaoRecurso {
             new Alert(Alert.AlertType.WARNING, "A doação foi salva, mas algumas fotos permaneceram no rascunho.").showAndWait();
         }
         RascunhoDoacao.atual = new RascunhoDoacao();
-        new Alert(Alert.AlertType.INFORMATION, "Doação cadastrada com sucesso!").showAndWait();
+        new Alert(Alert.AlertType.INFORMATION, "Doação enviada para análise! Ela será publicada após a aprovação de um administrador.").showAndWait();
         try {
             ControladorDeCena.trocarCena("tela-homepage.fxml");
         } catch (IOException erro) {
