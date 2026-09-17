@@ -5,40 +5,10 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="768" prefWidth="1366" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Pane prefHeight="600.0" prefWidth="210.0" style="-fx-background-color: #34495e; -fx-background-radius: 0 40 40 0;">
-         <children>
-            <Pane layoutY="14.0" prefHeight="132.0" prefWidth="210.0">
-               <children>
-                  <ImageView fitHeight="98.0" fitWidth="78.0" layoutX="66.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../assets/icons/icone_usuario.png" />
-                     </image>
-                  </ImageView>
-                  <Label layoutX="54.0" layoutY="106.0" text="Nome Usuário" textFill="WHITE">
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </Label>
-               </children>
-            </Pane>
-            <Button layoutY="178.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="210.0" style="-fx-background-color: #636e72; -fx-border-color: #2f3542;" text="Recursos Disponíveis" />
-            <Button layoutY="216.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="210.0" style="-fx-background-color: #636e72; -fx-border-color: #2f3542;" text="Meus Pedidos" />
-            <Button layoutY="255.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="210.0" style="-fx-background-color: #636e72; -fx-border-color: #2f3542;" text="Pedidos" />
-            <ImageView fitHeight="32.0" fitWidth="32.0" layoutX="12.0" layoutY="554.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../../assets/icons/icone_home.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="25.0" fitWidth="32.0" layoutX="16.0" layoutY="518.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../../assets/icons/icone_receber.png" />
-               </image>
-            </ImageView>
-         </children>
-      </Pane>
-      <Pane layoutX="220.0" layoutY="14.0" style="-fx-background-color: #bdc3c7;">
+      <fx:include fx:id="menuLateral" source="menu-lateral.fxml" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0"/>
+      <Pane layoutX="302.0" layoutY="14.0" style="-fx-background-color: #bdc3c7;">
          <children>
             <Label layoutX="50.0" layoutY="80.0" prefHeight="17.0" prefWidth="84.0" text="Nome Usuário" />
             <Label layoutY="80.0" prefHeight="17.0" prefWidth="49.0" text="Doador:" />
@@ -55,6 +25,6 @@
             <Label layoutX="56.0" layoutY="114.0" prefHeight="17.0" prefWidth="54.0" text="Vestuário" />
          </children>
       </Pane>
-      <Button layoutX="371.0" layoutY="62.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="59.0" style="-fx-background-radius: 70 70 70 70;" text="Novo Recurso" textAlignment="CENTER" wrapText="true" />
+      <Button layoutX="453.0" layoutY="62.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="59.0" style="-fx-background-radius: 70 70 70 70;" text="Novo Recurso" textAlignment="CENTER" wrapText="true" />
    </children>
 </AnchorPane>

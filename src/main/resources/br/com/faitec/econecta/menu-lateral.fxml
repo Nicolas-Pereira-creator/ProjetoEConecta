@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Rectangle2D?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="menuLateral" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.faitec.econecta.controladorTela.ControladorMenuLateral"
+      prefWidth="292" minWidth="292" maxWidth="292" spacing="32"
+      stylesheets="@menu-lateral.css" styleClass="menu-lateral">
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="menu-logo">
+        <ImageView fitWidth="46" fitHeight="38" preserveRatio="true">
+            <image><Image url="@../../../../assets/logo_econecta.png"/></image>
+            <viewport><Rectangle2D minX="485" minY="190" width="710" height="540"/></viewport>
+        </ImageView>
+        <HBox alignment="CENTER_LEFT" accessibleText="Econecta">
+            <Label text="Eco" styleClass="logo-eco"/>
+            <Label text="necta" styleClass="logo-necta"/>
+        </HBox>
+    </HBox>
+    <Region minHeight="0" prefHeight="0"/>
+    <Button fx:id="botaoInicio" text="Início" onAction="#onInicioClick" styleClass="menu-item">
+        <graphic><ImageView fx:id="iconeInicio" fitWidth="32" fitHeight="32" preserveRatio="true">
+            <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_home.png"/></image>
+        </ImageView></graphic>
+    </Button>
+    <Button fx:id="botaoDoar" text="Doar" onAction="#onDoarClick" styleClass="menu-item">
+        <graphic><ImageView fx:id="iconeDoar" fitWidth="32" fitHeight="32" preserveRatio="true">
+            <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_doar.png"/></image>
+        </ImageView></graphic>
+    </Button>
+    <Button fx:id="botaoMinhasDoacoes" text="Minhas Doações" onAction="#onMinhasDoacoesClick" styleClass="menu-item">
+        <graphic><ImageView fx:id="iconeMinhasDoacoes" fitWidth="32" fitHeight="32" preserveRatio="true">
+            <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_quero_doar.png"/></image>
+        </ImageView></graphic>
+    </Button>
+    <Button fx:id="botaoMinhasSolicitacoes" text="Minhas Solicitações" onAction="#onMinhasSolicitacoesClick" styleClass="menu-item">
+        <graphic><ImageView fx:id="iconeMinhasSolicitacoes" fitWidth="32" fitHeight="32" preserveRatio="true">
+            <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_receber.png"/></image>
+        </ImageView></graphic>
+    </Button>
+</VBox>

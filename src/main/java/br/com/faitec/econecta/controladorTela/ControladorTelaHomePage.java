@@ -8,25 +8,25 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
-import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.*;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.TilePane;
+import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.text.Normalizer;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
 
 public class ControladorTelaHomePage {
 
     public static final String FXML_PATH = "tela-homepage.fxml";
-
-    /*
-     * Usado quando outra tela quer abrir a Home
-     * diretamente no modo "Receber".
-     */
-    private static boolean abrirModoReceber = false;
 
     @FXML
     private TextField campoBusca;
@@ -50,63 +50,14 @@ public class ControladorTelaHomePage {
     private Label mensagemDoacoes;
 
     @FXML
-    private Button botaoInicio;
-
-    @FXML
-    private Button botaoDoar;
-
-    @FXML
-    private Button botaoReceber;
-
-    @FXML
-    private ImageView iconeInicio;
-
-    @FXML
-    private ImageView iconeDoar;
-
-    @FXML
-    private ImageView iconeReceber;
+    private ControladorMenuLateral menuLateralController;
 
     private List<Doacao> doacoes = List.of();
-
-
-    private static final String ESTILO_MENU =
-            "-fx-background-color: transparent;" +
-            "-fx-text-fill: #333333;" +
-            "-fx-font-size: 18px;" +
-            "-fx-font-weight: bold;" +
-            "-fx-cursor: hand;";
-
-
-    private static final String ESTILO_MENU_SELECIONADO =
-            "-fx-background-color: #0784E8;" +
-            "-fx-background-radius: 28;" +
-            "-fx-text-fill: #ffffff;" +
-            "-fx-font-size: 18px;" +
-            "-fx-font-weight: bold;" +
-            "-fx-cursor: hand;";
-
-
-    private static final ColorAdjust ICONE_BRANCO =
-            new ColorAdjust(0, -1, 1, 0);
-
 
     @FXML
     private void initialize() {
 
-        /*
-         * Verifica se a Home foi aberta normalmente
-         * ou através do botão Receber de outra tela.
-         */
-        boolean modoReceber = abrirModoReceber;
-        abrirModoReceber = false;
-
-        if (modoReceber) {
-            selecionarMenu(botaoReceber);
-        } else {
-            selecionarMenu(botaoInicio);
-        }
-
+        menuLateralController.selecionarInicio();
 
         ordenarPor.getItems().setAll(
                 "Mais recentes",
@@ -116,7 +67,6 @@ public class ControladorTelaHomePage {
         );
 
         ordenarPor.setValue("Mais recentes");
-
 
         campoBusca.textProperty().addListener(
                 (observavel, anterior, atual) -> atualizarCards()
@@ -138,79 +88,67 @@ public class ControladorTelaHomePage {
                 (observavel, anterior, atual) -> atualizarCards()
         );
 
-
         carregarDoacoes();
+    }
 
-        if (modoReceber) {
-            Platform.runLater(() -> campoBusca.requestFocus());
+    @FXML
+    private void onDoarClick() {
+
+        try {
+
+            ControladorDeCena.trocarCena(
+                    "tela-cadastro-recurso.fxml"
+            );
+
+        } catch (IOException erro) {
+
+            mostrarErro(
+                    "Não foi possível abrir a tela de doação: "
+                            + erro.getMessage()
+            );
+
+            erro.printStackTrace();
         }
     }
 
     @FXML
-    private void onInicioClick() {
-
-        selecionarMenu(botaoInicio);
-
-        carregarDoacoes();
-    }
-
-
-    @FXML
-    private void onDoarClick() throws IOException {
-
-        selecionarMenu(botaoDoar);
-
-        ControladorDeCena.trocarCena(
-                "tela-cadastro-recurso.fxml"
-        );
-    }
-
-
-    @FXML
     private void onReceberClick() {
 
-        selecionarMenu(botaoReceber);
+        exibirReceber();
+    }
+
+    public void exibirReceber() {
 
         carregarDoacoes();
 
-        campoBusca.requestFocus();
-    }
-
-
-    @FXML
-    private void onMinhasDoacoesClick() throws IOException {
-
-        ControladorDeCena.trocarCena(
-                "tela-minhas-doacoes.fxml"
+        Platform.runLater(
+                () -> campoBusca.requestFocus()
         );
     }
-
 
     public static void abrirReceber() throws IOException {
 
-        abrirModoReceber = true;
-
-        ControladorDeCena.trocarCena(FXML_PATH);
+        ControladorDeCena
+                .<ControladorTelaHomePage>trocarCena(
+                        FXML_PATH,
+                        ControladorTelaHomePage::exibirReceber
+                );
     }
-
 
     private void carregarDoacoes() {
 
         try {
 
-            /*
-             * Na Home aparecem somente as doações
-             * que estão disponíveis.
-             */
             doacoes = ControladorArquivoDoacao
                     .lerDoacoes()
                     .stream()
-                    .filter(d ->
-                            normalizar(d.status())
-                                    .equals("disponivel")
+                    .filter(
+                            doacao ->
+                                    normalizar(
+                                            doacao.status()
+                                    ).equals("disponivel")
                     )
                     .toList();
-
 
             preencherFiltro(
                     filtroCategoria,
@@ -220,7 +158,6 @@ public class ControladorTelaHomePage {
                             .toList()
             );
 
-
             preencherFiltro(
                     filtroLocalizacao,
                     "Localização",
@@ -229,34 +166,40 @@ public class ControladorTelaHomePage {
                             .toList()
             );
 
-
             preencherFiltro(
                     filtroEstado,
                     "Estado do item",
                     doacoes.stream()
-                            .map(d -> estadoLegivel(d.estadoItem()))
+                            .map(
+                                    doacao ->
+                                            estadoLegivel(
+                                                    doacao.estadoItem()
+                                            )
+                            )
                             .toList()
             );
 
-
             atualizarCards();
 
-        } catch (IOException e) {
+        } catch (IOException erro) {
 
             doacoes = List.of();
 
-            cardsDoacoes.getChildren().clear();
+            cardsDoacoes
+                    .getChildren()
+                    .clear();
 
             mensagemDoacoes.setText(
                     "Não foi possível carregar as doações. "
-                            + e.getMessage()
+                            + erro.getMessage()
             );
 
             mensagemDoacoes.setVisible(true);
             mensagemDoacoes.setManaged(true);
+
+            erro.printStackTrace();
         }
     }
-
 
     private void preencherFiltro(
             ComboBox<String> filtro,
@@ -277,9 +220,10 @@ public class ControladorTelaHomePage {
                         .toList()
         );
 
-
-        if (anterior != null
-                && filtro.getItems().contains(anterior)) {
+        if (
+                anterior != null
+                        && filtro.getItems().contains(anterior)
+        ) {
 
             filtro.setValue(anterior);
 
@@ -289,68 +233,71 @@ public class ControladorTelaHomePage {
         }
     }
 
-
     private boolean corresponde(
             ComboBox<String> filtro,
             String valor
     ) {
 
         return filtro.getValue() == null
-                || filtro.getSelectionModel()
+                || filtro
+                .getSelectionModel()
                 .getSelectedIndex() <= 0
                 || filtro.getValue().equals(valor);
     }
 
-
-
     private void atualizarCards() {
 
-        String busca = normalizar(campoBusca.getText());
-
+        String busca =
+                normalizar(
+                        campoBusca.getText()
+                );
 
         List<Doacao> resultado =
                 new ArrayList<>(
                         doacoes.stream()
 
-                                .filter(d ->
-                                        normalizar(
-                                                d.descricao()
-                                                        + " "
-                                                        + d.categoria()
-                                                        + " "
-                                                        + d.localizacao()
-                                        ).contains(busca)
+                                .filter(
+                                        doacao ->
+                                                normalizar(
+                                                        doacao.descricao()
+                                                                + " "
+                                                                + doacao.categoria()
+                                                                + " "
+                                                                + doacao.localizacao()
+                                                ).contains(busca)
                                 )
 
-                                .filter(d ->
-                                        corresponde(
-                                                filtroCategoria,
-                                                d.categoria()
-                                        )
-                                )
-
-                                .filter(d ->
-                                        corresponde(
-                                                filtroLocalizacao,
-                                                d.localizacao()
-                                        )
-                                )
-
-                                .filter(d ->
-                                        corresponde(
-                                                filtroEstado,
-                                                estadoLegivel(
-                                                        d.estadoItem()
+                                .filter(
+                                        doacao ->
+                                                corresponde(
+                                                        filtroCategoria,
+                                                        doacao.categoria()
                                                 )
-                                        )
+                                )
+
+                                .filter(
+                                        doacao ->
+                                                corresponde(
+                                                        filtroLocalizacao,
+                                                        doacao.localizacao()
+                                                )
+                                )
+
+                                .filter(
+                                        doacao ->
+                                                corresponde(
+                                                        filtroEstado,
+                                                        estadoLegivel(
+                                                                doacao.estadoItem()
+                                                        )
+                                                )
                                 )
 
                                 .toList()
                 );
 
-
-        String ordem = ordenarPor.getValue();
-
+        String ordem =
+                ordenarPor.getValue();
 
         if ("Mais recentes".equals(ordem)) {
 
@@ -368,29 +315,32 @@ public class ControladorTelaHomePage {
         } else if ("Maior quantidade".equals(ordem)) {
 
             resultado.sort(
-                    Comparator.comparingInt(
-                            Doacao::quantidade
-                    ).reversed()
+                    Comparator
+                            .comparingInt(
+                                    Doacao::quantidade
+                            )
+                            .reversed()
             );
         }
 
-
-        cardsDoacoes.getChildren().clear();
-
+        cardsDoacoes
+                .getChildren()
+                .clear();
 
         for (Doacao doacao : resultado) {
 
             cardsDoacoes
                     .getChildren()
-                    .add(criarCard(doacao));
+                    .add(
+                            criarCard(doacao)
+                    );
         }
-
 
         if (doacoes.isEmpty()) {
 
             mensagemDoacoes.setText(
-                    "Ainda não há doações disponíveis. "
-                            + "Que tal ser o primeiro a doar?"
+                    "Ainda não há doações disponíveis. " +
+                            "Que tal ser o primeiro a doar?"
             );
 
         } else {
@@ -400,22 +350,21 @@ public class ControladorTelaHomePage {
             );
         }
 
-
-        boolean vazio = resultado.isEmpty();
+        boolean vazio =
+                resultado.isEmpty();
 
         mensagemDoacoes.setVisible(vazio);
         mensagemDoacoes.setManaged(vazio);
     }
 
-
-
-    private Button criarCard(Doacao doacao) {
+    private Button criarCard(
+            Doacao doacao
+    ) {
 
         StackPane foto =
                 new StackPane(
                         new Label("Sem foto")
                 );
-
 
         foto.setMinSize(196, 145);
         foto.setPrefSize(196, 145);
@@ -425,80 +374,83 @@ public class ControladorTelaHomePage {
                 "-fx-background-color: #f5f7f8;"
         );
 
+        if (doacao.fotos() != null) {
 
-        /*
-         * Tenta carregar a primeira foto válida.
-         */
-        for (String caminho : doacao.fotos()) {
+            for (String caminho : doacao.fotos()) {
 
-            try {
+                try {
 
-                Image imagem =
-                        new Image(
-                                Path.of(caminho)
-                                        .toUri()
-                                        .toString(),
-                                196,
-                                145,
-                                true,
-                                true
-                        );
+                    Image imagem =
+                            new Image(
+                                    Path.of(caminho)
+                                            .toUri()
+                                            .toString(),
+                                    196,
+                                    145,
+                                    true,
+                                    true
+                            );
 
+                    if (imagem.isError()) {
+                        continue;
+                    }
 
-                if (imagem.isError()) {
-                    continue;
+                    ImageView view =
+                            new ImageView(imagem);
+
+                    view.setFitWidth(196);
+                    view.setFitHeight(145);
+                    view.setPreserveRatio(true);
+
+                    foto
+                            .getChildren()
+                            .setAll(view);
+
+                    break;
+
+                } catch (IllegalArgumentException erro) {
+
+                    erro.printStackTrace();
                 }
-
-
-                ImageView view =
-                        new ImageView(imagem);
-
-                view.setFitWidth(196);
-                view.setFitHeight(145);
-                view.setPreserveRatio(true);
-
-                foto.getChildren().setAll(view);
-
-                break;
-
-            } catch (IllegalArgumentException e) {
-
-                /*
-                 * Caso uma imagem não exista,
-                 * tenta a próxima.
-                 */
             }
         }
 
-
         Label titulo =
-                new Label(doacao.descricao());
+                new Label(
+                        doacao.descricao()
+                );
 
         titulo.setMaxWidth(196);
         titulo.setPrefHeight(22);
+        titulo.setWrapText(true);
 
         titulo.setStyle(
                 "-fx-font-size: 13px;" +
-                "-fx-font-weight: bold;"
+                        "-fx-font-weight: bold;"
         );
 
-
         Label disponivel =
-                new Label("Disponível");
+                new Label(
+                        "Disponível"
+                );
 
-        disponivel.setAlignment(Pos.CENTER);
-        disponivel.setMaxWidth(Double.MAX_VALUE);
+        disponivel.setAlignment(
+                Pos.CENTER
+        );
+
+        disponivel.setMaxWidth(
+                Double.MAX_VALUE
+        );
 
         disponivel.setStyle(
                 "-fx-background-color: #a5dfbb;" +
-                "-fx-text-fill: #17672b;" +
-                "-fx-border-color: #74caff;" +
-                "-fx-border-radius: 10;" +
-                "-fx-background-radius: 10;" +
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 6;"
+                        "-fx-text-fill: #17672b;" +
+                        "-fx-border-color: #74caff;" +
+                        "-fx-border-radius: 10;" +
+                        "-fx-background-radius: 10;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-padding: 6;"
         );
-
 
         VBox conteudo =
                 new VBox(
@@ -508,19 +460,22 @@ public class ControladorTelaHomePage {
                         disponivel
                 );
 
-        conteudo.setAlignment(Pos.CENTER);
+        conteudo.setAlignment(
+                Pos.CENTER
+        );
 
+        Button card =
+                new Button();
 
-        Button card = new Button();
-
-        card.setGraphic(conteudo);
+        card.setGraphic(
+                conteudo
+        );
 
         card.setAccessibleText(
                 doacao.descricao()
                         + ", disponível, "
                         + doacao.localizacao()
         );
-
 
         card.setTooltip(
                 new Tooltip(
@@ -530,78 +485,72 @@ public class ControladorTelaHomePage {
                 )
         );
 
-
         card.setStyle(
                 "-fx-background-color: white;" +
-                "-fx-border-color: #74caff;" +
-                "-fx-border-radius: 10;" +
-                "-fx-background-radius: 10;" +
-                "-fx-padding: 10;" +
-                "-fx-cursor: hand;"
+                        "-fx-border-color: #74caff;" +
+                        "-fx-border-radius: 10;" +
+                        "-fx-background-radius: 10;" +
+                        "-fx-padding: 10;" +
+                        "-fx-cursor: hand;"
         );
 
-
-        card.setOnAction(event -> mostrarDetalhes(doacao));
-
+        card.setOnAction(
+                evento -> abrirSolicitacao(doacao)
+        );
 
         return card;
     }
 
+    private void abrirSolicitacao(
+            Doacao doacao
+    ) {
 
-    private void mostrarDetalhes(Doacao doacao) {
+        try {
 
-        Alert detalhes =
-                new Alert(
-                        Alert.AlertType.INFORMATION
-                );
+            ControladorDeCena
+                    .<ControladorTelaSolicitarRecurso>trocarCena(
 
-        detalhes.setTitle(
-                "Doação disponível"
-        );
+                            ControladorTelaSolicitarRecurso.FXML_PATH,
 
-        detalhes.setHeaderText(
-                doacao.categoria()
-        );
+                            controller ->
+                                    controller.definirDoacao(doacao)
+                    );
 
-        detalhes.setContentText(
-                doacao.descricao()
-                        + "\n\nQuantidade: "
-                        + doacao.quantidade()
+        } catch (IOException erro) {
 
-                        + "\nEstado: "
-                        + estadoLegivel(
-                        doacao.estadoItem()
-                )
+            mostrarErro(
+                    "Não foi possível abrir a solicitação de recurso: "
+                            + erro.getMessage()
+            );
 
-                        + "\nLocalização: "
-                        + doacao.localizacao()
-
-                        + "\nEndereço: "
-                        + doacao.endereco()
-
-                        + "\nContato: "
-                        + doacao.contato()
-        );
-
-        detalhes.showAndWait();
+            erro.printStackTrace();
+        }
     }
 
-
-
-    private static String normalizar(String texto) {
+    private static String normalizar(
+            String texto
+    ) {
 
         return Normalizer
                 .normalize(
-                        texto == null ? "" : texto,
+                        texto == null
+                                ? ""
+                                : texto,
                         Normalizer.Form.NFD
                 )
-                .replaceAll("\\p{M}", "")
-                .toLowerCase(Locale.ROOT)
+                .replaceAll(
+                        "\\p{M}",
+                        ""
+                )
+                .toLowerCase(
+                        Locale.ROOT
+                )
                 .trim();
     }
 
-
-    private static String estadoLegivel(String estado) {
+    private static String estadoLegivel(
+            String estado
+    ) {
 
         if (estado == null) {
             return "";
@@ -626,56 +575,27 @@ public class ControladorTelaHomePage {
         };
     }
 
-
-
-    private void selecionarMenu(
-            Button botaoSelecionado
+    private void mostrarErro(
+            String mensagem
     ) {
 
-        botaoInicio.setStyle(
-                ESTILO_MENU
+        Alert alerta =
+                new Alert(
+                        Alert.AlertType.ERROR
+                );
+
+        alerta.setTitle(
+                "E-Conecta"
         );
 
-        botaoDoar.setStyle(
-                ESTILO_MENU
+        alerta.setHeaderText(
+                null
         );
 
-        botaoReceber.setStyle(
-                ESTILO_MENU
+        alerta.setContentText(
+                mensagem
         );
 
-
-        iconeInicio.setEffect(null);
-        iconeDoar.setEffect(null);
-        iconeReceber.setEffect(null);
-
-
-        botaoSelecionado.setStyle(
-                ESTILO_MENU_SELECIONADO
-        );
-
-
-        if (botaoSelecionado == botaoInicio) {
-
-            iconeInicio.setEffect(
-                    ICONE_BRANCO
-            );
-
-        } else if (
-                botaoSelecionado == botaoDoar
-        ) {
-
-            iconeDoar.setEffect(
-                    ICONE_BRANCO
-            );
-
-        } else if (
-                botaoSelecionado == botaoReceber
-        ) {
-
-            iconeReceber.setEffect(
-                    ICONE_BRANCO
-            );
-        }
+        alerta.showAndWait();
     }
-} 
+}
