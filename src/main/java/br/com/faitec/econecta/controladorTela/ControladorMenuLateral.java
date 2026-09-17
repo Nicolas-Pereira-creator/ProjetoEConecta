@@ -22,6 +22,8 @@ public class ControladorMenuLateral {
 
     @FXML private VBox menuLateral;
     @FXML private Button botaoInicio;
+    @FXML private Button botaoUsuarios;
+    @FXML private ImageView iconeUsuarios;
     @FXML private Button botaoDoar;
     @FXML private Button botaoMinhasDoacoes;
     @FXML private Button botaoMinhasSolicitacoes;
@@ -36,6 +38,11 @@ public class ControladorMenuLateral {
 
     @FXML
     private void initialize() {
+        boolean admin = br.com.faitec.econecta.apoio.SessaoUsuario.administrador();
+        botaoUsuarios.setVisible(admin);
+        botaoUsuarios.setManaged(admin);
+        botaoDoar.setText(admin ? "Doações" : "Doar");
+        icones.put(botaoUsuarios, iconeUsuarios);
         icones.put(botaoInicio, iconeInicio);
         icones.put(botaoDoar, iconeDoar);
         icones.put(botaoMinhasDoacoes, iconeMinhasDoacoes);
@@ -64,7 +71,9 @@ public class ControladorMenuLateral {
 
     public void selecionarTela(String tela) {
         switch (tela) {
-            case "tela-homepage.fxml", "tela-principal-RecursosDisponiveis.fxml" -> selecionarInicio();
+            case "tela-admin-home.fxml", "tela-homepage.fxml", "tela-principal-RecursosDisponiveis.fxml" -> selecionarInicio();
+            case "tela-admin-usuarios.fxml" -> selecionar(botaoUsuarios);
+            case "tela-admin-doacoes.fxml" -> selecionarDoar();
             case "tela-cadastro-recurso.fxml", "tela-cadastro-recursos2.fxml" -> selecionarDoar();
             case "tela-minhas-doacoes.fxml", "tela-principal-Pedidos.fxml" -> selecionarMinhasDoacoes();
             case "tela-minhas-solicitacoes.fxml", "tela-principal-MeusPedidos.fxml",
@@ -88,8 +97,12 @@ public class ControladorMenuLateral {
         });
     }
 
-    @FXML private void onInicioClick() { abrir("tela-homepage.fxml"); }
-    @FXML private void onDoarClick() { abrir("tela-cadastro-recurso.fxml"); }
+    @FXML private void onInicioClick() { abrir(br.com.faitec.econecta.apoio.SessaoUsuario.telaInicial()); }
+    @FXML private void onUsuariosClick() { abrir("tela-admin-usuarios.fxml"); }
+    @FXML private void onDoarClick() {
+        abrir(br.com.faitec.econecta.apoio.SessaoUsuario.administrador()
+                ? "tela-admin-doacoes.fxml" : "tela-cadastro-recurso.fxml");
+    }
     @FXML private void onMinhasDoacoesClick() { abrir("tela-minhas-doacoes.fxml"); }
     @FXML private void onMinhasSolicitacoesClick() { abrir("tela-minhas-solicitacoes.fxml"); }
 
