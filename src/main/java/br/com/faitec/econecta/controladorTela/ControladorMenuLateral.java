@@ -25,7 +25,6 @@ public class ControladorMenuLateral {
     private Button botaoSelecionado;
     private String estiloMenu;
     @FXML private Button botaoInicio;
-    @FXML private Button botaoAprovacao;
     @FXML private Button botaoDoar;
     @FXML private Button botaoMinhasDoacoes;
     @FXML private Button botaoMinhasSolicitacoes;
@@ -40,15 +39,6 @@ public class ControladorMenuLateral {
 
     @FXML
     private void initialize() {
-        estiloMenu = menuLateral.getStyle();
-        for (Button botao : java.util.List.of(botaoInicio, botaoDoar, botaoMinhasDoacoes,
-                botaoMinhasSolicitacoes, botaoAprovacao)) {
-            estilosBase.put(botao, botao.getStyle());
-            botao.hoverProperty().addListener((o, anterior, atual) -> atualizarEstilo(botao));
-        }
-        boolean admin = br.com.faitec.econecta.apoio.SessaoUsuario.administrador();
-        botaoAprovacao.setVisible(admin);
-        botaoAprovacao.setManaged(admin);
         icones.put(botaoInicio, iconeInicio);
         icones.put(botaoDoar, iconeDoar);
         icones.put(botaoMinhasDoacoes, iconeMinhasDoacoes);
@@ -77,7 +67,9 @@ public class ControladorMenuLateral {
 
     public void selecionarTela(String tela) {
         switch (tela) {
-            case "tela-homepage.fxml", "tela-principal-RecursosDisponiveis.fxml" -> selecionarInicio();
+            case "tela-admin-home.fxml", "tela-homepage.fxml", "tela-principal-RecursosDisponiveis.fxml" -> selecionarInicio();
+            case "tela-admin-usuarios.fxml" -> selecionar(botaoUsuarios);
+            case "tela-admin-doacoes.fxml" -> selecionarDoar();
             case "tela-cadastro-recurso.fxml", "tela-cadastro-recursos2.fxml" -> selecionarDoar();
             case "tela-minhas-doacoes.fxml", "tela-principal-Pedidos.fxml" -> selecionarMinhasDoacoes();
             case "tela-minhas-solicitacoes.fxml", "tela-principal-MeusPedidos.fxml",
@@ -103,18 +95,6 @@ public class ControladorMenuLateral {
     }
 
     @FXML private void onInicioClick() { abrir("tela-homepage.fxml"); }
-    @FXML private void onAprovacaoClick() {
-        try {
-            ControladorTelaCadastroRecurso.abrirAprovacao();
-        } catch (IOException erro) {
-            new Alert(Alert.AlertType.ERROR, "Não foi possível abrir as doações para aprovação.").showAndWait();
-        }
-    }
-
-    private void atualizarEstilo(Button botao) {
-        botao.setStyle(estilosBase.get(botao) + (botao == botaoSelecionado
-                ? estiloSelecionado : botao.isHover() ? estiloHover : ""));
-    }
     @FXML private void onDoarClick() { abrir("tela-cadastro-recurso.fxml"); }
     @FXML private void onMinhasDoacoesClick() { abrir("tela-minhas-doacoes.fxml"); }
     @FXML private void onMinhasSolicitacoesClick() { abrir("tela-minhas-solicitacoes.fxml"); }

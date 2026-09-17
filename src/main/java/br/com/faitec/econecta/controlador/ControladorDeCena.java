@@ -22,6 +22,9 @@ public class ControladorDeCena {
     }
 
     public static <T> void trocarCena(String fxmlPath, Consumer<T> configurar) throws IOException {
+        if (fxmlPath.startsWith("tela-admin-") && !br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) {
+            throw new IOException("Esta tela é exclusiva do administrador.");
+        }
         FXMLLoader loader = new FXMLLoader(ControladorDeCena.class.getResource("/br/com/faitec/econecta/" + fxmlPath));
         Parent root = loader.load();
         configurar.accept(loader.getController());
