@@ -36,7 +36,6 @@ public class ControladorArquivoDoacao {
         return doacoes;
     }
 
-    // Reconhece os mesmos escapes usados pela gravação, incluindo descrições com ; e quebras de linha.
     private static List<String> separarCampos(String linha) {
         List<String> campos = new ArrayList<>();
         StringBuilder campo = new StringBuilder();
@@ -77,8 +76,7 @@ public class ControladorArquivoDoacao {
                 Files.copy(foto, destino);
                 copiadas.add(destino);
             }
-            // id;descrição;categoria;status;quantidade;estado do item;estado/UF;cidade;endereço;contato;fotos;doador
-            // Caminhos das fotos separados por |. Quebras de linha e separadores usam escape.
+
             String caminhos = String.join("|", copiadas.stream()
                     .map(p -> p.toString().replace('\\', '/')).toList());
             String[] campos = {doacao.id, doacao.descricao, doacao.categoria, doacao.status,
@@ -100,7 +98,6 @@ public class ControladorArquivoDoacao {
             Files.writeString(arquivo, separador + String.join(";", valores) + System.lineSeparator(),
                     StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException erro) {
-            // Mantém as fotos do rascunho e desfaz somente as cópias desta tentativa.
             for (Path foto : copiadas) {
                 try { Files.deleteIfExists(foto); } catch (IOException limpeza) { erro.addSuppressed(limpeza); }
             }

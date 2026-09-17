@@ -32,19 +32,12 @@ public class ControladorTelaMinhasDoacoes {
     @FXML
     private Label avisoAntigas;
 
-
-    /*
-     * Guarda somente as doações do usuário logado.
-     */
     private List<Doacao> doacoes = List.of();
 
 
     @FXML
     private void initialize() {
 
-        /*
-         * Sempre mantém um filtro selecionado.
-         */
         filtroStatus
                 .selectedToggleProperty()
                 .addListener(
@@ -67,10 +60,6 @@ public class ControladorTelaMinhasDoacoes {
     }
 
 
-    // =====================================================
-    // CARREGAMENTO
-    // =====================================================
-
     @FXML
     private void carregar() {
 
@@ -80,11 +69,6 @@ public class ControladorTelaMinhasDoacoes {
                     ControladorArquivoDoacao
                             .lerDoacoes();
 
-
-            /*
-             * Registros antigos podem ter sido gravados
-             * antes da existência do campo "doador".
-             */
             boolean existemAntigas =
                     registros.stream()
                             .anyMatch(
@@ -108,10 +92,6 @@ public class ControladorTelaMinhasDoacoes {
                     SessaoUsuario.identificador();
 
 
-            /*
-             * Se não houver usuário logado,
-             * não mostra nenhuma doação.
-             */
             if (usuario.isBlank()) {
 
                 doacoes = List.of();
@@ -152,9 +132,6 @@ public class ControladorTelaMinhasDoacoes {
     }
 
 
-    // =====================================================
-    // FILTROS
-    // =====================================================
 
     private void atualizarLista() {
 
@@ -175,9 +152,7 @@ public class ControladorTelaMinhasDoacoes {
         }
 
 
-        /*
-         * Atualiza visualmente os botões dos filtros.
-         */
+
         for (Toggle toggle :
                 filtroStatus.getToggles()) {
 
@@ -217,10 +192,7 @@ public class ControladorTelaMinhasDoacoes {
                 .clear();
 
 
-        /*
-         * Adiciona somente as doações correspondentes
-         * ao filtro escolhido.
-         */
+
         for (Doacao doacao : doacoes) {
 
             String situacao =
@@ -287,9 +259,6 @@ public class ControladorTelaMinhasDoacoes {
     }
 
 
-    // =====================================================
-    // LINHA DA DOAÇÃO
-    // =====================================================
 
     private GridPane criarLinha(
             Doacao doacao
@@ -464,9 +433,6 @@ public class ControladorTelaMinhasDoacoes {
     }
 
 
-    // =====================================================
-    // FOTO
-    // =====================================================
 
     private StackPane criarMiniatura(
             Doacao doacao
@@ -555,9 +521,6 @@ public class ControladorTelaMinhasDoacoes {
     }
 
 
-    // =====================================================
-    // STATUS
-    // =====================================================
 
     private Label criarSeloStatus(
             String situacao
@@ -615,9 +578,6 @@ public class ControladorTelaMinhasDoacoes {
     }
 
 
-    // =====================================================
-    // DETALHES
-    // =====================================================
 
     private void mostrarDetalhes(
             Doacao doacao,
@@ -668,10 +628,6 @@ public class ControladorTelaMinhasDoacoes {
         alerta.showAndWait();
     }
 
-
-    // =====================================================
-    // NORMALIZAÇÃO DOS STATUS
-    // =====================================================
 
     private static String status(
             String valor
@@ -758,9 +714,6 @@ public class ControladorTelaMinhasDoacoes {
     }
 
 
-    // =====================================================
-    // MENU
-    // =====================================================
 
     @FXML
     private void onInicioClick()

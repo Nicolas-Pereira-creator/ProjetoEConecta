@@ -141,20 +141,10 @@ public class ControladorTelaHomePage {
 
         carregarDoacoes();
 
-
-        /*
-         * Se veio pelo botão Receber, coloca o cursor
-         * automaticamente no campo de busca.
-         */
         if (modoReceber) {
             Platform.runLater(() -> campoBusca.requestFocus());
         }
     }
-
-
-    // =====================================================
-    // MENU
-    // =====================================================
 
     @FXML
     private void onInicioClick() {
@@ -196,13 +186,6 @@ public class ControladorTelaHomePage {
     }
 
 
-    /*
-     * Este método pode ser chamado por outras telas.
-     *
-     * Exemplo:
-     *
-     * ControladorTelaHomePage.abrirReceber();
-     */
     public static void abrirReceber() throws IOException {
 
         abrirModoReceber = true;
@@ -210,10 +193,6 @@ public class ControladorTelaHomePage {
         ControladorDeCena.trocarCena(FXML_PATH);
     }
 
-
-    // =====================================================
-    // CARREGAMENTO DAS DOAÇÕES
-    // =====================================================
 
     private void carregarDoacoes() {
 
@@ -323,9 +302,6 @@ public class ControladorTelaHomePage {
     }
 
 
-    // =====================================================
-    // FILTRAGEM DOS CARDS
-    // =====================================================
 
     private void atualizarCards() {
 
@@ -432,9 +408,6 @@ public class ControladorTelaHomePage {
     }
 
 
-    // =====================================================
-    // CRIAÇÃO DOS CARDS
-    // =====================================================
 
     private Button criarCard(Doacao doacao) {
 
@@ -614,9 +587,6 @@ public class ControladorTelaHomePage {
     }
 
 
-    // =====================================================
-    // UTILITÁRIOS
-    // =====================================================
 
     private static String normalizar(String texto) {
 
@@ -657,9 +627,6 @@ public class ControladorTelaHomePage {
     }
 
 
-    // =====================================================
-    // MENU VISUAL
-    // =====================================================
 
     private void selecionarMenu(
             Button botaoSelecionado

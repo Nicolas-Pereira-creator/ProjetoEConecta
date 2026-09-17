@@ -14,8 +14,6 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaHomePage">
 
-    <!-- ================= MENU LATERAL ================= -->
-
     <left>
 
         <VBox prefWidth="248.0"
@@ -33,8 +31,6 @@
                         top="20.0"/>
             </padding>
 
-
-            <!-- LOGO -->
 
             <HBox alignment="CENTER_LEFT"
                   spacing="8.0">
@@ -67,7 +63,6 @@
             </HBox>
 
 
-            <!-- INÍCIO -->
 
             <Button fx:id="botaoInicio"
                     text="Início"
@@ -101,7 +96,7 @@
             </Button>
 
 
-            <!-- DOAR -->
+
 
             <Button fx:id="botaoDoar"
                     text="Doar"
@@ -135,7 +130,6 @@
             </Button>
 
 
-            <!-- RECEBER -->
 
             <Button fx:id="botaoReceber"
                     text="Receber"
@@ -169,7 +163,6 @@
             </Button>
 
 
-            <!-- MINHAS DOAÇÕES -->
 
             <Button text="▣   Minhas doações"
                     alignment="CENTER_LEFT"
@@ -188,7 +181,6 @@
     </left>
 
 
-    <!-- ================= CONTEÚDO ================= -->
 
     <center>
 
@@ -196,7 +188,6 @@
               style="-fx-padding: 36 28 24 28;">
 
 
-            <!-- BOTÕES QUERO DOAR / QUERO RECEBER -->
 
             <GridPane hgap="24">
 
@@ -211,7 +202,6 @@
                 </columnConstraints>
 
 
-                <!-- QUERO DOAR -->
 
                 <Button onAction="#onDoarClick"
                         maxWidth="Infinity"
@@ -269,7 +259,6 @@
                 </Button>
 
 
-                <!-- QUERO RECEBER -->
 
                 <Button onAction="#onReceberClick"
                         GridPane.columnIndex="1"
@@ -330,15 +319,12 @@
             </GridPane>
 
 
-            <!-- DESCRIÇÃO -->
 
             <Label text="Explore as doações disponíveis e solicite o que vai te ajudar"
                    wrapText="true"
                    style="-fx-font-weight: bold;
                           -fx-font-size: 15px;"/>
 
-
-            <!-- BUSCA -->
 
             <TextField fx:id="campoBusca"
                        promptText="O que você está procurando?"
@@ -350,8 +336,6 @@
                               -fx-background-radius: 18;
                               -fx-padding: 10 16;"/>
 
-
-            <!-- FILTROS -->
 
             <GridPane hgap="12">
 
@@ -413,8 +397,6 @@
             </GridPane>
 
 
-            <!-- MENSAGEM -->
-
             <Label fx:id="mensagemDoacoes"
                    wrapText="true"
                    visible="false"
@@ -423,7 +405,6 @@
                           -fx-padding: 16;"/>
 
 
-            <!-- CARDS -->
 
             <ScrollPane fitToWidth="true"
                         hbarPolicy="NEVER"

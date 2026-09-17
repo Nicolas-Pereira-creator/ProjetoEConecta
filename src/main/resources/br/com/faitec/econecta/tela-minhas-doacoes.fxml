@@ -15,7 +15,6 @@
             fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaMinhasDoacoes">
 
 
-    <!-- GRUPO DOS FILTROS -->
 
     <fx:define>
 
@@ -23,8 +22,6 @@
 
     </fx:define>
 
-
-    <!-- ================= MENU LATERAL ================= -->
 
     <left>
 
@@ -46,7 +43,6 @@
             </padding>
 
 
-            <!-- LOGO -->
 
             <HBox alignment="CENTER_LEFT"
                   spacing="8.0">
@@ -81,7 +77,6 @@
             </HBox>
 
 
-            <!-- INÍCIO -->
 
             <Button text="Início"
                     alignment="CENTER_LEFT"
@@ -115,7 +110,6 @@
             </Button>
 
 
-            <!-- DOAR -->
 
             <Button text="Doar"
                     alignment="CENTER_LEFT"
@@ -149,7 +143,6 @@
             </Button>
 
 
-            <!-- RECEBER -->
 
             <Button text="Receber"
                     alignment="CENTER_LEFT"
@@ -183,7 +176,6 @@
             </Button>
 
 
-            <!-- MINHAS DOAÇÕES SELECIONADO -->
 
             <Button text="▣   Minhas doações"
                     alignment="CENTER_LEFT"
@@ -203,7 +195,6 @@
     </left>
 
 
-    <!-- ================= CONTEÚDO ================= -->
 
     <center>
 
@@ -220,7 +211,6 @@
             </padding>
 
 
-            <!-- TÍTULO -->
 
             <Label text="Minhas doações"
                    style="-fx-font-size: 28px;
@@ -233,8 +223,7 @@
                           -fx-text-fill: #333333;"/>
 
 
-            <!-- AVISO SOBRE DOAÇÕES ANTIGAS -->
-
+  
             <Label fx:id="avisoAntigas"
                    text="Existem doações antigas sem usuário vinculado. Elas não aparecem nesta lista."
                    wrapText="true"
@@ -246,7 +235,6 @@
                           -fx-padding: 10 14;"/>
 
 
-            <!-- ================= FILTROS ================= -->
 
             <HBox spacing="8"
                   alignment="CENTER_LEFT">
@@ -327,7 +315,6 @@
             </HBox>
 
 
-            <!-- ================= CABEÇALHO ================= -->
 
             <GridPane hgap="16"
                       style="-fx-padding: 6 16 0 16;">
@@ -376,7 +363,6 @@
             </GridPane>
 
 
-            <!-- MENSAGEM -->
 
             <Label fx:id="mensagem"
                    visible="false"
@@ -387,7 +373,6 @@
                           -fx-padding: 18;"/>
 
 
-            <!-- ================= LISTA ================= -->
 
             <ScrollPane fitToWidth="true"
                         hbarPolicy="NEVER"
