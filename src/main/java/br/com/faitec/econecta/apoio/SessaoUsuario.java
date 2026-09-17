@@ -12,4 +12,9 @@ public class SessaoUsuario {
     public static String identificador() {
         return usuario == null ? "" : usuario.getCpfCnpj();
     }
+    public static boolean administrador() {
+        return usuario != null && ("useradmin".equalsIgnoreCase(usuario.getTipoCadastro())
+                || "ADMIN".equalsIgnoreCase(usuario.getTipo())
+                || "ADMINISTRADOR".equalsIgnoreCase(usuario.getTipo()));
+    }
 }

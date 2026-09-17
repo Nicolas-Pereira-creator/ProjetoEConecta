@@ -27,7 +27,105 @@ import java.util.List;
 public class ControladorTelaCadastroRecurso {
     @FXML private TextField campoCategoria;
     @FXML private TextField campoQuantidade;
-    @FXML private TextField campoStatus;
+    @FXML private javafx.scene.control.ComboBox<String> campoStatus;
+    @FXML private javafx.scene.control.ComboBox<br.com.faitec.econecta.cadastros.Doacao> doacoesPendentes;
+    @FXML private VBox painelAprovacao;
+    @FXML private javafx.scene.layout.GridPane etapasCadastro;
+    @FXML private Label mensagemAprovacao, tituloFotos;
+    @FXML private Button botaoContinuar;
+    private boolean modoAprovacao;
+    private br.com.faitec.econecta.cadastros.Doacao doacaoSelecionada;
+    private int indiceFoto;
+
+    public static void abrirAprovacao() throws IOException {
+        if (!br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) return;
+        ControladorDeCena.<ControladorTelaCadastroRecurso>trocarCena("tela-cadastro-recurso.fxml",
+                ControladorTelaCadastroRecurso::configurarAprovacao);
+    }
+
+    public void configurarAprovacao() {
+        if (!br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) return;
+        modoAprovacao = true;
+        etapasCadastro.setVisible(false);
+        etapasCadastro.setManaged(false);
+        painelAprovacao.setVisible(true);
+        painelAprovacao.setManaged(true);
+        for (TextField campo : List.of(campoCategoria, campoQuantidade, campoEstadoEndereco,
+                campoCidade, campoEndereco, campoContato)) campo.setEditable(false);
+        campoDescricao.setEditable(false);
+        estadoItem.getToggles().forEach(t -> ((javafx.scene.Node)t).setDisable(true));
+        campoStatus.getItems().setAll("Em análise", "Disponível", "Recusada");
+        campoStatus.setDisable(false);
+        botaoContinuar.setText("Salvar status");
+        tituloFotos.setText("Fotos da doação");
+        doacoesPendentes.setConverter(new javafx.util.StringConverter<>() {
+            public String toString(br.com.faitec.econecta.cadastros.Doacao d) {
+                return d == null ? "" : d.categoria() + " — " + d.descricao();
+            }
+            public br.com.faitec.econecta.cadastros.Doacao fromString(String s) { return null; }
+        });
+        doacoesPendentes.valueProperty().addListener((o, a, d) -> exibirDoacao(d));
+        carregarPendentes();
+    }
+
+    private void carregarPendentes() {
+        exibirDoacao(null);
+        doacoesPendentes.getItems().clear();
+        try {
+            doacoesPendentes.getItems().setAll(br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoDoacao
+                    .lerDoacoes().stream().filter(d -> "Em análise".equals(d.status())).toList());
+            mensagemAprovacao.setText(doacoesPendentes.getItems().isEmpty() ? "Nenhuma doação em análise."
+                    : "Confira os dados. Disponível publica a doação; Recusada mantém a doação fora da publicação.");
+            doacoesPendentes.getSelectionModel().selectFirst();
+        } catch (IOException e) { mensagemAprovacao.setText("Não foi possível carregar as doações."); mostrarErro(e.getMessage()); }
+    }
+
+    private void exibirDoacao(br.com.faitec.econecta.cadastros.Doacao d) {
+        doacaoSelecionada = d;
+        campoCategoria.setText(d == null ? "" : d.categoria());
+        campoQuantidade.setText(d == null ? "" : Integer.toString(d.quantidade()));
+        campoDescricao.setText(d == null ? "" : d.descricao());
+        campoEstadoEndereco.setText(d == null ? "" : d.estadoEndereco());
+        campoCidade.setText(d == null ? "" : d.cidade());
+        campoEndereco.setText(d == null ? "" : d.endereco());
+        campoContato.setText(d == null ? "" : d.contato());
+        campoStatus.setValue(d == null ? null : d.status());
+        campoStatus.setDisable(d == null);
+        estadoItem.selectToggle(null);
+        if (d != null) estadoItem.getToggles().stream().filter(t -> d.estadoItem().equals(t.getUserData()))
+                .findFirst().ifPresent(estadoItem::selectToggle);
+        botaoContinuar.setDisable(d == null);
+        indiceFoto = 0;
+        exibirFotoCadastrada();
+    }
+
+    private void exibirFotoCadastrada() {
+        botaoAdicionarFotos.setGraphic(null);
+        botaoAdicionarFotos.setText("Nenhuma foto disponível");
+        if (doacaoSelecionada == null || doacaoSelecionada.fotos().isEmpty()) return;
+        try {
+            Image imagem = new Image(Path.of(doacaoSelecionada.fotos().get(indiceFoto)).toUri().toString(), 200, 100, true, true);
+            ImageView foto = new ImageView(imagem);
+            botaoAdicionarFotos.setText("");
+            botaoAdicionarFotos.setGraphic(new VBox(4, foto, new Label(imagem.isError() ? "Foto indisponível — clique para próxima"
+                    : (indiceFoto + 1) + " / " + doacaoSelecionada.fotos().size() + " — clique para próxima")));
+        } catch (IllegalArgumentException e) { botaoAdicionarFotos.setText("Foto indisponível — clique para próxima"); }
+    }
+
+    private void salvarStatus() {
+        if (doacaoSelecionada == null) return;
+        String status = campoStatus.getValue();
+        if (!"Disponível".equals(status) && !"Recusada".equals(status)) {
+            mostrarErro("Selecione Disponível para aprovar ou Recusada para recusar.");
+            return;
+        }
+        try {
+            br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoDoacao.avaliarRecurso(
+                    doacaoSelecionada.id(), "Disponível".equals(status));
+            carregarPendentes();
+            new Alert(Alert.AlertType.INFORMATION, "Status da doação atualizado para " + status + ".").showAndWait();
+        } catch (IOException | IllegalArgumentException e) { mostrarErro(e.getMessage()); }
+    }
     @FXML private TextField campoEstadoEndereco;
     @FXML private TextField campoCidade;
     @FXML private TextField campoEndereco;
@@ -45,7 +143,9 @@ public class ControladorTelaCadastroRecurso {
         campoCategoria.setText(dados.categoria);
         campoQuantidade.setText(dados.quantidade);
         campoDescricao.setText(dados.descricao);
-        campoStatus.setText(dados.status);
+        campoStatus.getItems().setAll("Em análise");
+        campoStatus.setValue(dados.status);
+        campoStatus.setDisable(true);
         campoEstadoEndereco.setText(dados.estadoEndereco);
         campoCidade.setText(dados.cidade);
         campoEndereco.setText(dados.endereco);
@@ -57,6 +157,13 @@ public class ControladorTelaCadastroRecurso {
 
     @FXML
     private void onAdicionarFotosClick() {
+        if (modoAprovacao) {
+            if (doacaoSelecionada != null && !doacaoSelecionada.fotos().isEmpty()) {
+                indiceFoto = (indiceFoto + 1) % doacaoSelecionada.fotos().size();
+                exibirFotoCadastrada();
+            }
+            return;
+        }
         FileChooser seletor = new FileChooser();
         seletor.setTitle("Adicionar fotos da doação");
         seletor.getExtensionFilters().add(new FileChooser.ExtensionFilter(
@@ -67,13 +174,13 @@ public class ControladorTelaCadastroRecurso {
 
     @FXML
     private void onFotosDragOver(DragEvent evento) {
-        if (evento.getDragboard().hasFiles()) evento.acceptTransferModes(TransferMode.COPY);
+        if (!modoAprovacao && evento.getDragboard().hasFiles()) evento.acceptTransferModes(TransferMode.COPY);
         evento.consume();
     }
 
     @FXML
     private void onFotosDragDropped(DragEvent evento) {
-        boolean salvo = evento.getDragboard().hasFiles() && adicionarFotos(evento.getDragboard().getFiles());
+        boolean salvo = !modoAprovacao && evento.getDragboard().hasFiles() && adicionarFotos(evento.getDragboard().getFiles());
         evento.setDropCompleted(salvo);
         evento.consume();
     }
@@ -129,12 +236,13 @@ public class ControladorTelaCadastroRecurso {
 
     @FXML
     private void onContinuarClick() throws IOException {
+        if (modoAprovacao) { salvarStatus(); return; }
         var dados = RascunhoDoacao.atual;
         dados.categoria = campoCategoria.getText().trim();
         dados.quantidade = campoQuantidade.getText().trim();
         dados.descricao = campoDescricao.getText().trim();
         dados.estadoItem = estadoItem.getSelectedToggle() == null ? "" : estadoItem.getSelectedToggle().getUserData().toString();
-        dados.status = "Disponível";
+        dados.status = "Em análise";
         dados.estadoEndereco = campoEstadoEndereco.getText().trim();
         dados.cidade = campoCidade.getText().trim();
         dados.endereco = campoEndereco.getText().trim();

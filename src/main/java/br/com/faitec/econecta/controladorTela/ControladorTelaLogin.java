@@ -85,7 +85,11 @@ public class ControladorTelaLogin {
                     mostrarAviso("Login realizado, mas não foi possível salvar a preferência de lembrar o usuário.");
                 }
                 try {
-                    ControladorDeCena.trocarCena(ControladorTelaHomePage.FXML_PATH);
+                    if (br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) {
+                        ControladorTelaCadastroRecurso.abrirAprovacao();
+                    } else {
+                        ControladorDeCena.trocarCena(ControladorTelaHomePage.FXML_PATH);
+                    }
                 } catch (IOException e) {
                     mostrarAviso("Não foi possível abrir a tela inicial.");
                 }
