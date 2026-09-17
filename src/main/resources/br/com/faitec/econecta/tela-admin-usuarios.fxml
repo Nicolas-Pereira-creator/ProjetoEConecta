@@ -1,12 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane fx:id="raiz" userData="usuarios" prefWidth="1366" prefHeight="768" styleClass="admin-home" stylesheets="@admin-home.css"
+<?import javafx.scene.shape.SVGPath?>
+<BorderPane fx:id="raiz" userData="usuarios" prefWidth="1366" prefHeight="768" styleClass="admin-lista" style="-fx-background-color: white; -fx-font-family: &quot;Arial&quot;; -fx-font-size: 14px;"
  xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaAdminLista">
+ <fx:define>
+  <String fx:id="estiloCelula" fx:value="-fx-alignment: center; -fx-font-weight: bold; -fx-text-fill: black; -fx-padding: 6 8; -fx-border-color: #65c7ff; -fx-border-width: 0 1 1 0;"/>
+  <String fx:id="estiloCelulaVazia" fx:value="-fx-background-color: white; -fx-border-color: transparent;"/>
+  <String fx:id="estiloCabecalho" fx:value="-fx-background-color: #9cdbf1; -fx-pref-height: 56; -fx-border-color: #65c7ff; -fx-border-width: 1 1 1 0;"/>
+  <String fx:id="estiloTituloColuna" fx:value="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: black;"/>
+  <String fx:id="estiloLinha" fx:value="-fx-background-color: white; -fx-background-insets: 0; -fx-border-color: #65c7ff; -fx-border-width: 0 0 0 1;"/>
+  <String fx:id="estiloLinhaSelecionada" fx:value="-fx-background-color: #eaf7ff; -fx-background-insets: 0; -fx-border-color: #65c7ff; -fx-border-width: 0 0 0 1;"/>
+  <String fx:id="estiloAtivo" fx:value="-fx-alignment: center; -fx-font-weight: bold; -fx-text-fill: black; -fx-padding: 6 8; -fx-border-color: #65c7ff; -fx-border-width: 0 1 1 0; -fx-text-fill: #60b56b;"/>
+  <String fx:id="estiloAnalise" fx:value="-fx-alignment: center; -fx-font-weight: bold; -fx-text-fill: black; -fx-padding: 6 8; -fx-border-color: #65c7ff; -fx-border-width: 0 1 1 0; -fx-text-fill: #f29026;"/>
+  <String fx:id="estiloFinalizado" fx:value="-fx-alignment: center; -fx-font-weight: bold; -fx-text-fill: black; -fx-padding: 6 8; -fx-border-color: #65c7ff; -fx-border-width: 0 1 1 0; -fx-text-fill: #f33431;"/>
+  <String fx:id="estiloAcao" fx:value="-fx-background-color: transparent; -fx-padding: 5; -fx-cursor: hand;"/>
+  <String fx:id="estiloAcaoFoco" fx:value="-fx-background-color: #ddedff; -fx-background-radius: 6; -fx-padding: 5; -fx-cursor: hand;"/>
+  <String fx:id="estiloEditar" fx:value="-fx-fill: #1025ff;"/>
+  <String fx:id="estiloExcluir" fx:value="-fx-fill: #ff352b;"/>
+  <String fx:id="estiloErro" fx:value="-fx-text-fill: #c62828;"/>
+ </fx:define>
+
  <left><fx:include fx:id="menuLateral" source="menu-lateral.fxml"/></left>
- <center><VBox spacing="20" styleClass="admin-conteudo">
-  <HBox alignment="CENTER_LEFT"><Label text="Usuários" styleClass="saudacao"/><Region HBox.hgrow="ALWAYS"/><Button text="Atualizar" onAction="#atualizar" styleClass="atualizar"/></HBox>
-  <Label fx:id="mensagem" wrapText="true"/>
-  <TableView fx:id="tabela" VBox.vgrow="ALWAYS"/>
+ <center><VBox spacing="18" styleClass="lista-conteudo" style="-fx-padding: 32 24 36 24;">
+  <Label text="Olá, Administrador!" styleClass="titulo-lista" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+  <HBox spacing="24" alignment="CENTER_LEFT">
+   <HBox alignment="CENTER_LEFT" spacing="14" styleClass="busca-container" style="-fx-border-color: #429cff; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 10 14; -fx-min-height: 60;" HBox.hgrow="ALWAYS" maxWidth="650">
+    <SVGPath content="M9.5 3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z M9.5 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z M14 13l7 7-1.5 1.5-7-7z" styleClass="icone-busca" style="-fx-fill: #808080;"/>
+    <TextField style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 17px; -fx-font-weight: bold; -fx-prompt-text-fill: #222; -fx-padding: 6 0;" fx:id="campoBusca" promptText="Buscar por nome, e-mail ou telefone." accessibleText="Buscar por nome, e-mail ou telefone." HBox.hgrow="ALWAYS"/>
+   </HBox>
+   <Region HBox.hgrow="ALWAYS"/>
+   <Button text="Novo usuário" onAction="#onNovoClick" styleClass="novo-cadastro, novo-usuario" style="-fx-background-color: transparent; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #218d2f; -fx-cursor: hand; -fx-graphic-text-gap: 10; -fx-padding: 8 14;" minWidth="170">
+    <graphic><Label text="+" styleClass="simbolo-novo" style="-fx-font-size: 30px; -fx-font-weight: normal; -fx-text-fill: #78b86a;"/></graphic>
+   </Button>
+  </HBox>
+  <Region prefHeight="58" minHeight="24"/>
+  <Label fx:id="mensagem" wrapText="true" visible="false" managed="false"/>
+  <TableView fx:id="tabela" VBox.vgrow="ALWAYS" styleClass="tabela-admin" style="-fx-background-color: white; -fx-border-color: transparent; -fx-padding: 0; -fx-table-cell-border-color: #65c7ff; -fx-selection-bar: #eaf7ff; -fx-selection-bar-non-focused: #eaf7ff;"/>
  </VBox></center>
 </BorderPane>
