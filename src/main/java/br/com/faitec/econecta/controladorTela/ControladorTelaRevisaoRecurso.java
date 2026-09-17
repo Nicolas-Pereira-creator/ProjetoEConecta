@@ -151,4 +151,8 @@ public class ControladorTelaRevisaoRecurso {
     private void onInicioClick() throws IOException {
         ControladorDeCena.trocarCena("tela-homepage.fxml");
     }
+    @FXML
+    private void onMinhasDoacoesClick() throws IOException {
+        ControladorDeCena.trocarCena("tela-minhas-doacoes.fxml");
+    }
 }

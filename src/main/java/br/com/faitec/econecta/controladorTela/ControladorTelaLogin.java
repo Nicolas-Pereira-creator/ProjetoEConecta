@@ -74,6 +74,7 @@ public class ControladorTelaLogin {
 
         for (Usuario cadastrado : usuarios) {
             if (cadastrado.getNome().equals(usuario) && cadastrado.getSenha().equals(senha)) {
+                br.com.faitec.econecta.apoio.SessaoUsuario.entrar(cadastrado);
                 try {
                     if (lembrarDeMim.isSelected()) {
                         preferenciaLogin.salvarUsuario(usuario);
