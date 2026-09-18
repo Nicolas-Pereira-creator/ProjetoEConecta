@@ -111,6 +111,18 @@
                                      -fx-cursor: hand;"/>
 
 
+                <ToggleButton text="Solicitadas"
+                              toggleGroup="$filtroStatus"
+                              userData="Solicitada"
+                              style="-fx-background-color: white;
+                                     -fx-border-color: #8d8d8d;
+                                     -fx-border-radius: 10;
+                                     -fx-background-radius: 10;
+                                     -fx-font-weight: bold;
+                                     -fx-padding: 7 16;
+                                     -fx-cursor: hand;"/>
+
+
                 <ToggleButton text="Reservadas"
                               toggleGroup="$filtroStatus"
                               userData="Reservada"

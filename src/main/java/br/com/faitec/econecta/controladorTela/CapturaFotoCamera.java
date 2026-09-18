@@ -16,7 +16,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** Abre a câmera somente quando solicitado e libera o dispositivo ao fechar. */
 public class CapturaFotoCamera {
     private static final Object ACESSO_CAMERA = new Object();
     public static Optional<byte[]> abrir(Window janela) {

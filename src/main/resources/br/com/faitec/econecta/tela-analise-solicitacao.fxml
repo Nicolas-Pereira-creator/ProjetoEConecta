@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane prefWidth="1100" prefHeight="660" style="-fx-background-color: white; -fx-font-family: Arial; -fx-font-size: 16px;" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaAnaliseSolicitacao">
+    <left><fx:include fx:id="menuLateral" source="menu-lateral.fxml"/></left>
+    <center>
+        <VBox spacing="26" style="-fx-padding: 28 46;">
+            <Label text="Solicitação" maxWidth="Infinity" alignment="CENTER" style="-fx-text-fill: #1496f5; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <HBox spacing="34" VBox.vgrow="ALWAYS">
+                <VBox spacing="10" minWidth="220" prefWidth="220">
+                    <StackPane prefHeight="290" style="-fx-border-color: #999;">
+                        <ImageView fx:id="imagemRecurso" fitWidth="216" fitHeight="286" preserveRatio="true"/>
+                        <Label fx:id="mensagemFoto" text="Sem foto" wrapText="true"/>
+                    </StackPane>
+                    <HBox fx:id="navegacaoFotos" alignment="CENTER" spacing="12">
+                        <Button text="‹" onAction="#fotoAnterior"/>
+                        <Label fx:id="contadorFotos"/>
+                        <Button text="›" onAction="#proximaFoto"/>
+                    </HBox>
+                </VBox>
+                <GridPane hgap="48" vgap="18" HBox.hgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+                    <VBox spacing="5" GridPane.columnIndex="0">
+                        <Label text="Categoria:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="textoCategoria" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="5" GridPane.columnIndex="1">
+                        <Label text="Quantidade:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="textoQuantidade" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="5" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                        <Label text="Descrição:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="textoDescricao" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="5" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                        <Label text="Estado do item:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="textoEstado" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="5" GridPane.rowIndex="3" GridPane.columnSpan="2">
+                        <Label text="Endereço:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="textoEndereco" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="5" GridPane.rowIndex="4" GridPane.columnSpan="2">
+                        <Label text="Solicitante:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="textoSolicitante" wrapText="true"/>
+                    </VBox>
+                </GridPane>
+            </HBox>
+            <HBox alignment="CENTER_LEFT">
+                <Button text="Voltar" onAction="#voltar" minWidth="120" style="-fx-background-color: white; -fx-text-fill: #5D5D5D; -fx-border-color: #5D5D5D; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 9 18; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="botaoRecusar" text="Recusar" onAction="#recusar" minWidth="120" style="-fx-background-color: #5A090A; -fx-text-fill: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 9 18; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                <Region minWidth="70"/>
+                <Button fx:id="botaoAprovar" text="Aprovar" onAction="#aprovar" minWidth="120" style="-fx-background-color: #1AA20D; -fx-text-fill: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 9 18; -fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

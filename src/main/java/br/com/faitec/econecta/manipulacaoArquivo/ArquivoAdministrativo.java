@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 
-/** Grava alterações administrativas mantendo os formatos dos arquivos existentes. */
 public final class ArquivoAdministrativo {
     private ArquivoAdministrativo() {}
 
@@ -72,7 +71,6 @@ public final class ArquivoAdministrativo {
         for (String campo : campos) if (campo == null || campo.isBlank() || campo.matches("(?s).*[;\\r\\n].*"))
             throw new IllegalArgumentException("Preencha os campos sem ponto e vírgula ou quebras de linha.");
         String linha = String.join(";", campos);
-        // Cadastros antigos continuam legíveis e preservados até serem editados.
         if (u.getCidade().isBlank()) return linha;
         if (u.getCidade().matches("(?s).*[;\\r\\n].*")) throw new IllegalArgumentException("Cidade inválida.");
         return linha + ";" + u.getCidade();

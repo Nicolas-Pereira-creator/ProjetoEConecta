@@ -30,7 +30,6 @@ public class ControladorDeCena {
         configurar.accept(loader.getController());
         if (!fxmlPath.equals("tela-login.fxml") && !fxmlPath.equals("tela-cadastro-usuario.fxml")) {
             ControladorMenuLateral menu = (ControladorMenuLateral) loader.getNamespace().get("menuLateralController");
-            // Novas telas também recebem o componente, mesmo sem um fx:include próprio.
             if (menu == null) {
                 FXMLLoader menuLoader = new FXMLLoader(ControladorDeCena.class.getResource(
                         "/br/com/faitec/econecta/menu-lateral.fxml"));

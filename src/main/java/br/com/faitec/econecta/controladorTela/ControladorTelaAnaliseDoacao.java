@@ -15,7 +15,7 @@ public class ControladorTelaAnaliseDoacao {
     @FXML private Label doador, categoria, quantidade, descricao, endereco, contato, estado, mensagemFoto, contador;
     @FXML private ImageView foto;
     @FXML private Label situacao;
-    @FXML private Button aprovar, reprovar, anterior, proxima;
+    @FXML private Button aprovar, reprovar, solicitar, anterior, proxima;
     private Doacao doacao;
     private int indice;
 
@@ -38,9 +38,11 @@ public class ControladorTelaAnaliseDoacao {
                 default -> doacao.estadoItem();
             });
             boolean pendente = "Em análise".equals(doacao.status());
+            boolean disponivel = "Disponível".equals(br.com.faitec.econecta.apoio.ResumoAdministrativo.status(doacao.status()));
             situacao.setText(pendente ? "Em análise — confira o recurso antes de aprovar ou reprovar."
                     : "Status: " + doacao.status() + ". Somente doações em análise podem ser aprovadas ou reprovadas.");
             aprovar.setDisable(!pendente); reprovar.setDisable(!pendente);
+            solicitar.setDisable(!disponivel);
             indice = 0;
             exibirFoto();
         } catch (IOException e) { throw new IllegalArgumentException("Não foi possível carregar a doação.", e); }
@@ -66,6 +68,16 @@ public class ControladorTelaAnaliseDoacao {
     }
     @FXML private void aprovar() { avaliar(true); }
     @FXML private void reprovar() { avaliar(false); }
+    @FXML private void solicitar() {
+        if (doacao == null) return;
+        try {
+            ControladorDeCena.<ControladorTelaSolicitarRecurso>trocarCena(
+                    ControladorTelaSolicitarRecurso.FXML_PATH,
+                    controller -> controller.definirDoacao(doacao));
+        } catch (IOException | IllegalArgumentException erro) {
+            new Alert(Alert.AlertType.ERROR, "Não foi possível abrir a solicitação.").showAndWait();
+        }
+    }
     private void avaliar(boolean aceita) {
         if (doacao == null) return;
         try {

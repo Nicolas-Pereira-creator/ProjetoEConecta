@@ -1,11 +1,6 @@
-0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;Recusada;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png;
-1efa22d6-12a0-4a51-a677-86e47d508cd7;ghdfgf;gfg;Disponível;4;OTIMO;gfgfg;gfgfg;f4;4;dados/doacoes/1efa22d6-12a0-4a51-a677-86e47d508cd7/fotos/b1dccbef-44c7-4917-bfbd-fbb68fa11069.png;
-0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;Recusada;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png;
-1efa22d6-12a0-4a51-a677-86e47d508cd7;ghdfgf;gfg;Disponível;4;OTIMO;gfgfg;gfgfg;f4;4;dados/doacoes/1efa22d6-12a0-4a51-a677-86e47d508cd7/fotos/b1dccbef-44c7-4917-bfbd-fbb68fa11069.png;
-0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;Recusada;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png;
-1efa22d6-12a0-4a51-a677-86e47d508cd7;ghdfgf;gfg;Disponível;4;OTIMO;gfgfg;gfgfg;f4;4;dados/doacoes/1efa22d6-12a0-4a51-a677-86e47d508cd7/fotos/b1dccbef-44c7-4917-bfbd-fbb68fa11069.png;
-0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;Recusada;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png;
-1efa22d6-12a0-4a51-a677-86e47d508cd7;ghdfgf;gfg;Disponível;4;OTIMO;gfgfg;gfgfg;f4;4;dados/doacoes/1efa22d6-12a0-4a51-a677-86e47d508cd7/fotos/b1dccbef-44c7-4917-bfbd-fbb68fa11069.png;
-0e5f0de4-39fb-4ef2-8733-77cdb9e47b31;cgbvcfvb;gffgh;Recusada;2;OTIMO;mg;fdsfdsfdsgdsg;dsdsdsd;3543456456;dados/doacoes/0e5f0de4-39fb-4ef2-8733-77cdb9e47b31/fotos/8719ac07-af57-419d-a087-822a3db1b3d4.png;
-1efa22d6-12a0-4a51-a677-86e47d508cd7;ghdfgf;gfg;Disponível;4;OTIMO;gfgfg;gfgfg;f4;4;dados/doacoes/1efa22d6-12a0-4a51-a677-86e47d508cd7/fotos/b1dccbef-44c7-4917-bfbd-fbb68fa11069.png;
-697b98a2-42d1-4cd2-93bb-75b7f021ef24;f;f;Disponível;5;NOVO;f;f;f;67;dados/doacoes/697b98a2-42d1-4cd2-93bb-75b7f021ef24/fotos/7d7d2c88-335c-4b80-b745-3adb8c4cc027.png;1
+8c0d2d75-1dc8-49f9-92a8-3f3d5e6f0a01;Cesta com alimentos nao pereciveis;Alimentos;Reservada;3;OTIMO;MG;Santa Barbara;CEP 37100000 - Rua das Flores, nº 120;Sem contato;;11144477735
+4fd4ed54-2dd6-42a7-a87c-55a4f62ef002;Caixa de roupas femininas;Roupas;Disponível;8;BOM;MG;Pouso Alegre;CEP 37550000 - Avenida Central, nº 45;Sem contato;;52998224725
+6a361c5f-c5b6-4ccb-9b56-4f2ce0b58003;Notebook usado para estudos;Eletrônicos;Solicitada;1;SINAIS_DE_USO;MG;Belo Horizonte;CEP 30140071 - Rua Bahia, nº 900;Sem contato;;16899535009
+9df08d19-e5ec-4b47-9d03-6275794cc004;Kit de livros escolares;Livros;Reservada;12;OTIMO;MG;Nova Esperanca;CEP 14960000 - Rua do Colegio, nº 78;Sem contato;;11144477735
+bdb210a1-e58f-4754-9a41-4551b5df3005;Mesa pequena de madeira;Moveis;Reservada;1;BOM;MG;Pocos de Caldas;CEP 37701000 - Rua Verde, nº 310;Sem contato;;39053344705
+c7c3df1b-91c9-4458-9a12-1e72f509e006;Monitor antigo funcionando;Eletrônicos;Recusada;1;SINAIS_DE_USO;MG;Pouso Alegre;CEP 37550000 - Rua Comendador, nº 22;Sem contato;;10000000019

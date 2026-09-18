@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
-/** Fotos do rascunho atual, preservadas entre telas e execuções. */
 public class ArquivoFotosDoacao {
     private final Path pasta;
 

@@ -69,7 +69,6 @@ public class ControladorMenuLateral {
         selecionar(null);
     }
 
-    // Mantém a transparência e as bordas suaves do PNG com a cor exata do menu.
     private Image colorir(Image original, Color cor) {
         int largura = (int) original.getWidth();
         int altura = (int) original.getHeight();

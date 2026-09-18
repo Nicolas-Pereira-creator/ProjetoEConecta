@@ -22,7 +22,6 @@ final class CamposCadastroUsuario {
             if (digitos.length() > 11) return null;
             int posicao = Math.min(mudanca.getCaretPosition(), texto.length());
             long antes = texto.substring(0, posicao).chars().filter(Character::isDigit).count();
-            // Ao apagar um separador da máscara, apaga também o dígito anterior.
             if (mudanca.isDeleted() && mudanca.getText().isEmpty()
                     && digitos.equals(mudanca.getControlText().replaceAll("[^0-9]", "")) && antes > 0) {
                 int indice = (int) antes - 1;

@@ -1,67 +1,104 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import java.lang.String?>
+<?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.chart.PieChart?>
-<BorderPane prefWidth="1366" prefHeight="768" styleClass="admin-home" style="-fx-background-color: white; -fx-font-family: &quot;Arial&quot;; -fx-font-size: 14px;"
- xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
- fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaAdminHome">
- <fx:define>
-  <String fx:id="corAlimentos" fx:value="#df35ee"/>
-  <String fx:id="corRoupas" fx:value="#fa9c30"/>
-  <String fx:id="corEletronicos" fx:value="#f33028"/>
-  <String fx:id="corOutros" fx:value="#47752f"/>
-  <String fx:id="estiloMarcador" fx:value="-fx-background-radius: 20; -fx-background-color: %s;"/>
-  <String fx:id="estiloFatia" fx:value="-fx-pie-color: %s; -fx-border-color: white; -fx-border-width: 2;"/>
-  <String fx:id="estiloLegenda" fx:value=" -fx-font-weight: bold; -fx-font-size: 15px;"/>
-  <String fx:id="estiloFoto" fx:value=" -fx-background-color: #f4f6f4; -fx-background-radius: 8;"/>
-  <String fx:id="estiloSelo" fx:value=" -fx-padding: 9; -fx-background-radius: 12; -fx-font-weight: bold;"/>
-  <String fx:id="estiloDisponivel" fx:value=" -fx-background-color: #cfebcb;"/>
-  <String fx:id="estiloReservada" fx:value=" -fx-background-color: #d7f1ff;"/>
-  <String fx:id="estiloAnalise" fx:value=" -fx-background-color: #fff0c2;"/>
-  <String fx:id="estiloFinalizada" fx:value=" -fx-background-color: #ececec;"/>
- </fx:define>
+<BorderPane prefWidth="1366" prefHeight="768" style="-fx-background-color: white; -fx-font-family: Arial; -fx-font-size: 14px;"
+            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaAdminHome">
+    <fx:define>
+        <String fx:id="corAlimentos" fx:value="#df35ee"/>
+        <String fx:id="corRoupas" fx:value="#fa9c30"/>
+        <String fx:id="corEletronicos" fx:value="#f33028"/>
+        <String fx:id="corOutros" fx:value="#47752f"/>
+        <String fx:id="estiloMarcador" fx:value="-fx-background-radius: 20; -fx-background-color: %s;"/>
+        <String fx:id="estiloFatia" fx:value="-fx-pie-color: %s; -fx-border-color: white; -fx-border-width: 2;"/>
+        <String fx:id="estiloLegenda" fx:value="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+        <String fx:id="estiloFoto" fx:value="-fx-background-color: #f4f6f4; -fx-background-radius: 4;"/>
+        <String fx:id="estiloSelo" fx:value="-fx-font-weight: bold; -fx-font-size: 13px; -fx-alignment: center;"/>
+        <String fx:id="estiloDisponivel" fx:value="-fx-text-fill: #65b873;"/>
+        <String fx:id="estiloReservada" fx:value="-fx-text-fill: #1496f5;"/>
+        <String fx:id="estiloAnalise" fx:value="-fx-text-fill: #ff9d27;"/>
+        <String fx:id="estiloFinalizada" fx:value="-fx-text-fill: #5D5D5D;"/>
+    </fx:define>
 
- <left><fx:include fx:id="menuLateral" source="menu-lateral.fxml"/></left>
- <center>
-  <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="admin-scroll" style="-fx-background: white; -fx-background-color: white;">
-   <content><VBox spacing="20" styleClass="admin-conteudo" style="-fx-padding: 28 22;">
-    <HBox alignment="CENTER_LEFT" spacing="16"><VBox spacing="4" minWidth="0" HBox.hgrow="ALWAYS">
-     <Label text="Olá, Administrador!" styleClass="saudacao" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
-     <Label text="Aqui está um resumo das atividades da plataforma" wrapText="true" styleClass="subtitulo" style="-fx-font-size: 17px;"/>
-    </VBox></HBox>
-    <Label fx:id="mensagem" wrapText="true" visible="false" managed="false" styleClass="erro" style="-fx-text-fill: #b3261e;"/>
-    <GridPane hgap="12">
-     <columnConstraints>
-      <ColumnConstraints percentWidth="20"/><ColumnConstraints percentWidth="20"/><ColumnConstraints percentWidth="20"/>
-      <ColumnConstraints percentWidth="20"/><ColumnConstraints percentWidth="20"/>
-     </columnConstraints>
-     <VBox styleClass="indicador" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16; -fx-alignment: center; -fx-min-height: 112; -fx-spacing: 6; -fx-padding: 10;"><Label style="-fx-font-weight: bold; -fx-text-alignment: center;" text="Total de doações" wrapText="true"/><Label fx:id="totalDoacoes" text="—" styleClass="numero" style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-alignment: center;"/></VBox>
-     <VBox GridPane.columnIndex="1" styleClass="indicador" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16; -fx-alignment: center; -fx-min-height: 112; -fx-spacing: 6; -fx-padding: 10;"><Label style="-fx-font-weight: bold; -fx-text-alignment: center;" text="Doações disponíveis" wrapText="true"/><Label fx:id="doacoesDisponiveis" text="—" styleClass="numero" style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-alignment: center;"/></VBox>
-     <VBox GridPane.columnIndex="2" styleClass="indicador" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16; -fx-alignment: center; -fx-min-height: 112; -fx-spacing: 6; -fx-padding: 10;"><Label style="-fx-font-weight: bold; -fx-text-alignment: center;" text="Doações aguardando análise" wrapText="true"/><Label fx:id="doacoesAnalise" text="—" styleClass="numero" style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-alignment: center;"/></VBox>
-     <VBox GridPane.columnIndex="3" styleClass="indicador" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16; -fx-alignment: center; -fx-min-height: 112; -fx-spacing: 6; -fx-padding: 10;"><Label style="-fx-font-weight: bold; -fx-text-alignment: center;" text="Doações finalizadas" wrapText="true"/><Label fx:id="doacoesFinalizadas" text="—" styleClass="numero" style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-alignment: center;"/></VBox>
-     <VBox GridPane.columnIndex="4" styleClass="indicador" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16; -fx-alignment: center; -fx-min-height: 112; -fx-spacing: 6; -fx-padding: 10;"><Label style="-fx-font-weight: bold; -fx-text-alignment: center;" text="Total de usuários" wrapText="true"/><Label fx:id="totalUsuarios" text="—" styleClass="numero" style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-alignment: center;"/></VBox>
-    </GridPane>
-    <Region prefHeight="64"/>
-    <GridPane hgap="22">
-     <columnConstraints><ColumnConstraints percentWidth="46"/><ColumnConstraints percentWidth="54"/></columnConstraints>
-     <VBox styleClass="painel" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16; -fx-min-height: 300;" spacing="18">
-      <Label text="Doações por categoria" styleClass="titulo-painel" style="-fx-font-weight: bold;"/>
-      <HBox alignment="CENTER" spacing="8" VBox.vgrow="ALWAYS">
-       <StackPane minWidth="100" HBox.hgrow="ALWAYS">
-        <PieChart fx:id="graficoCategorias" legendVisible="false" labelsVisible="false" animated="false" minWidth="100" prefWidth="220" prefHeight="240"/>
-        <Label fx:id="semCategorias" text="Nenhuma doação cadastrada" wrapText="true" visible="false"/>
-       </StackPane>
-       <VBox fx:id="legendaCategorias" spacing="26" alignment="CENTER_LEFT" minWidth="155"/>
-      </HBox>
-     </VBox>
-     <VBox GridPane.columnIndex="1" styleClass="painel" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16; -fx-min-height: 300;" spacing="18">
-      <Label text="Doações recentes" styleClass="titulo-painel" style="-fx-font-weight: bold;"/>
-      <Label fx:id="semRecentes" text="Nenhuma doação cadastrada." visible="false" managed="false"/>
-      <VBox fx:id="listaRecentes" spacing="18"/>
-     </VBox>
-    </GridPane>
-   </VBox></content>
-  </ScrollPane>
- </center>
+    <left>
+        <fx:include fx:id="menuLateral" source="menu-lateral.fxml"/>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: white; -fx-background-color: white;">
+            <content>
+                <VBox spacing="22" style="-fx-padding: 26 34 30 34;">
+                    <Label text="Visão Geral" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #171717;"/>
+                    <Label fx:id="mensagem" wrapText="true" visible="false" managed="false" style="-fx-text-fill: #b3261e;"/>
+
+                    <GridPane hgap="14">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="20"/>
+                            <ColumnConstraints percentWidth="20"/>
+                        </columnConstraints>
+
+                        <VBox alignment="CENTER" spacing="6" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10; -fx-min-height: 92;">
+                            <Label text="Total de doações" wrapText="true" style="-fx-font-weight: bold; -fx-text-alignment: center;"/>
+                            <Label fx:id="totalDoacoes" text="—" style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="6" GridPane.columnIndex="1" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10; -fx-min-height: 92;">
+                            <Label text="Doações disponíveis" wrapText="true" style="-fx-font-weight: bold; -fx-text-alignment: center;"/>
+                            <Label fx:id="doacoesDisponiveis" text="—" style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="6" GridPane.columnIndex="2" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10; -fx-min-height: 92;">
+                            <Label text="Doações aguardando análise" wrapText="true" style="-fx-font-weight: bold; -fx-text-alignment: center;"/>
+                            <Label fx:id="doacoesAnalise" text="—" style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="6" GridPane.columnIndex="3" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10; -fx-min-height: 92;">
+                            <Label text="Doações finalizadas" wrapText="true" style="-fx-font-weight: bold; -fx-text-alignment: center;"/>
+                            <Label fx:id="doacoesFinalizadas" text="—" style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="6" GridPane.columnIndex="4" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10; -fx-min-height: 92;">
+                            <Label text="Total de usuários" wrapText="true" style="-fx-font-weight: bold; -fx-text-alignment: center;"/>
+                            <Label fx:id="totalUsuarios" text="—" style="-fx-font-size: 30px; -fx-font-weight: bold;"/>
+                        </VBox>
+                    </GridPane>
+
+                    <GridPane hgap="22">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="48"/>
+                            <ColumnConstraints percentWidth="52"/>
+                        </columnConstraints>
+
+                        <VBox spacing="18" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 16; -fx-min-height: 330;">
+                            <Label text="Doações por categoria" style="-fx-font-weight: bold;"/>
+                            <HBox alignment="CENTER" spacing="18" VBox.vgrow="ALWAYS">
+                                <StackPane minWidth="220" HBox.hgrow="ALWAYS">
+                                    <PieChart fx:id="graficoCategorias" legendVisible="false" labelsVisible="false" animated="false" minWidth="200" prefWidth="250" prefHeight="260"/>
+                                    <Label fx:id="semCategorias" text="Nenhuma doação cadastrada" wrapText="true" visible="false"/>
+                                </StackPane>
+                                <VBox fx:id="legendaCategorias" spacing="28" alignment="CENTER_LEFT" minWidth="160"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="14" GridPane.columnIndex="1" style="-fx-background-color: white; -fx-border-color: #74caff; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 16; -fx-min-height: 330;">
+                            <Label text="Doações recentes" style="-fx-font-weight: bold;"/>
+                            <GridPane hgap="0" style="-fx-background-color: #8fa6ec;">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="18"/>
+                                    <ColumnConstraints percentWidth="42"/>
+                                    <ColumnConstraints percentWidth="40"/>
+                                </columnConstraints>
+                                <Label text="Foto" alignment="CENTER" maxWidth="Infinity" minHeight="44" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-padding: 8; -fx-border-color: #74caff;"/>
+                                <Label text="Categoria" alignment="CENTER" maxWidth="Infinity" minHeight="44" GridPane.columnIndex="1" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-padding: 8; -fx-border-color: #74caff;"/>
+                                <Label text="Status" alignment="CENTER" maxWidth="Infinity" minHeight="44" GridPane.columnIndex="2" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-padding: 8; -fx-border-color: #74caff;"/>
+                            </GridPane>
+                            <Label fx:id="semRecentes" text="Nenhuma doação cadastrada." visible="false" managed="false"/>
+                            <VBox fx:id="listaRecentes" spacing="0"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
 </BorderPane>

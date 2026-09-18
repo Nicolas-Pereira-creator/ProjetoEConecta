@@ -282,10 +282,6 @@ public class ControladorTelaMinhasDoacoes {
                 "-fx-padding: 10 16;"
         );
 
-
-        /*
-         * COLUNA FOTO
-         */
         ColumnConstraints colunaFoto =
                 new ColumnConstraints(82);
 
@@ -293,10 +289,6 @@ public class ControladorTelaMinhasDoacoes {
         colunaFoto.setPrefWidth(82);
         colunaFoto.setMaxWidth(82);
 
-
-        /*
-         * COLUNA DESCRIÇÃO
-         */
         ColumnConstraints colunaDescricao =
                 new ColumnConstraints();
 
@@ -306,10 +298,6 @@ public class ControladorTelaMinhasDoacoes {
 
         colunaDescricao.setMinWidth(100);
 
-
-        /*
-         * COLUNA STATUS
-         */
         ColumnConstraints colunaStatus =
                 new ColumnConstraints(140);
 
@@ -317,10 +305,6 @@ public class ControladorTelaMinhasDoacoes {
         colunaStatus.setPrefWidth(140);
         colunaStatus.setMaxWidth(140);
 
-
-        /*
-         * COLUNA BOTÃO
-         */
         ColumnConstraints colunaBotao =
                 new ColumnConstraints(140);
 
@@ -373,7 +357,7 @@ public class ControladorTelaMinhasDoacoes {
 
         Button detalhes =
                 new Button(
-                        "Ver detalhes"
+                        "Solicitada".equals(situacao) ? "Ver solicitação" : "Ver detalhes"
                 );
 
 
@@ -386,10 +370,12 @@ public class ControladorTelaMinhasDoacoes {
 
         detalhes.setStyle(
                 "-fx-background-color: white;" +
-                "-fx-border-color: #dcefdc;" +
+                "-fx-text-fill: #5D5D5D;" +
+                "-fx-border-color: #5D5D5D;" +
                 "-fx-border-radius: 10;" +
                 "-fx-background-radius: 10;" +
-                "-fx-padding: 10;" +
+                "-fx-padding: 9 18;" +
+                "-fx-font-size: 16px;" +
                 "-fx-font-weight: bold;" +
                 "-fx-cursor: hand;"
         );
@@ -397,7 +383,7 @@ public class ControladorTelaMinhasDoacoes {
 
         detalhes.setOnAction(
                 evento ->
-                        mostrarDetalhes(
+                        abrirDetalhes(
                                 doacao,
                                 situacao
                         )
@@ -430,6 +416,20 @@ public class ControladorTelaMinhasDoacoes {
 
 
         return linha;
+    }
+
+    private void abrirDetalhes(Doacao doacao, String situacao) {
+        if ("Solicitada".equals(situacao)) {
+            try {
+                ControladorDeCena.<ControladorTelaAnaliseSolicitacao>trocarCena(
+                        ControladorTelaAnaliseSolicitacao.FXML_PATH,
+                        controller -> controller.definirDoacao(doacao));
+            } catch (IOException | IllegalArgumentException erro) {
+                new Alert(Alert.AlertType.ERROR, erro.getMessage()).showAndWait();
+            }
+            return;
+        }
+        mostrarDetalhes(doacao, situacao);
     }
 
 
@@ -508,11 +508,6 @@ public class ControladorTelaMinhasDoacoes {
             } catch (
                     IllegalArgumentException e
             ) {
-
-                /*
-                 * Caso a foto não exista,
-                 * tenta carregar a próxima.
-                 */
             }
         }
 
@@ -534,6 +529,9 @@ public class ControladorTelaMinhasDoacoes {
 
                     case "Reservada" ->
                             "#d5f1ff";
+
+                    case "Solicitada" ->
+                            "#dff3e2";
 
                     case "Concluído" ->
                             "#7fbe8d";
@@ -665,6 +663,10 @@ public class ControladorTelaMinhasDoacoes {
                  "reservada" ->
                     "Reservada";
 
+            case "solicitado",
+                 "solicitada" ->
+                    "Solicitada";
+
             case "concluido",
                  "concluida",
                  "doado",
@@ -747,10 +749,6 @@ public class ControladorTelaMinhasDoacoes {
     @FXML
     private void onMinhasDoacoesClick() {
 
-        /*
-         * Como já estamos nesta tela,
-         * apenas atualizamos os dados.
-         */
         carregar();
     }
 }

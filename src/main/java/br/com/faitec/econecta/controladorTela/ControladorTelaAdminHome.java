@@ -2,6 +2,7 @@ package br.com.faitec.econecta.controladorTela;
 
 import br.com.faitec.econecta.apoio.ResumoAdministrativo;
 import br.com.faitec.econecta.cadastros.Doacao;
+import br.com.faitec.econecta.controlador.ControladorDeCena;
 import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoDoacao;
 import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoUsuario;
 import javafx.fxml.FXML;
@@ -92,36 +93,79 @@ public class ControladorTelaAdminHome {
         }
     }
 
-    private HBox criarRecente(Doacao doacao) {
-        StackPane foto = new StackPane(new Label("Sem foto"));
-        foto.setMinSize(66, 66);
-        foto.setMaxSize(66, 66);
-        foto.setStyle(estiloFoto);
+    private GridPane criarRecente(Doacao doacao) {
+        Label semFoto = new Label("—");
+        semFoto.setStyle("-fx-text-fill: #5D5D5D; -fx-font-weight: bold;");
+        StackPane foto = new StackPane(semFoto);
+        foto.setMinSize(52, 36);
+        foto.setMaxSize(52, 36);
         for (String caminho : doacao.fotos()) {
             try {
-                Image imagem = new Image(Path.of(caminho).toUri().toString(), 66, 66, true, true);
+                Image imagem = new Image(Path.of(caminho).toUri().toString(), 52, 36, true, true);
                 if (imagem.isError()) continue;
                 ImageView view = new ImageView(imagem);
+                view.setFitWidth(52);
+                view.setFitHeight(36);
+                view.setPreserveRatio(true);
                 view.setAccessibleText(doacao.descricao());
                 foto.getChildren().setAll(view);
                 break;
-            } catch (IllegalArgumentException erro) { /* Mantém a imagem alternativa. */ }
+            } catch (IllegalArgumentException erro) { }
         }
-        Label descricao = new Label(doacao.descricao());
-        descricao.setWrapText(true);
-        descricao.setMaxWidth(Double.MAX_VALUE);
-        HBox.setHgrow(descricao, Priority.ALWAYS);
+        Label categoria = new Label(doacao.categoria());
+        categoria.setAlignment(Pos.CENTER);
+        categoria.setMaxWidth(Double.MAX_VALUE);
+        categoria.setMinHeight(54);
+        categoria.setStyle("-fx-font-weight: bold; -fx-padding: 8; -fx-font-size: 15px;");
         String status = ResumoAdministrativo.status(doacao.status());
         Label selo = new Label(status);
-        selo.setMinWidth(Region.USE_PREF_SIZE);
+        selo.setAlignment(Pos.CENTER);
+        selo.setMaxWidth(Double.MAX_VALUE);
+        selo.setMinHeight(54);
         selo.setStyle(estiloSelo + switch (status) {
             case "Disponível" -> estiloDisponivel;
             case "Reservada" -> estiloReservada;
-            case "Em análise" -> estiloAnalise;
+            case "Em análise", "Solicitada" -> estiloAnalise;
             default -> estiloFinalizada;
         });
-        HBox linha = new HBox(12, foto, descricao, selo);
-        linha.setAlignment(Pos.CENTER_LEFT);
+
+        GridPane linha = new GridPane();
+        linha.getColumnConstraints().setAll(
+                colunaPercentual(18),
+                colunaPercentual(42),
+                colunaPercentual(40)
+        );
+        StackPane celulaFoto = new StackPane(foto);
+        celulaFoto.setMinHeight(54);
+        celulaFoto.setStyle("-fx-padding: 8; -fx-border-color: #74caff;");
+        categoria.setStyle(categoria.getStyle() + "-fx-border-color: #74caff; -fx-background-color: white;");
+        selo.setStyle(selo.getStyle() + "-fx-border-color: #74caff; -fx-padding: 8; -fx-background-color: white;");
+        linha.add(celulaFoto, 0, 0);
+        linha.add(categoria, 1, 0);
+        linha.add(selo, 2, 0);
+        linha.setStyle("-fx-cursor: hand;");
+        linha.setOnMouseClicked(evento -> abrirDoacao(doacao));
         return linha;
+    }
+
+    private ColumnConstraints colunaPercentual(double percentual) {
+        ColumnConstraints coluna = new ColumnConstraints();
+        coluna.setPercentWidth(percentual);
+        return coluna;
+    }
+
+    private void abrirDoacao(Doacao doacao) {
+        try {
+            if ("Solicitada".equals(ResumoAdministrativo.status(doacao.status()))) {
+                ControladorDeCena.<ControladorTelaAnaliseSolicitacao>trocarCena(
+                        ControladorTelaAnaliseSolicitacao.FXML_PATH,
+                        controller -> controller.definirDoacao(doacao));
+                return;
+            }
+            ControladorDeCena.<ControladorTelaAnaliseDoacao>trocarCena("tela-admin-analise-doacao.fxml",
+                    controller -> controller.definirDoacao(doacao));
+        } catch (IOException | IllegalArgumentException erro) {
+            new Alert(Alert.AlertType.ERROR, erro.getMessage()).showAndWait();
+        }
     }
 }

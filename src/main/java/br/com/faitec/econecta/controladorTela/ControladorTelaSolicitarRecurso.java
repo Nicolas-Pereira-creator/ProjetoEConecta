@@ -4,16 +4,13 @@ import br.com.faitec.econecta.apoio.SessaoUsuario;
 import br.com.faitec.econecta.cadastros.Doacao;
 import br.com.faitec.econecta.controlador.ControladorDeCena;
 import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoDoacao;
+import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoSolicitacao;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Instant;
-import java.util.Properties;
-import java.util.UUID;
 
 public class ControladorTelaSolicitarRecurso {
     public static final String FXML_PATH = "tela-solicitar-recurso.fxml";
@@ -41,7 +38,7 @@ public class ControladorTelaSolicitarRecurso {
         textoCategoria.setText("Categoria: " + doacao.categoria());
         textoQuantidade.setText("Quantidade: " + doacao.quantidade());
         textoEndereco.setText("Endereço: " + (doacao.endereco().isBlank() ? "" : doacao.endereco() + " - ") + doacao.localizacao());
-        textoContato.setText("Contato: " + (doacao.contato().isBlank() ? "Não informado" : doacao.contato()));
+        textoContato.setText("Contato liberado após aprovação do doador.");
         textoDoador.setText("Doador: Não informado");
         try {
             br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoUsuario.lerUsuarios().stream()
@@ -58,7 +55,7 @@ public class ControladorTelaSolicitarRecurso {
                 imagemRecurso.setImage(foto);
                 mensagemFoto.setVisible(false);
                 break;
-            } catch (IllegalArgumentException erro) { /* Tenta a próxima foto. */ }
+            } catch (IllegalArgumentException erro) { }
         }
     }
 
@@ -75,44 +72,15 @@ public class ControladorTelaSolicitarRecurso {
                 avisar(Alert.AlertType.WARNING, "Esta doação não está mais disponível.");
                 return;
             }
-            Path pasta = Path.of("dados", "solicitacoes");
-            Files.createDirectories(pasta);
-            try (var arquivos = Files.list(pasta)) {
-                for (Path arquivo : arquivos.filter(p -> p.toString().endsWith(".properties")).toList()) {
-                    Properties anterior = new Properties();
-                    try (var entrada = Files.newInputStream(arquivo)) { anterior.load(entrada); }
-                    if (doacao.id().equals(anterior.getProperty("doacaoId"))
-                            && SessaoUsuario.identificador().equals(anterior.getProperty("solicitante"))) {
-                        avisar(Alert.AlertType.WARNING, "Você já solicitou esta doação. Veja Minhas Solicitações.");
-                        return;
-                    }
-                }
-            }
-            String cidade = br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoUsuario.lerUsuarios().stream()
-                    .filter(u -> u.getCpfCnpj().equals(SessaoUsuario.identificador()))
-                    .map(u -> u.getCidade()).findFirst().orElse("");
-            Properties pedido = new Properties();
-            pedido.setProperty("doacaoId", doacao.id());
-            pedido.setProperty("descricao", doacao.descricao());
-            pedido.setProperty("solicitante", SessaoUsuario.identificador());
-            pedido.setProperty("doador", doacao.doador());
-            pedido.setProperty("mensagem", "");
-            pedido.setProperty("localizacao", cidade);
-            pedido.setProperty("status", "Pendente");
-            pedido.setProperty("criadaEm", Instant.now().toString());
-            Path arquivo = pasta.resolve(UUID.randomUUID() + ".properties");
-            try (var saida = Files.newOutputStream(arquivo, java.nio.file.StandardOpenOption.CREATE_NEW)) {
-                pedido.store(saida, "Solicitacao de recurso");
-            } catch (IOException erro) {
-                try { Files.deleteIfExists(arquivo); } catch (IOException limpeza) { erro.addSuppressed(limpeza); }
-                throw erro;
-            }
+            ControladorArquivoSolicitacao.criar(doacao);
             enviada = true;
             botaoSolicitar.setDisable(true);
             botaoSolicitar.setText("Solicitada");
-            avisar(Alert.AlertType.INFORMATION, "Solicitação enviada! Acompanhe o pedido pendente em Minhas Solicitações.");
+            ModalEConecta.solicitacaoEnviada();
+            ControladorDeCena.trocarCena("tela-minhas-solicitacoes.fxml");
         } catch (IOException | IllegalArgumentException erro) {
-            avisar(Alert.AlertType.ERROR, "Não foi possível salvar a solicitação. Tente novamente.");
+            avisar(Alert.AlertType.ERROR, erro.getMessage().isBlank()
+                    ? "Não foi possível salvar a solicitação. Tente novamente." : erro.getMessage());
         }
     }
 

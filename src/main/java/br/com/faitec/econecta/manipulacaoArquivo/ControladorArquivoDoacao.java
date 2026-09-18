@@ -10,6 +10,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ControladorArquivoDoacao {
+    public static synchronized void atualizarStatus(String id, String status) throws IOException {
+        Path arquivo = Path.of("doacao.txt").toAbsolutePath();
+        List<String> linhas = new ArrayList<>(Files.readAllLines(arquivo));
+        boolean encontrada = false;
+        for (int i = 0; i < linhas.size(); i++) {
+            if (linhas.get(i).isBlank()) continue;
+            List<String> campos = separarCampos(linhas.get(i));
+            if (!id.equals(campos.getFirst())) continue;
+            campos.set(3, status);
+            linhas.set(i, String.join(";", campos.stream().map(c -> c.replace("\\", "\\\\")
+                    .replace(";", "\\;").replace("\r", "\\r").replace("\n", "\\n")).toList()));
+            encontrada = true;
+        }
+        if (!encontrada) throw new IllegalArgumentException("Doação não encontrada.");
+        salvarLinhas(arquivo, linhas);
+    }
+
     public static synchronized void avaliarRecurso(String id, boolean aprovar) throws IOException {
         if (!br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) {
             throw new IllegalArgumentException("Somente administradores podem avaliar recursos.");
@@ -29,6 +46,10 @@ public class ControladorArquivoDoacao {
             linhas.set(i, String.join(";", campos.stream().map(c -> c.replace("\\", "\\\\")
                     .replace(";", "\\;").replace("\r", "\\r").replace("\n", "\\n")).toList()));
         }
+        salvarLinhas(arquivo, linhas);
+    }
+
+    private static void salvarLinhas(Path arquivo, List<String> linhas) throws IOException {
         Path temporario = Files.createTempFile(arquivo.getParent(), "doacoes-", ".tmp");
         try {
             Files.write(temporario, linhas);

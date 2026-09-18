@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Guarda somente o nome de usuário, nunca a senha. */
 public class ArquivoPreferenciaLogin {
     private final Path arquivo = Path.of("dados", "login", "usuario.txt");
 
