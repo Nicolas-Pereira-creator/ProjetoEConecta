@@ -238,6 +238,8 @@ public class ControladorTelaAdminLista {
         campos.put("E-mail", new TextField(original == null ? "" : original.getEmail()));
         campos.put("Telefone", new TextField(original == null ? "" : original.getTelefone()));
         campos.put("CPF/CNPJ", new TextField(original == null ? "" : original.getCpfCnpj()));
+        campos.put("Cidade", new TextField(original == null ? "" : original.getCidade()));
+        CamposCadastroUsuario.configurar(campos.get("Nome"), campos.get("Cidade"), campos.get("Telefone"));
         campos.get("CPF/CNPJ").setEditable(original == null);
         PasswordField senha = new PasswordField();
         senha.setPromptText(original == null ? "Senha" : "Deixe vazio para manter a senha");
@@ -251,7 +253,7 @@ public class ControladorTelaAdminLista {
             Usuario novo = new Usuario(campos.get("Nome").getText().trim(), email,
                     campos.get("Telefone").getText().trim(), campos.get("CPF/CNPJ").getText().trim(),
                     original != null && senha.getText().isEmpty() ? original.getSenha() : senha.getText(), tipo.getValue(),
-                    original == null ? "usercomum" : original.getTipoCadastro());
+                    original == null ? "usercomum" : original.getTipoCadastro(), campos.get("Cidade").getText().trim());
             ArquivoAdministrativo.salvarUsuario(original, novo);
         });
     }
