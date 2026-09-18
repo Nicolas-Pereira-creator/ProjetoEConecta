@@ -26,10 +26,10 @@
  <center>
   <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="admin-scroll" style="-fx-background: white; -fx-background-color: white;">
    <content><VBox spacing="20" styleClass="admin-conteudo" style="-fx-padding: 28 22;">
-    <HBox alignment="CENTER_LEFT"><VBox spacing="4" HBox.hgrow="ALWAYS">
+    <HBox alignment="CENTER_LEFT" spacing="16"><VBox spacing="4" minWidth="0" HBox.hgrow="ALWAYS">
      <Label text="Olá, Administrador!" styleClass="saudacao" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
      <Label text="Aqui está um resumo das atividades da plataforma" wrapText="true" styleClass="subtitulo" style="-fx-font-size: 17px;"/>
-    </VBox><Button text="Atualizar" onAction="#atualizar" styleClass="atualizar" style="-fx-background-color: #d0e8d3; -fx-text-fill: #218d2f; -fx-background-radius: 12; -fx-padding: 8 14; -fx-cursor: hand;"/></HBox>
+    </VBox></HBox>
     <Label fx:id="mensagem" wrapText="true" visible="false" managed="false" styleClass="erro" style="-fx-text-fill: #b3261e;"/>
     <GridPane hgap="12">
      <columnConstraints>
