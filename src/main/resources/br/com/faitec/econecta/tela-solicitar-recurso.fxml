@@ -2,42 +2,33 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
-<BorderPane prefWidth="1366" prefHeight="768" style="-fx-background-color: white; -fx-font-family: Arial; -fx-font-size: 14px;"
-            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaSolicitarRecurso">
-    <left><fx:include fx:id="menuLateral" source="menu-lateral.fxml"/></left>
-    <center>
-        <VBox spacing="18" style="-fx-padding: 28;">
-            <Label text="Solicite o que você precisa" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
-            <Region prefHeight="20"/>
-            <HBox spacing="24" VBox.vgrow="ALWAYS">
-                <VBox spacing="10" prefWidth="340" minWidth="340">
-                    <StackPane prefHeight="184" style="-fx-border-color: #74caff; -fx-border-radius: 10;">
-                        <ImageView fx:id="imagemRecurso" fitWidth="308" fitHeight="180" preserveRatio="true"/>
-                        <Label fx:id="mensagemFoto" text="Sem foto"/>
-                    </StackPane>
-                    <Label text="Sua mensagem (opcional)"/>
-                    <TextArea fx:id="campoMensagem" wrapText="true" prefHeight="90"/>
-                    <Label text="Localização"/>
-                    <TextField fx:id="campoLocalizacao" promptText="Cidade / UF"/>
-                    <Label text="Sua localização exata não será divulgada. Informe apenas sua cidade e UF."
-                           wrapText="true" maxWidth="Infinity" style="-fx-background-color: #ffe6d5; -fx-background-radius: 10; -fx-padding: 12;"/>
-                </VBox>
-                <VBox spacing="14" HBox.hgrow="ALWAYS">
-                    <Label fx:id="textoCategoria" wrapText="true"/>
-                    <Label fx:id="textoQuantidade"/>
-                    <Label fx:id="textoEndereco" wrapText="true"/>
-                    <Label text="Descrição:" style="-fx-font-weight: bold;"/>
-                    <Label fx:id="textoDescricao" wrapText="true" maxWidth="Infinity"/>
-                </VBox>
-            </HBox>
-            <HBox alignment="CENTER_LEFT">
-                <Button text="⬅  Voltar" onAction="#onVoltarClick"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Button fx:id="botaoSolicitar" text="Solicitar doação  ➜" onAction="#onSolicitarClick" disable="true"
-                        style="-fx-background-color: #218D2F; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 18;"/>
-            </HBox>
-            <Label text="Após a aprovação o contato será liberado." maxWidth="Infinity" alignment="CENTER_RIGHT"/>
-        </VBox>
-    </center>
+<?import javafx.scene.shape.SVGPath?>
+<BorderPane prefWidth="1366" prefHeight="768" style="-fx-background-color: white; -fx-font-family: Arial; -fx-font-size: 20px;" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaSolicitarRecurso">
+ <left><fx:include fx:id="menuLateral" source="menu-lateral.fxml"/></left>
+ <center><VBox spacing="24" style="-fx-padding: 32 50 36 50;">
+  <Label text="Detalhes doação" maxWidth="Infinity" alignment="CENTER" style="-fx-text-fill: #1496f5; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+  <Region minHeight="10" prefHeight="24"/>
+  <HBox spacing="40" VBox.vgrow="ALWAYS">
+   <StackPane minWidth="240" prefWidth="240" maxWidth="240" minHeight="296" prefHeight="296" maxHeight="296" style="-fx-border-color: #444;">
+    <ImageView fx:id="imagemRecurso" fitWidth="236" fitHeight="292" preserveRatio="true"/>
+    <Label fx:id="mensagemFoto" text="Sem foto" style="-fx-text-fill: #777; -fx-font-size: 14px;"/>
+   </StackPane>
+   <ScrollPane fitToWidth="true" hbarPolicy="NEVER" HBox.hgrow="ALWAYS" style="-fx-background: white; -fx-background-color: white;">
+    <content><VBox spacing="20" style="-fx-padding: 0 8 12 0;">
+     <Label fx:id="textoDoador" text="Doador:" wrapText="true" maxWidth="Infinity" style="-fx-font-weight: bold;"/>
+     <Label fx:id="textoCategoria" text="Categoria:" wrapText="true" maxWidth="Infinity" style="-fx-font-weight: bold;"/>
+     <Label fx:id="textoQuantidade" text="Quantidade:" style="-fx-font-weight: bold;"/>
+     <VBox spacing="6"><Label text="Descrição:" style="-fx-font-weight: bold;"/><Label fx:id="textoDescricao" wrapText="true" maxWidth="Infinity"/></VBox>
+     <HBox spacing="12" alignment="CENTER_LEFT"><SVGPath fill="#2458ce" fillRule="EVEN_ODD" content="M12 0C5.4 0 0 5.4 0 12c0 9 12 23 12 23s12-14 12-23C24 5.4 18.6 0 12 0z M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/><Label fx:id="textoEndereco" text="Endereço:" wrapText="true" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-font-weight: bold;"/></HBox>
+     <HBox spacing="12" alignment="CENTER_LEFT"><SVGPath fill="#2458ce" fillRule="EVEN_ODD" content="M6 2H1C1 18 10 27 26 27v-5l-7-3-3 3C10 19 6 15 4 9l3-3z"/><Label fx:id="textoContato" text="Contato:" wrapText="true" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-font-weight: bold;"/></HBox>
+    </VBox></content>
+   </ScrollPane>
+  </HBox>
+  <Label fx:id="mensagem" wrapText="true" maxWidth="Infinity" minHeight="24" style="-fx-font-size: 14px;"/>
+  <HBox alignment="CENTER_LEFT">
+   <Button fx:id="botaoCancelar" text="Cancelar" onAction="#onVoltarClick" minWidth="190" minHeight="50" style="-fx-background-color: white; -fx-border-color: #444; -fx-border-radius: 14; -fx-background-radius: 14; -fx-font-size: 22px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+   <Region HBox.hgrow="ALWAYS"/>
+   <Button fx:id="botaoSolicitar" text="Solicitar" onAction="#onSolicitarClick" disable="true" minWidth="188" minHeight="48" style="-fx-background-color: #a9ffb0; -fx-text-fill: #18a008; -fx-border-color: #444; -fx-border-radius: 14; -fx-background-radius: 14; -fx-font-size: 22px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+  </HBox>
+ </VBox></center>
 </BorderPane>
