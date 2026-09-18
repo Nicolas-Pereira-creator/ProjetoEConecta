@@ -28,7 +28,6 @@ public class ControladorMenuLateral {
     @FXML private Button botaoUsuarios;
     @FXML private Button botaoDoacoesAdmin;
     @FXML private ImageView iconeDoacoesAdmin;
-    @FXML private Button botaoAprovacao;
     @FXML private ImageView iconeUsuarios;
     @FXML private Button botaoDoar;
     @FXML private Button botaoMinhasDoacoes;
@@ -47,15 +46,13 @@ public class ControladorMenuLateral {
         boolean admin = br.com.faitec.econecta.apoio.SessaoUsuario.administrador();
         botaoUsuarios.setVisible(admin);
         botaoUsuarios.setManaged(admin);
-        botaoAprovacao.setVisible(admin);
-        botaoAprovacao.setManaged(admin);
         botaoDoacoesAdmin.setVisible(admin);
         botaoDoacoesAdmin.setManaged(admin);
         botaoDoar.setVisible(!admin);
         botaoDoar.setManaged(!admin);
         estiloMenu = menuLateral.getStyle();
         for (Button botao : java.util.List.of(botaoInicio, botaoUsuarios, botaoDoacoesAdmin, botaoDoar,
-                botaoMinhasDoacoes, botaoMinhasSolicitacoes, botaoAprovacao)) {
+                botaoMinhasDoacoes, botaoMinhasSolicitacoes)) {
             estilosBase.put(botao, botao.getStyle());
             botao.hoverProperty().addListener((o, anterior, atual) -> atualizarEstilo(botao));
         }
@@ -134,13 +131,6 @@ public class ControladorMenuLateral {
     }
     @FXML private void onDoarClick() {
         abrir("tela-cadastro-recurso.fxml");
-    }
-    @FXML private void onAprovacaoClick() {
-        try {
-            ControladorTelaCadastroRecurso.abrirAprovacao();
-        } catch (IOException erro) {
-            new Alert(Alert.AlertType.ERROR, "Não foi possível abrir as doações para aprovação.").showAndWait();
-        }
     }
     @FXML private void onMinhasDoacoesClick() { abrir("tela-minhas-doacoes.fxml"); }
     @FXML private void onMinhasSolicitacoesClick() { abrir("tela-minhas-solicitacoes.fxml"); }
