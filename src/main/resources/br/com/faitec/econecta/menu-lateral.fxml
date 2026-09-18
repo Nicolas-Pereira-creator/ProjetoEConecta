@@ -51,4 +51,6 @@
             <image><Image requestedWidth="64" requestedHeight="64" preserveRatio="true" url="@../../../../assets/icons/icone_receber.png"/></image>
         </ImageView></graphic>
     </Button>
+    <Region VBox.vgrow="ALWAYS" minHeight="0"/>
+    <Button fx:id="botaoSair" text="Sair" onAction="#onSairClick" minHeight="40" style="-fx-background-color: transparent; -fx-text-fill: #b3261e; -fx-font-family: Arial; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 8 16; -fx-cursor: hand;"/>
 </VBox>

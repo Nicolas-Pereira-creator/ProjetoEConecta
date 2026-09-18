@@ -17,6 +17,10 @@ public class SessaoUsuario {
         return usuario == null ? "" : usuario.getCpfCnpj();
     }
 
+    public static String telaInicial() {
+        return administrador() ? "tela-admin-home.fxml" : "tela-homepage.fxml";
+    }
+
     public static String nome() {
         return usuario == null ? "" : usuario.getNome();
     }
