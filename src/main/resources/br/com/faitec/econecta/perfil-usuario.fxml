@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<HBox fx:id="perfilUsuario" alignment="CENTER_RIGHT" spacing="10" minHeight="48"
+      style="-fx-background-color: white; -fx-padding: 10 26 4 20; -fx-font-family: Arial;"
+      xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.faitec.econecta.controladorTela.ControladorPerfilUsuario">
+    <StackPane minWidth="32" prefWidth="32" maxWidth="32" minHeight="32" prefHeight="32" maxHeight="32">
+        <SVGPath fx:id="iconePadrao" fill="BLACK" fillRule="EVEN_ODD"
+                 content="M16 0 A16 16 0 1 1 16 32 A16 16 0 1 1 16 0 Z M16 5 A5 5 0 1 0 16 15 A5 5 0 1 0 16 5 Z M6 25 Q6 18 16 18 Q26 18 26 25 Q16 31 6 25 Z"/>
+        <ImageView fx:id="fotoUsuario" fitWidth="32" fitHeight="32" smooth="true" visible="false">
+            <clip><Circle centerX="16" centerY="16" radius="16"/></clip>
+        </ImageView>
+    </StackPane>
+    <Label fx:id="nomeUsuario" maxWidth="240" textOverrun="ELLIPSIS"
+           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: black;"/>
+</HBox>
