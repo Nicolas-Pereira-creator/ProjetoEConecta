@@ -145,6 +145,11 @@ public class ControladorMenuLateral {
     @FXML private void onMinhasDoacoesClick() { abrir("tela-minhas-doacoes.fxml"); }
     @FXML private void onMinhasSolicitacoesClick() { abrir("tela-minhas-solicitacoes.fxml"); }
 
+    @FXML private void onSairClick() {
+        br.com.faitec.econecta.apoio.SessaoUsuario.sair();
+        abrir(ControladorTelaLogin.FXML_PATH);
+    }
+
     private void abrir(String tela) {
         try {
             ControladorDeCena.trocarCena(tela);
