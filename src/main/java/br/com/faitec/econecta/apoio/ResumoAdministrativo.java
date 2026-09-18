@@ -32,6 +32,7 @@ public record ResumoAdministrativo(int total, long disponiveis, long aguardandoA
             case "", "em analise", "aguardando analise", "pendente" -> "Em análise";
             case "concluido", "concluida", "doado", "doada", "finalizado", "finalizada" -> "Finalizada";
             case "reservado", "reservada" -> "Reservada";
+            case "solicitado", "solicitada" -> "Solicitada";
             case "recusado", "recusada" -> "Recusada";
             default -> valor;
         };

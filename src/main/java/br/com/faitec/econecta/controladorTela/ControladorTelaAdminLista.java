@@ -49,7 +49,6 @@ public class ControladorTelaAdminLista {
                 atualizarEstilo();
             }
         });
-        // O cabeçalho é criado pelo skin da TableView. Seus estilos vêm do FXML.
         tabela.setPlaceholder(new Label("Nenhum cadastro encontrado."));
         colunaFoto();
         if (usuarios) {
@@ -138,7 +137,7 @@ public class ControladorTelaAdminLista {
                 setText(vazio ? null : status);
                 setStyle(vazio ? estiloCelulaVazia : switch(status) {
                     case "Ativo", "Disponível" -> estiloAtivo;
-                    case "Em análise", "Reservada" -> estiloAnalise;
+                    case "Em análise", "Reservada", "Solicitada" -> estiloAnalise;
                     default -> estiloFinalizado;
                 });
             }
@@ -281,7 +280,7 @@ public class ControladorTelaAdminLista {
         campos.put("Cidade", new TextField(original.cidade()));
         campos.put("UF", new TextField(original.estadoEndereco()));
         ComboBox<String> status = new ComboBox<>();
-        status.getItems().setAll("Disponível", "Em análise", "Reservada", "Finalizada", "Recusada");
+        status.getItems().setAll("Disponível", "Em análise", "Solicitada", "Reservada", "Finalizada", "Recusada");
         status.setValue(ResumoAdministrativo.status(original.status()));
         GridPane form = formulario(campos); form.addRow(campos.size(), new Label("Status"), status);
         dialogo("Editar doação", form, () -> {
@@ -312,7 +311,11 @@ public class ControladorTelaAdminLista {
         dialogo.getDialogPane().setContent(new VBox(12, form, falha));
         ButtonType confirmar = new ButtonType("Salvar", ButtonBar.ButtonData.OK_DONE);
         dialogo.getDialogPane().getButtonTypes().addAll(ButtonType.CANCEL, confirmar);
-        dialogo.getDialogPane().lookupButton(confirmar).addEventFilter(ActionEvent.ACTION, evento -> {
+        Node botaoCancelar = dialogo.getDialogPane().lookupButton(ButtonType.CANCEL);
+        Node botaoSalvar = dialogo.getDialogPane().lookupButton(confirmar);
+        botaoCancelar.setStyle("-fx-background-color: white; -fx-text-fill: #5D5D5D; -fx-border-color: #5D5D5D; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 9 18; -fx-cursor: hand;");
+        botaoSalvar.setStyle("-fx-background-color: #1AA20D; -fx-text-fill: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 9 18; -fx-cursor: hand;");
+        botaoSalvar.addEventFilter(ActionEvent.ACTION, evento -> {
             try { salvar.executar(); atualizar(); }
             catch (IOException | IllegalArgumentException ex) { evento.consume(); falha.setText(ex.getMessage()); }
         });

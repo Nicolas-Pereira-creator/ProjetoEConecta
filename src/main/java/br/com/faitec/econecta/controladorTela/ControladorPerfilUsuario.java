@@ -38,7 +38,6 @@ public class ControladorPerfilUsuario {
             fotoUsuario.setVisible(true);
             iconePadrao.setVisible(false);
         } catch (IOException | IllegalArgumentException erro) {
-            // Sem foto ou arquivo inválido: mantém o ícone padrão do FXML.
         }
     }
 }

@@ -26,9 +26,9 @@
   </HBox>
   <Label fx:id="mensagem" wrapText="true" maxWidth="Infinity" minHeight="24" style="-fx-font-size: 14px;"/>
   <HBox alignment="CENTER_LEFT">
-   <Button fx:id="botaoCancelar" text="Cancelar" onAction="#onVoltarClick" minWidth="190" minHeight="50" style="-fx-background-color: white; -fx-border-color: #444; -fx-border-radius: 14; -fx-background-radius: 14; -fx-font-size: 22px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+   <Button fx:id="botaoCancelar" text="Cancelar" onAction="#onVoltarClick" minWidth="140" minHeight="44" style="-fx-background-color: white; -fx-text-fill: #5D5D5D; -fx-border-color: #5D5D5D; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 9 18; -fx-cursor: hand;"/>
    <Region HBox.hgrow="ALWAYS"/>
-   <Button fx:id="botaoSolicitar" text="Solicitar" onAction="#onSolicitarClick" disable="true" minWidth="188" minHeight="48" style="-fx-background-color: #a9ffb0; -fx-text-fill: #18a008; -fx-border-color: #444; -fx-border-radius: 14; -fx-background-radius: 14; -fx-font-size: 22px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+   <Button fx:id="botaoSolicitar" text="Solicitar" onAction="#onSolicitarClick" disable="true" minWidth="140" minHeight="44" style="-fx-background-color: #1AA20D; -fx-text-fill: white; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 9 18; -fx-cursor: hand;"/>
   </HBox>
  </VBox></center>
 </BorderPane>

@@ -136,7 +136,6 @@ public class ControladorTelaCadastroCliente {
                         telefoneCliente.getText().trim(), cpfCliente.getText().trim(),
                         senhaUsuario.getText(), tipoPessoa.getSelectedToggle().getUserData().toString(), perfil, cidadeCliente.getText().trim()));
             } else {
-                // A entrada pelo login sempre cadastra usuário comum, mesmo com uma sessão anterior.
                 ControladorArquivoUsuario.salvarUsuario(
                         nomeCliente.getText().trim(), emailCliente.getText().trim(),
                         telefoneCliente.getText().trim(), cpfCliente.getText().trim(),
