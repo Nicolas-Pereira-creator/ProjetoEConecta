@@ -1,6 +1,7 @@
 package br.com.faitec.econecta.controladorTela;
 
 import br.com.faitec.econecta.controlador.ControladorDeCena;
+import br.com.faitec.econecta.cadastros.Doacao;
 import br.com.faitec.econecta.cadastros.RascunhoDoacao;
 import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoDoacao;
 import javafx.fxml.FXML;
@@ -11,6 +12,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -22,7 +24,11 @@ public class ControladorTelaRevisaoRecurso {
     @FXML private Label textoEstado;
     @FXML private Label textoDescricao;
     @FXML private Label textoLocalizacao;
+    @FXML private Label tituloTela;
+    @FXML private GridPane etapasRevisao;
     @FXML private Button botaoContinuar;
+    private boolean modoVisualizacao;
+    private String telaVoltar = "tela-cadastro-recurso.fxml";
 
     @FXML
     private void onCadastrarClick() {
@@ -103,6 +109,80 @@ public class ControladorTelaRevisaoRecurso {
         }
     }
 
+    public void visualizarDoacao(Doacao doacao, String telaVoltar) {
+        modoVisualizacao = true;
+        this.telaVoltar = telaVoltar;
+        tituloTela.setText("Detalhes doação");
+        etapasRevisao.setVisible(false);
+        etapasRevisao.setManaged(false);
+        textoCategoria.setText(textoOuPadrao(doacao.categoria(), "Não informada"));
+        textoQuantidade.setText(Integer.toString(doacao.quantidade()));
+        textoEstado.setText(switch (doacao.estadoItem()) {
+            case "NOVO" -> "Novo";
+            case "OTIMO" -> "Usado - ótimo estado";
+            case "SINAIS_DE_USO" -> "Usado - com sinais de uso";
+            case "BOM" -> "Usado - bom estado";
+            default -> doacao.estadoItem();
+        });
+        textoDescricao.setText(textoOuPadrao(doacao.descricao(), "Não informada"));
+        textoLocalizacao.setText(localizacaoDaDoacao(doacao));
+        fotos = doacao.fotos().stream().map(Path::of).toList();
+        botaoContinuar.setVisible(false);
+        botaoContinuar.setManaged(false);
+        botaoRemoverFoto.setVisible(false);
+        botaoRemoverFoto.setManaged(false);
+        indiceFoto = 0;
+        atualizarFoto();
+    }
+
+    private String localizacaoDaDoacao(Doacao doacao) {
+        String endereco =
+                textoOuVazio(doacao.endereco());
+
+        String cidade =
+                textoOuVazio(doacao.cidade());
+
+        String estado =
+                textoOuVazio(doacao.estadoEndereco());
+
+        String cidadeEstado =
+                cidade;
+
+        if (!estado.isBlank()) {
+            cidadeEstado += (cidadeEstado.isBlank() ? "" : " / ") + estado;
+        }
+
+        if (!endereco.isBlank() && !cidadeEstado.isBlank()) {
+            return endereco + " - " + cidadeEstado;
+        }
+
+        if (!endereco.isBlank()) {
+            return endereco;
+        }
+
+        if (!cidadeEstado.isBlank()) {
+            return cidadeEstado;
+        }
+
+        return "Não informada";
+    }
+
+    private String textoOuPadrao(String texto, String padrao) {
+        if (texto == null || texto.isBlank()) {
+            return padrao;
+        }
+
+        return texto;
+    }
+
+    private String textoOuVazio(String texto) {
+        if (texto == null) {
+            return "";
+        }
+
+        return texto;
+    }
+
     @FXML
     private void onFotoAnteriorClick() {
         if (fotos.isEmpty()) return;
@@ -118,8 +198,8 @@ public class ControladorTelaRevisaoRecurso {
     }
 
     private void atualizarFoto() {
-        botaoRemoverFoto.setVisible(!fotos.isEmpty());
-        botaoRemoverFoto.setManaged(!fotos.isEmpty());
+        botaoRemoverFoto.setVisible(!modoVisualizacao && !fotos.isEmpty());
+        botaoRemoverFoto.setManaged(!modoVisualizacao && !fotos.isEmpty());
         boolean variasFotos = fotos.size() > 1;
         navegacaoFotos.setVisible(variasFotos);
         navegacaoFotos.setManaged(variasFotos);
@@ -142,7 +222,7 @@ public class ControladorTelaRevisaoRecurso {
 
     @FXML
     private void onVoltarClick() throws IOException {
-        ControladorDeCena.trocarCena("tela-cadastro-recurso.fxml");
+        ControladorDeCena.trocarCena(telaVoltar);
     }
 
     @FXML

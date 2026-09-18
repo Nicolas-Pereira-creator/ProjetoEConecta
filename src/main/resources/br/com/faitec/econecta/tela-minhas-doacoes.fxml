@@ -162,49 +162,62 @@
 
 
 
-            <GridPane hgap="16"
-                      style="-fx-padding: 6 16 0 16;">
+            <GridPane hgap="0"
+                      style="-fx-padding: 18 8 0 8;">
 
 
                 <columnConstraints>
 
-                    <ColumnConstraints minWidth="82"
-                                       prefWidth="82"
-                                       maxWidth="82"/>
+                    <ColumnConstraints percentWidth="12"/>
 
-                    <ColumnConstraints minWidth="100"
-                                       hgrow="ALWAYS"/>
+                    <ColumnConstraints percentWidth="18"/>
 
-                    <ColumnConstraints minWidth="140"
-                                       prefWidth="140"
-                                       maxWidth="140"/>
+                    <ColumnConstraints percentWidth="34"/>
 
-                    <ColumnConstraints minWidth="140"
-                                       prefWidth="140"
-                                       maxWidth="140"/>
+                    <ColumnConstraints percentWidth="22"/>
+
+                    <ColumnConstraints percentWidth="14"/>
 
                 </columnConstraints>
 
 
                 <Label text="Foto"
-                       style="-fx-font-weight: bold;
-                              -fx-font-size: 14px;"/>
+                       alignment="CENTER"
+                       maxWidth="Infinity"
+                       minHeight="48"
+                       style="-fx-background-color: #8bd2ef; -fx-border-color: #74caff; -fx-font-weight: bold; -fx-font-size: 14px;"/>
 
 
-                <Label text="Descrição"
+                <Label text="Categoria"
                        GridPane.columnIndex="1"
-                       style="-fx-font-weight: bold;
-                              -fx-font-size: 14px;"/>
+                       alignment="CENTER"
+                       maxWidth="Infinity"
+                       minHeight="48"
+                       style="-fx-background-color: #8bd2ef; -fx-border-color: #74caff; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+
+                <Label text="Cidade"
+                       GridPane.columnIndex="2"
+                       alignment="CENTER"
+                       maxWidth="Infinity"
+                       minHeight="48"
+                       style="-fx-background-color: #8bd2ef; -fx-border-color: #74caff; -fx-font-weight: bold; -fx-font-size: 14px;"/>
 
 
                 <Label text="Status"
-                       GridPane.columnIndex="2"
-                       style="-fx-font-weight: bold;
-                              -fx-font-size: 14px;"/>
+                       GridPane.columnIndex="3"
+                       alignment="CENTER"
+                       maxWidth="Infinity"
+                       minHeight="48"
+                       style="-fx-background-color: #8bd2ef; -fx-border-color: #74caff; -fx-font-weight: bold; -fx-font-size: 14px;"/>
 
 
-                <Label text=""
-                       GridPane.columnIndex="3"/>
+                <Label text="Ações"
+                       GridPane.columnIndex="4"
+                       alignment="CENTER"
+                       maxWidth="Infinity"
+                       minHeight="48"
+                       style="-fx-background-color: #8bd2ef; -fx-border-color: #74caff; -fx-font-weight: bold; -fx-font-size: 14px;"/>
 
             </GridPane>
 
@@ -230,10 +243,10 @@
                 <content>
 
                     <VBox fx:id="listaDoacoes"
-                          spacing="8"
+                          spacing="0"
                           fillWidth="true"
                           style="-fx-background-color: white;
-                                 -fx-padding: 2 4 14 0;"/>
+                                 -fx-padding: 0 8 14 8;"/>
 
                 </content>
 

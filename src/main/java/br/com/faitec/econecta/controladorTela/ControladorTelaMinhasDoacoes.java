@@ -11,6 +11,7 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.scene.shape.SVGPath;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Locale;
 
 public class ControladorTelaMinhasDoacoes {
+    private static final double ALTURA_LINHA = 64;
 
     @FXML
     private ToggleGroup filtroStatus;
@@ -268,57 +270,47 @@ public class ControladorTelaMinhasDoacoes {
                 new GridPane();
 
 
-        linha.setHgap(16);
-
         linha.setAlignment(
                 Pos.CENTER_LEFT
         );
 
+        linha.setMaxWidth(
+                Double.MAX_VALUE
+        );
+
         linha.setStyle(
                 "-fx-background-color: white;" +
-                "-fx-border-color: #dcefdc;" +
-                "-fx-border-radius: 12;" +
-                "-fx-background-radius: 12;" +
-                "-fx-padding: 10 16;"
+                "-fx-cursor: hand;"
         );
 
         ColumnConstraints colunaFoto =
-                new ColumnConstraints(82);
-
-        colunaFoto.setMinWidth(82);
-        colunaFoto.setPrefWidth(82);
-        colunaFoto.setMaxWidth(82);
-
-        ColumnConstraints colunaDescricao =
                 new ColumnConstraints();
+        colunaFoto.setPercentWidth(12);
 
-        colunaDescricao.setHgrow(
-                Priority.ALWAYS
-        );
+        ColumnConstraints colunaCategoria =
+                new ColumnConstraints();
+        colunaCategoria.setPercentWidth(18);
 
-        colunaDescricao.setMinWidth(100);
+        ColumnConstraints colunaCidade =
+                new ColumnConstraints();
+        colunaCidade.setPercentWidth(34);
 
         ColumnConstraints colunaStatus =
-                new ColumnConstraints(140);
+                new ColumnConstraints();
+        colunaStatus.setPercentWidth(22);
 
-        colunaStatus.setMinWidth(140);
-        colunaStatus.setPrefWidth(140);
-        colunaStatus.setMaxWidth(140);
-
-        ColumnConstraints colunaBotao =
-                new ColumnConstraints(140);
-
-        colunaBotao.setMinWidth(140);
-        colunaBotao.setPrefWidth(140);
-        colunaBotao.setMaxWidth(140);
+        ColumnConstraints colunaAcoes =
+                new ColumnConstraints();
+        colunaAcoes.setPercentWidth(14);
 
 
         linha.getColumnConstraints()
                 .setAll(
                         colunaFoto,
-                        colunaDescricao,
+                        colunaCategoria,
+                        colunaCidade,
                         colunaStatus,
-                        colunaBotao
+                        colunaAcoes
                 );
 
 
@@ -326,20 +318,46 @@ public class ControladorTelaMinhasDoacoes {
                 criarMiniatura(doacao);
 
 
-        Label texto =
+        Label categoria =
                 new Label(
-                        doacao.descricao()
+                        categoriaDaDoacao(doacao)
                 );
 
-        texto.setWrapText(true);
+        categoria.setWrapText(true);
 
-        texto.setMaxWidth(
+        categoria.setMaxWidth(
                 Double.MAX_VALUE
         );
 
-        texto.setStyle(
+        categoria.setAlignment(Pos.CENTER);
+        categoria.setMinHeight(ALTURA_LINHA);
+        categoria.setPrefHeight(ALTURA_LINHA);
+        categoria.setMaxHeight(ALTURA_LINHA);
+        categoria.setStyle(
+                "-fx-text-fill: #222222;" +
                 "-fx-font-weight: bold;" +
-                "-fx-font-size: 14px;"
+                "-fx-font-size: 14px;" +
+                "-fx-border-color: #74caff;" +
+                "-fx-padding: 8;"
+        );
+
+        Label cidade =
+                new Label(
+                        cidadeDaDoacao(doacao)
+                );
+
+        cidade.setWrapText(true);
+        cidade.setMaxWidth(Double.MAX_VALUE);
+        cidade.setAlignment(Pos.CENTER);
+        cidade.setMinHeight(ALTURA_LINHA);
+        cidade.setPrefHeight(ALTURA_LINHA);
+        cidade.setMaxHeight(ALTURA_LINHA);
+        cidade.setStyle(
+                "-fx-text-fill: #222222;" +
+                "-fx-font-weight: bold;" +
+                "-fx-font-size: 14px;" +
+                "-fx-border-color: #74caff;" +
+                "-fx-padding: 8;"
         );
 
 
@@ -355,39 +373,7 @@ public class ControladorTelaMinhasDoacoes {
                 );
 
 
-        Button detalhes =
-                new Button(
-                        "Solicitada".equals(situacao) ? "Ver solicitação" : "Ver detalhes"
-                );
-
-
-        detalhes.setMaxWidth(
-                Double.MAX_VALUE
-        );
-
-        detalhes.setPrefHeight(40);
-
-
-        detalhes.setStyle(
-                "-fx-background-color: white;" +
-                "-fx-text-fill: #5D5D5D;" +
-                "-fx-border-color: #5D5D5D;" +
-                "-fx-border-radius: 10;" +
-                "-fx-background-radius: 10;" +
-                "-fx-padding: 9 18;" +
-                "-fx-font-size: 16px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-cursor: hand;"
-        );
-
-
-        detalhes.setOnAction(
-                evento ->
-                        abrirDetalhes(
-                                doacao,
-                                situacao
-                        )
-        );
+        HBox acoes = criarAcoes(doacao, situacao);
 
 
         linha.add(
@@ -396,40 +382,106 @@ public class ControladorTelaMinhasDoacoes {
                 0
         );
 
-        linha.add(
-                texto,
-                1,
-                0
-        );
-
-        linha.add(
-                selo,
-                2,
-                0
-        );
-
-        linha.add(
-                detalhes,
-                3,
-                0
-        );
+        linha.add(categoria, 1, 0);
+        linha.add(cidade, 2, 0);
+        linha.add(selo, 3, 0);
+        linha.add(acoes, 4, 0);
 
 
         return linha;
     }
 
-    private void abrirDetalhes(Doacao doacao, String situacao) {
-        if ("Solicitada".equals(situacao)) {
-            try {
-                ControladorDeCena.<ControladorTelaAnaliseSolicitacao>trocarCena(
-                        ControladorTelaAnaliseSolicitacao.FXML_PATH,
-                        controller -> controller.definirDoacao(doacao));
-            } catch (IOException | IllegalArgumentException erro) {
-                new Alert(Alert.AlertType.ERROR, erro.getMessage()).showAndWait();
-            }
-            return;
+    private String categoriaDaDoacao(Doacao doacao) {
+        return textoOuPadrao(doacao.categoria(), "Não informada");
+    }
+
+    private String cidadeDaDoacao(Doacao doacao) {
+        if (doacao.cidade() != null && !doacao.cidade().isBlank()) {
+            return doacao.cidade();
         }
-        mostrarDetalhes(doacao, situacao);
+
+        String localizacao =
+                doacao.localizacao();
+
+        if (localizacao != null
+                && !localizacao.isBlank()
+                && !localizacao.equals(" / ")) {
+            return localizacao;
+        }
+
+        return "Não informada";
+    }
+
+    private String textoOuPadrao(String texto, String padrao) {
+        if (texto == null || texto.isBlank()) {
+            return padrao;
+        }
+
+        return texto;
+    }
+
+    private void abrirDetalhes(Doacao doacao, String situacao) {
+        try {
+            ControladorDeCena.<ControladorTelaRevisaoRecurso>trocarCena(
+                    "tela-cadastro-recursos2.fxml",
+                    controller -> controller.visualizarDoacao(doacao, "tela-minhas-doacoes.fxml")
+            );
+        } catch (IOException | IllegalArgumentException erro) {
+            new Alert(Alert.AlertType.ERROR, erro.getMessage()).showAndWait();
+        }
+    }
+
+    private HBox criarAcoes(Doacao doacao, String situacao) {
+        HBox acoes = new HBox(12);
+        acoes.setAlignment(Pos.CENTER);
+        acoes.setMinHeight(ALTURA_LINHA);
+        acoes.setPrefHeight(ALTURA_LINHA);
+        acoes.setMaxHeight(ALTURA_LINHA);
+        acoes.setStyle("-fx-border-color: #74caff; -fx-padding: 8;");
+
+        if ("Concluído".equals(situacao)) {
+            Label vazio = new Label("—");
+            vazio.setStyle("-fx-text-fill: #5D5D5D; -fx-font-size: 22px; -fx-font-weight: bold;");
+            acoes.getChildren().add(vazio);
+            return acoes;
+        }
+
+        Button visualizar = botaoIcone("Visualizar doação",
+                "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5z M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+                () -> abrirDetalhes(doacao, situacao));
+        acoes.getChildren().add(visualizar);
+
+        if ("Solicitada".equals(situacao)) {
+            Button solicitacao = botaoIcone("Ver solicitação",
+                    "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z M20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
+                    () -> abrirSolicitacao(doacao));
+            acoes.getChildren().add(solicitacao);
+        }
+
+        return acoes;
+    }
+
+    private Button botaoIcone(String texto, String svg, Runnable acao) {
+        SVGPath icone = new SVGPath();
+        icone.setContent(svg);
+        icone.setStyle("-fx-fill: #0958ff;");
+        Button botao = new Button();
+        botao.setGraphic(icone);
+        botao.setAccessibleText(texto);
+        botao.setTooltip(new Tooltip(texto));
+        botao.setStyle("-fx-background-color: transparent; -fx-padding: 4; -fx-cursor: hand;");
+        botao.setOnAction(evento -> acao.run());
+        return botao;
+    }
+
+    private void abrirSolicitacao(Doacao doacao) {
+        try {
+            ControladorDeCena.<ControladorTelaAnaliseSolicitacao>trocarCena(
+                    ControladorTelaAnaliseSolicitacao.FXML_PATH,
+                    controller -> controller.definirDoacao(doacao));
+        } catch (IOException | IllegalArgumentException erro) {
+            new Alert(Alert.AlertType.ERROR, erro.getMessage()).showAndWait();
+        }
     }
 
 
@@ -455,14 +507,16 @@ public class ControladorTelaMinhasDoacoes {
                 );
 
 
-        miniatura.setMinSize(76, 76);
-        miniatura.setPrefSize(76, 76);
-        miniatura.setMaxSize(76, 76);
+        miniatura.setMinHeight(ALTURA_LINHA);
+        miniatura.setPrefHeight(ALTURA_LINHA);
+        miniatura.setMaxHeight(ALTURA_LINHA);
+        miniatura.setMaxWidth(Double.MAX_VALUE);
 
 
         miniatura.setStyle(
-                "-fx-background-color: #f2f4f5;" +
-                "-fx-background-radius: 6;"
+                "-fx-border-color: #74caff;" +
+                "-fx-padding: 8;" +
+                "-fx-background-color: white;"
         );
 
 
@@ -476,8 +530,8 @@ public class ControladorTelaMinhasDoacoes {
                                 Path.of(caminho)
                                         .toUri()
                                         .toString(),
-                                76,
-                                76,
+                                70,
+                                44,
                                 true,
                                 true
                         );
@@ -493,8 +547,8 @@ public class ControladorTelaMinhasDoacoes {
                                 imagem
                         );
 
-                view.setFitWidth(76);
-                view.setFitHeight(76);
+                view.setFitWidth(70);
+                view.setFitHeight(44);
                 view.setPreserveRatio(true);
 
 
@@ -525,25 +579,25 @@ public class ControladorTelaMinhasDoacoes {
                 switch (situacao) {
 
                     case "Disponível" ->
-                            "#ccebc8";
+                            "#65b873";
 
                     case "Reservada" ->
-                            "#d5f1ff";
+                            "#1496f5";
 
                     case "Solicitada" ->
-                            "#dff3e2";
+                            "#65b873";
 
                     case "Concluído" ->
-                            "#7fbe8d";
+                            "#d03939";
 
                     case "Recusada" ->
-                            "#f7d1d1";
+                            "#d03939";
 
                     case "Em análise" ->
-                            "#d4d4d4";
+                            "#ff9d27";
 
                     default ->
-                            "#e0e0e0";
+                            "#5D5D5D";
                 };
 
 
@@ -560,14 +614,16 @@ public class ControladorTelaMinhasDoacoes {
         selo.setMaxWidth(
                 Double.MAX_VALUE
         );
+        selo.setMinHeight(ALTURA_LINHA);
+        selo.setPrefHeight(ALTURA_LINHA);
+        selo.setMaxHeight(ALTURA_LINHA);
 
 
         selo.setStyle(
-                "-fx-background-color: "
-                        + cor
-                        + ";"
-                        + "-fx-background-radius: 12;"
-                        + "-fx-padding: 10;"
+                "-fx-text-fill: " + cor + ";"
+                        + "-fx-border-color: #74caff;"
+                        + "-fx-padding: 8;"
+                        + "-fx-font-size: 14px;"
                         + "-fx-font-weight: bold;"
         );
 
