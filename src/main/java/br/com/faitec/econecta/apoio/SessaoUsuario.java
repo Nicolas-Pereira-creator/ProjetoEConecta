@@ -20,6 +20,10 @@ public class SessaoUsuario {
     public static String telaInicial() {
         return administrador() ? "tela-admin-home.fxml" : "tela-homepage.fxml";
     }
+
+    public static String nome() {
+        return usuario == null ? "" : usuario.getNome();
+    }
     public static boolean administrador() {
         return usuario != null && ("useradmin".equalsIgnoreCase(usuario.getTipoCadastro())
                 || "ADMIN".equalsIgnoreCase(usuario.getTipo())

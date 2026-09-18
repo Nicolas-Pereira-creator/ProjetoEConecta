@@ -15,6 +15,7 @@ public final class ArquivoAdministrativo {
         List<Usuario> usuarios = new ArrayList<>(ControladorArquivoUsuario.lerUsuarios());
         serializar(novo);
         int indice = anterior == null ? -1 : localizarUsuario(usuarios, anterior);
+        br.com.faitec.econecta.apoio.ValidacaoUsuario.validar(novo, usuarios, indice);
         for (int i = 0; i < usuarios.size(); i++) {
             if (i == indice) continue;
             Usuario atual = usuarios.get(i);
@@ -70,7 +71,11 @@ public final class ArquivoAdministrativo {
                 u.getSenha(), u.getTipo(), u.getTipoCadastro());
         for (String campo : campos) if (campo == null || campo.isBlank() || campo.matches("(?s).*[;\\r\\n].*"))
             throw new IllegalArgumentException("Preencha os campos sem ponto e vírgula ou quebras de linha.");
-        return String.join(";", campos);
+        String linha = String.join(";", campos);
+        // Cadastros antigos continuam legíveis e preservados até serem editados.
+        if (u.getCidade().isBlank()) return linha;
+        if (u.getCidade().matches("(?s).*[;\\r\\n].*")) throw new IllegalArgumentException("Cidade inválida.");
+        return linha + ";" + u.getCidade();
     }
 
     private static void exigirAdmin() {
