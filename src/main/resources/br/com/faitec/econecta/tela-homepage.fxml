@@ -66,7 +66,7 @@
                 <ComboBox fx:id="filtroCategoria" accessibleText="Filtrar por categoria" maxWidth="Infinity" promptText="Categoria" style="-fx-background-color: white;                                  -fx-border-color: #999;                                  -fx-border-radius: 8;                                  -fx-background-radius: 8;" />
 
 
-                <ComboBox fx:id="filtroLocalizacao" accessibleText="Filtrar por localização" maxWidth="Infinity" promptText="Localização" style="-fx-background-color: white;                                  -fx-border-color: #999;                                  -fx-border-radius: 8;                                  -fx-background-radius: 8;" GridPane.columnIndex="1" />
+                <ComboBox fx:id="filtroLocalizacao" accessibleText="Filtrar por cidade" maxWidth="Infinity" promptText="Cidade" style="-fx-background-color: white;                                  -fx-border-color: #999;                                  -fx-border-radius: 8;                                  -fx-background-radius: 8;" GridPane.columnIndex="1" />
 
 
                 <ComboBox fx:id="filtroEstado" accessibleText="Filtrar por estado do item" maxWidth="Infinity" promptText="Estado do item" style="-fx-background-color: white;                                  -fx-border-color: #999;                                  -fx-border-radius: 8;                                  -fx-background-radius: 8;" GridPane.columnIndex="2" />

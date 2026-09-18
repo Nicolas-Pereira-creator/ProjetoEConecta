@@ -7,10 +7,12 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.TextArea;
 import javafx.fxml.FXML;
 import br.com.faitec.econecta.manipulacaoArquivo.ArquivoFotosDoacao;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.DragEvent;
@@ -21,8 +23,14 @@ import javafx.stage.FileChooser;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class ControladorTelaCadastroRecurso {
     @FXML private TextField campoCategoria;
@@ -31,7 +39,7 @@ public class ControladorTelaCadastroRecurso {
     @FXML private javafx.scene.control.ComboBox<br.com.faitec.econecta.cadastros.Doacao> doacoesPendentes;
     @FXML private VBox painelAprovacao;
     @FXML private javafx.scene.layout.GridPane etapasCadastro;
-    @FXML private Label mensagemAprovacao, tituloFotos;
+    @FXML private Label mensagemAprovacao, tituloFotos, tituloFotosAsterisco;
     @FXML private Button botaoContinuar;
     private boolean modoAprovacao;
     private br.com.faitec.econecta.cadastros.Doacao doacaoSelecionada;
@@ -51,13 +59,18 @@ public class ControladorTelaCadastroRecurso {
         painelAprovacao.setVisible(true);
         painelAprovacao.setManaged(true);
         for (TextField campo : List.of(campoCategoria, campoQuantidade, campoEstadoEndereco,
-                campoCidade, campoEndereco, campoContato)) campo.setEditable(false);
+                campoCidade, campoEndereco, campoContato, campoCep, campoRua, campoNumero,
+                campoComplemento)) campo.setEditable(false);
         campoDescricao.setEditable(false);
         estadoItem.getToggles().forEach(t -> ((javafx.scene.Node)t).setDisable(true));
         campoStatus.getItems().setAll("Em análise", "Disponível", "Recusada");
         campoStatus.setDisable(false);
+        campoStatus.setVisible(true);
+        campoStatus.setManaged(true);
         botaoContinuar.setText("Salvar status");
         tituloFotos.setText("Fotos da doação");
+        tituloFotosAsterisco.setVisible(false);
+        tituloFotosAsterisco.setManaged(false);
         doacoesPendentes.setConverter(new javafx.util.StringConverter<>() {
             public String toString(br.com.faitec.econecta.cadastros.Doacao d) {
                 return d == null ? "" : d.categoria() + " — " + d.descricao();
@@ -89,6 +102,10 @@ public class ControladorTelaCadastroRecurso {
         campoCidade.setText(d == null ? "" : d.cidade());
         campoEndereco.setText(d == null ? "" : d.endereco());
         campoContato.setText(d == null ? "" : d.contato());
+        campoCep.setText(d == null ? "" : "");
+        campoRua.setText(d == null ? "" : d.endereco());
+        campoNumero.setText("");
+        campoComplemento.setText(d == null ? "" : d.contato());
         campoStatus.setValue(d == null ? null : d.status());
         campoStatus.setDisable(d == null);
         estadoItem.selectToggle(null);
@@ -130,9 +147,15 @@ public class ControladorTelaCadastroRecurso {
     @FXML private TextField campoCidade;
     @FXML private TextField campoEndereco;
     @FXML private TextField campoContato;
+    @FXML private TextField campoCep;
+    @FXML private TextField campoRua;
+    @FXML private TextField campoNumero;
+    @FXML private TextField campoComplemento;
     @FXML private TextArea campoDescricao;
     @FXML private ToggleGroup estadoItem;
     private final ArquivoFotosDoacao fotos = new ArquivoFotosDoacao();
+    private final HttpClient clienteHttp = HttpClient.newHttpClient();
+    private String ultimoCepConsultado = "";
 
     @FXML
     private Button botaoAdicionarFotos;
@@ -140,19 +163,80 @@ public class ControladorTelaCadastroRecurso {
     @FXML
     private void initialize() {
         var dados = RascunhoDoacao.atual;
+        configurarFormatacaoCampos();
         campoCategoria.setText(dados.categoria);
         campoQuantidade.setText(dados.quantidade);
         campoDescricao.setText(dados.descricao);
         campoStatus.getItems().setAll("Em análise");
         campoStatus.setValue(dados.status);
         campoStatus.setDisable(true);
+        campoStatus.setVisible(false);
+        campoStatus.setManaged(false);
         campoEstadoEndereco.setText(dados.estadoEndereco);
         campoCidade.setText(dados.cidade);
         campoEndereco.setText(dados.endereco);
         campoContato.setText(dados.contato);
+        campoCep.setText(dados.cep);
+        campoRua.setText(dados.rua.isBlank() ? dados.endereco : dados.rua);
+        campoNumero.setText(dados.numero);
+        campoComplemento.setText(dados.complemento);
         estadoItem.getToggles().stream().filter(t -> dados.estadoItem.equals(t.getUserData()))
                 .findFirst().ifPresent(estadoItem::selectToggle);
         atualizarPrevia();
+    }
+
+    private void configurarFormatacaoCampos() {
+        aceitarSomenteNumeros(campoQuantidade, 5);
+        aceitarSomenteNumeros(campoCep, 8);
+        aceitarSomenteNumeros(campoNumero, 6);
+        campoCep.focusedProperty().addListener((obs, antigo, focado) -> {
+            if (!focado) buscarCep();
+        });
+        campoCep.setOnAction(evento -> buscarCep());
+        campoCep.textProperty().addListener((obs, antigo, novo) -> {
+            if (novo != null && novo.length() == 8) buscarCep();
+        });
+    }
+
+    private void aceitarSomenteNumeros(TextField campo, int limite) {
+        campo.setTextFormatter(new TextFormatter<>(alteracao -> {
+            String textoNovo = alteracao.getControlNewText();
+            return textoNovo.matches("\\d{0," + limite + "}") ? alteracao : null;
+        }));
+    }
+
+    private void buscarCep() {
+        String cep = campoCep.getText().trim();
+        if (cep.length() != 8 || cep.equals(ultimoCepConsultado)) return;
+        ultimoCepConsultado = cep;
+        HttpRequest requisicao = HttpRequest.newBuilder(URI.create("https://viacep.com.br/ws/" + cep + "/json/"))
+                .GET()
+                .build();
+        clienteHttp.sendAsync(requisicao, HttpResponse.BodyHandlers.ofString())
+                .thenApply(HttpResponse::body)
+                .thenAccept(resposta -> Platform.runLater(() -> preencherEnderecoPorCep(resposta)))
+                .exceptionally(erro -> {
+                    Platform.runLater(() -> mostrarErro("Não foi possível buscar o CEP agora."));
+                    return null;
+                });
+    }
+
+    private void preencherEnderecoPorCep(String resposta) {
+        if (resposta.contains("\"erro\"")) {
+            mostrarErro("CEP não encontrado.");
+            return;
+        }
+        String rua = valorJson(resposta, "logradouro");
+        String cidade = valorJson(resposta, "localidade");
+        String uf = valorJson(resposta, "uf");
+        if (!rua.isBlank()) campoRua.setText(rua);
+        if (!cidade.isBlank()) campoCidade.setText(cidade);
+        if (!uf.isBlank()) campoEstadoEndereco.setText(uf);
+    }
+
+    private String valorJson(String json, String campo) {
+        Matcher matcher = Pattern.compile("\"" + campo + "\"\\s*:\\s*\"([^\"]*)\"").matcher(json);
+        return matcher.find() ? matcher.group(1) : "";
     }
 
     @FXML
@@ -243,10 +327,14 @@ public class ControladorTelaCadastroRecurso {
         dados.descricao = campoDescricao.getText().trim();
         dados.estadoItem = estadoItem.getSelectedToggle() == null ? "" : estadoItem.getSelectedToggle().getUserData().toString();
         dados.status = "Em análise";
+        dados.cep = campoCep.getText().trim();
+        dados.rua = campoRua.getText().trim();
+        dados.numero = campoNumero.getText().trim();
+        dados.complemento = campoComplemento.getText().trim();
         dados.estadoEndereco = campoEstadoEndereco.getText().trim();
         dados.cidade = campoCidade.getText().trim();
-        dados.endereco = campoEndereco.getText().trim();
-        dados.contato = campoContato.getText().trim();
+        dados.endereco = dados.montarEndereco();
+        dados.contato = "";
         try {
             dados.validar();
             if (fotos.listar().isEmpty()) {
@@ -256,6 +344,17 @@ public class ControladorTelaCadastroRecurso {
         } catch (IllegalArgumentException | IOException erro) {
             mostrarErro(erro.getMessage());
         }
+    }
+
+    @FXML
+    private void onCancelarClick() throws IOException {
+        RascunhoDoacao.atual = new RascunhoDoacao();
+        try {
+            for (Path foto : fotos.listar()) fotos.remover(foto);
+        } catch (IOException erro) {
+            mostrarErro("Não foi possível limpar as fotos do rascunho: " + erro.getMessage());
+        }
+        ControladorDeCena.trocarCena("tela-homepage.fxml");
     }
 
     @FXML
