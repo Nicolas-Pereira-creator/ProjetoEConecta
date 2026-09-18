@@ -24,7 +24,7 @@
 
  <left><fx:include fx:id="menuLateral" source="menu-lateral.fxml"/></left>
  <center><VBox spacing="18" styleClass="lista-conteudo" style="-fx-padding: 32 24 36 24;">
-  <Label text="Olá, Administrador!" styleClass="titulo-lista" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+  <Label text="Usuários" styleClass="titulo-lista" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
   <HBox spacing="24" alignment="CENTER_LEFT">
    <HBox alignment="CENTER_LEFT" spacing="14" styleClass="busca-container" style="-fx-border-color: #429cff; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 10 14; -fx-min-height: 60;" HBox.hgrow="ALWAYS" maxWidth="650">
     <SVGPath content="M9.5 3a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z M9.5 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z M14 13l7 7-1.5 1.5-7-7z" styleClass="icone-busca" style="-fx-fill: #808080;"/>
