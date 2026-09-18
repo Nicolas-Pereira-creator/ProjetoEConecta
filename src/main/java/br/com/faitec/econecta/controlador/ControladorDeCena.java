@@ -41,6 +41,17 @@ public class ControladorDeCena {
                 menu = menuLoader.getController();
             }
             menu.selecionarTela(fxmlPath);
+            BorderPane conteudoComPerfil = FXMLLoader.load(ControladorDeCena.class.getResource(
+                    "/br/com/faitec/econecta/conteudo-com-perfil.fxml"));
+            if (root instanceof BorderPane estrutura) {
+                var conteudo = estrutura.getCenter();
+                estrutura.setCenter(null);
+                conteudoComPerfil.setCenter(conteudo);
+                estrutura.setCenter(conteudoComPerfil);
+            } else {
+                conteudoComPerfil.setCenter(root);
+                root = conteudoComPerfil;
+            }
         }
         stage.setTitle("E-Conecta");
         stage.setScene(new Scene(root));

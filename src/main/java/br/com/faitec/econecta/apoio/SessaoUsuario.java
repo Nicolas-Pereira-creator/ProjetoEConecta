@@ -16,6 +16,10 @@ public class SessaoUsuario {
     public static String identificador() {
         return usuario == null ? "" : usuario.getCpfCnpj();
     }
+
+    public static String nome() {
+        return usuario == null ? "" : usuario.getNome();
+    }
     public static boolean administrador() {
         return usuario != null && ("useradmin".equalsIgnoreCase(usuario.getTipoCadastro())
                 || "ADMIN".equalsIgnoreCase(usuario.getTipo())

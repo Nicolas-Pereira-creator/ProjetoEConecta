@@ -25,22 +25,30 @@ public class ControladorArquivoUsuario {
                 continue;
             }
             String[] campos = linha.split(";", -1);
-            if (campos.length != 7) {
-                throw new IOException("A linha " + (i + 1) + " de usuarios.txt deve ter sete campos.");
+            if (campos.length != 7 && campos.length != 8) {
+                throw new IOException("A linha " + (i + 1) + " de usuarios.txt deve ter sete ou oito campos.");
             }
             for (String campo : campos) {
                 if (campo.isBlank()) {
                     throw new IOException("Há um campo vazio na linha " + (i + 1) + " de usuarios.txt.");
                 }
             }
-            usuarios.add(new Usuario(campos[0], campos[1], campos[2], campos[3], campos[4], campos[5], campos[6]));
+            usuarios.add(new Usuario(campos[0], campos[1], campos[2], campos[3], campos[4], campos[5], campos[6],
+                    campos.length == 8 ? campos[7] : ""));
         }
         return usuarios;
     }
 
     public static void salvarUsuario(String nome, String email, String telefone,
                                      String cpfCnpj, String senha, String tipo, String tipoCadastro) throws IOException {
-        String[] campos = {nome, email, telefone, cpfCnpj, senha, tipo, tipoCadastro};
+        salvarUsuario(nome, email, telefone, cpfCnpj, senha, tipo, tipoCadastro, "");
+    }
+
+    public static void salvarUsuario(String nome, String email, String telefone,
+                                     String cpfCnpj, String senha, String tipo, String tipoCadastro, String cidade) throws IOException {
+        br.com.faitec.econecta.apoio.ValidacaoUsuario.validar(
+                new Usuario(nome, email, telefone, cpfCnpj, senha, tipo, tipoCadastro, cidade), lerUsuarios(), -1);
+        String[] campos = {nome, email, telefone, cpfCnpj, senha, tipo, tipoCadastro, cidade};
         for (String campo : campos) {
             if (campo == null || campo.isBlank() || campo.contains(";")
                     || campo.contains("\n") || campo.contains("\r")) {

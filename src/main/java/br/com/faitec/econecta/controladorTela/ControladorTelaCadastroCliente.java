@@ -31,6 +31,7 @@ public class ControladorTelaCadastroCliente {
     @FXML private TextField emailCliente;
     @FXML private TextField telefoneCliente;
     @FXML private TextField cpfCliente;
+    @FXML private TextField cidadeCliente;
     @FXML private PasswordField senhaUsuario;
     @FXML private ToggleGroup tipoPessoa;
     @FXML private Button botaoFotoPerfil;
@@ -52,6 +53,7 @@ public class ControladorTelaCadastroCliente {
         conteudoCadastro.scaleXProperty().bind(escala);
         conteudoCadastro.scaleYProperty().bind(escala);
         ilustraFoto = botaoFotoPerfil.getGraphic();
+        CamposCadastroUsuario.configurar(nomeCliente, cidadeCliente, telefoneCliente);
     }
 
     public void habilitarCadastroAdministrativo() {
@@ -132,13 +134,13 @@ public class ControladorTelaCadastroCliente {
                 ArquivoAdministrativo.salvarUsuario(null, new Usuario(
                         nomeCliente.getText().trim(), emailCliente.getText().trim(),
                         telefoneCliente.getText().trim(), cpfCliente.getText().trim(),
-                        senhaUsuario.getText(), tipoPessoa.getSelectedToggle().getUserData().toString(), perfil));
+                        senhaUsuario.getText(), tipoPessoa.getSelectedToggle().getUserData().toString(), perfil, cidadeCliente.getText().trim()));
             } else {
                 // A entrada pelo login sempre cadastra usuário comum, mesmo com uma sessão anterior.
                 ControladorArquivoUsuario.salvarUsuario(
                         nomeCliente.getText().trim(), emailCliente.getText().trim(),
                         telefoneCliente.getText().trim(), cpfCliente.getText().trim(),
-                        senhaUsuario.getText(), tipoPessoa.getSelectedToggle().getUserData().toString(), "usercomum");
+                        senhaUsuario.getText(), tipoPessoa.getSelectedToggle().getUserData().toString(), "usercomum", cidadeCliente.getText().trim());
             }
         } catch (IllegalArgumentException e) {
             mostrarMensagem(Alert.AlertType.WARNING, e.getMessage());
@@ -161,6 +163,7 @@ public class ControladorTelaCadastroCliente {
         emailCliente.clear();
         telefoneCliente.clear();
         cpfCliente.clear();
+        cidadeCliente.clear();
         senhaUsuario.clear();
         mostrarMensagem(Alert.AlertType.INFORMATION, "Usuário cadastrado com sucesso!");
         voltarParaOrigem();
