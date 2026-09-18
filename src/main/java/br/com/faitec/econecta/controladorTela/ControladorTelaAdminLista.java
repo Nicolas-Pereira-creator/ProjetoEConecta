@@ -266,14 +266,11 @@ public class ControladorTelaAdminLista {
     }
 
     private void visualizar(Doacao d) {
-        Alert detalhes = new Alert(Alert.AlertType.INFORMATION);
-        detalhes.initOwner(raiz.getScene().getWindow()); detalhes.setTitle("Doação"); detalhes.setHeaderText(d.categoria());
-        detalhes.setContentText(d.descricao() + "\n\nDoador: " + doador(d) + "\nQuantidade: " + d.quantidade()
-                + "\nLocalização: " + d.localizacao() + "\nEndereço: " + d.endereco()
-                + "\nContato: " + d.contato() + "\nStatus: " + ResumoAdministrativo.status(d.status()));
-        detalhes.showAndWait();
+        try {
+            ControladorDeCena.<ControladorTelaAnaliseDoacao>trocarCena("tela-admin-analise-doacao.fxml",
+                    controller -> controller.definirDoacao(d));
+        } catch (IOException | IllegalArgumentException e) { erro(e.getMessage()); }
     }
-
     private void editarDoacao(Doacao original) {
         Map<String, TextField> campos = new LinkedHashMap<>();
         campos.put("Categoria", new TextField(original.categoria()));
