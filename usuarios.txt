@@ -1,5 +1,5 @@
-admin;dfsfds@fsdfds.com;24354565;4556547685;admin;pf;usercomum
-b;b@b;12345;12345;b1;pf;usercomum
-1;1;1;1;1;pf;usercomum
-1;1;1;1;1;pf;usercomum
-
+Marina Silva;marina.admin@econecta.com;(35) 997670342;52998224725;admin123;pf;useradmin;Pouso Alegre
+Carlos Lima;carlos.admin@econecta.com;(35) 999222333;16899535009;admin123;pf;useradmin;Belo Horizonte
+Ana Souza;ana.souza@econecta.com;(35) 999333444;11144477735;senha123;pf;usercomum;Santa Barbara
+Joao Pedro;joao.pedro@econecta.com;(35) 999444555;39053344705;senha123;pf;usercomum;Nova Esperanca
+Laura Costa;laura.costa@econecta.com;(35) 997036694;10000000019;senha123;pf;usercomum;Pocos de Caldas
