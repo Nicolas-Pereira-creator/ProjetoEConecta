@@ -120,8 +120,7 @@ public class ControladorMenuLateral {
     }
 
     @FXML private void onInicioClick() {
-        abrir(br.com.faitec.econecta.apoio.SessaoUsuario.administrador()
-                ? "tela-admin-home.fxml" : "tela-homepage.fxml");
+        abrir(br.com.faitec.econecta.apoio.SessaoUsuario.telaInicial());
     }
     @FXML private void onUsuariosClick() {
         if (br.com.faitec.econecta.apoio.SessaoUsuario.administrador()) abrir("tela-admin-usuarios.fxml");
