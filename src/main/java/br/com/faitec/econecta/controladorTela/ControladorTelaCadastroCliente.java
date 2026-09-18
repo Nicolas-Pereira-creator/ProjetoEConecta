@@ -2,6 +2,9 @@ package br.com.faitec.econecta.controladorTela;
 
 import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoUsuario;
 import br.com.faitec.econecta.controlador.ControladorDeCena;
+import br.com.faitec.econecta.apoio.SessaoUsuario;
+import br.com.faitec.econecta.cadastros.Usuario;
+import br.com.faitec.econecta.manipulacaoArquivo.ArquivoAdministrativo;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
@@ -33,6 +36,11 @@ public class ControladorTelaCadastroCliente {
     @FXML private Button botaoFotoPerfil;
     @FXML private StackPane areaCadastro;
     @FXML private VBox conteudoCadastro;
+    @FXML private VBox areaTipoUsuario;
+    @FXML private ToggleGroup tipoUsuario;
+    @FXML private Label tituloCadastro;
+    private boolean cadastroAdministrativo;
+    private String administradorResponsavel;
     private byte[] fotoPerfil;
     private Node ilustraFoto;
 
@@ -40,10 +48,24 @@ public class ControladorTelaCadastroCliente {
     private void initialize() {
         var escala = Bindings.max(0.1, Bindings.min(
                 areaCadastro.widthProperty().subtract(32).divide(628),
-                areaCadastro.heightProperty().subtract(32).divide(360)));
+                areaCadastro.heightProperty().subtract(32).divide(conteudoCadastro.prefHeightProperty())));
         conteudoCadastro.scaleXProperty().bind(escala);
         conteudoCadastro.scaleYProperty().bind(escala);
         ilustraFoto = botaoFotoPerfil.getGraphic();
+    }
+
+    public void habilitarCadastroAdministrativo() {
+        if (!SessaoUsuario.administrador()) {
+            throw new IllegalArgumentException("Somente um administrador pode escolher o tipo de usuário.");
+        }
+        cadastroAdministrativo = true;
+        administradorResponsavel = SessaoUsuario.identificador();
+        areaTipoUsuario.setVisible(true);
+        areaTipoUsuario.setManaged(true);
+        tituloCadastro.setText("Cadastrar novo usuário");
+        conteudoCadastro.setMinHeight(420);
+        conteudoCadastro.setPrefHeight(420);
+        conteudoCadastro.setMaxHeight(420);
     }
 
     @FXML
@@ -96,10 +118,28 @@ public class ControladorTelaCadastroCliente {
             return;
         }
         try {
-            ControladorArquivoUsuario.salvarUsuario(
-                    nomeCliente.getText().trim(), emailCliente.getText().trim(),
-                    telefoneCliente.getText().trim(), cpfCliente.getText().trim(),
-                    senhaUsuario.getText(), tipoPessoa.getSelectedToggle().getUserData().toString(), "usercomum");
+            if (cadastroAdministrativo) {
+                if (!SessaoUsuario.administrador() || !administradorResponsavel.equals(SessaoUsuario.identificador())) {
+                    throw new IllegalArgumentException("Entre novamente como administrador para cadastrar este usuário.");
+                }
+                if (tipoUsuario.getSelectedToggle() == null) {
+                    throw new IllegalArgumentException("Selecione Usuário comum ou Administrador.");
+                }
+                String perfil = tipoUsuario.getSelectedToggle().getUserData().toString();
+                if (!perfil.equals("usercomum") && !perfil.equals("useradmin")) {
+                    throw new IllegalArgumentException("Tipo de usuário inválido.");
+                }
+                ArquivoAdministrativo.salvarUsuario(null, new Usuario(
+                        nomeCliente.getText().trim(), emailCliente.getText().trim(),
+                        telefoneCliente.getText().trim(), cpfCliente.getText().trim(),
+                        senhaUsuario.getText(), tipoPessoa.getSelectedToggle().getUserData().toString(), perfil));
+            } else {
+                // A entrada pelo login sempre cadastra usuário comum, mesmo com uma sessão anterior.
+                ControladorArquivoUsuario.salvarUsuario(
+                        nomeCliente.getText().trim(), emailCliente.getText().trim(),
+                        telefoneCliente.getText().trim(), cpfCliente.getText().trim(),
+                        senhaUsuario.getText(), tipoPessoa.getSelectedToggle().getUserData().toString(), "usercomum");
+            }
         } catch (IllegalArgumentException e) {
             mostrarMensagem(Alert.AlertType.WARNING, e.getMessage());
             return;
@@ -123,19 +163,20 @@ public class ControladorTelaCadastroCliente {
         cpfCliente.clear();
         senhaUsuario.clear();
         mostrarMensagem(Alert.AlertType.INFORMATION, "Usuário cadastrado com sucesso!");
-        voltarParaLogin();
+        voltarParaOrigem();
     }
 
     @FXML
     private void onCancelarClick() {
-        voltarParaLogin();
+        voltarParaOrigem();
     }
 
-    private void voltarParaLogin() {
+    private void voltarParaOrigem() {
         try {
-            ControladorDeCena.trocarCena(ControladorTelaLogin.FXML_PATH);
+            ControladorDeCena.trocarCena(cadastroAdministrativo && SessaoUsuario.administrador()
+                    ? "tela-admin-usuarios.fxml" : ControladorTelaLogin.FXML_PATH);
         } catch (IOException e) {
-            mostrarMensagem(Alert.AlertType.ERROR, "Não foi possível abrir a tela de login.");
+            mostrarMensagem(Alert.AlertType.ERROR, "Não foi possível voltar à tela anterior.");
         }
     }
 

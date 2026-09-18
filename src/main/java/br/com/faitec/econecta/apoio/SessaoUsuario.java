@@ -9,6 +9,10 @@ public class SessaoUsuario {
         usuario = usuarioLogado;
     }
 
+    public static void sair() {
+        usuario = null;
+    }
+
     public static String identificador() {
         return usuario == null ? "" : usuario.getCpfCnpj();
     }

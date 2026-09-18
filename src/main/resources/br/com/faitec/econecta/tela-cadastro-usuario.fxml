@@ -22,7 +22,7 @@
             </ImageView>
             <HBox><Label text="Eco" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #159447;"/><Label text="necta" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #00a4ef;"/></HBox>
         </HBox>
-        <Label text="Crie sua conta no Econecta" style="-fx-font-family: 'Georgia'; -fx-font-size: 16px; -fx-text-fill: black;"/>
+        <Label fx:id="tituloCadastro" text="Crie sua conta no Econecta" style="-fx-font-family: 'Georgia'; -fx-font-size: 16px; -fx-text-fill: black;"/>
         <Label text="Conte um pouco sobre você e já começa a fazer a diferença!" style="-fx-font-size: 9px; -fx-text-fill: #333333;"/>
     </VBox>
     <HBox spacing="10" style="-fx-padding: 16 14 0 0;">
@@ -50,6 +50,15 @@
 <VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="2"><HBox spacing="3"><Label text="Senha"/><Label text="*" style="-fx-text-fill: #b00000; -fx-font-weight: bold;"/></HBox><PasswordField fx:id="senhaUsuario" accessibleText="Senha" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-color: #8b8b8b; -fx-border-radius: 5; -fx-padding: 3 7; -fx-min-height: 27; -fx-pref-height: 27;"/></VBox>
         </GridPane>
     </HBox>
+    <VBox fx:id="areaTipoUsuario" visible="false" managed="false" spacing="6" style="-fx-padding: 12 0 0 132;">
+        <Label text="Tipo de usuário" style="-fx-font-weight: bold;"/>
+        <HBox spacing="20">
+            <RadioButton fx:id="usuarioComum" text="Usuário comum" userData="usercomum" selected="true">
+                <toggleGroup><ToggleGroup fx:id="tipoUsuario"/></toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="usuarioAdmin" text="Administrador" userData="useradmin" toggleGroup="$tipoUsuario"/>
+        </HBox>
+    </VBox>
     <Region VBox.vgrow="ALWAYS"/>
     <HBox alignment="BOTTOM_LEFT" spacing="26">
         <RadioButton fx:id="pessoaFisica" accessibleText="Pessoa Física" selected="true" style="-fx-background-color: white; -fx-border-color: #8b8b8b; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 5; -fx-alignment: top-left; -fx-graphic-text-gap: 3; -fx-min-width: 156; -fx-pref-width: 156; -fx-min-height: 53; -fx-pref-height: 53; -fx-font-size: 8px; -fx-cursor: hand;" userData="pf">
