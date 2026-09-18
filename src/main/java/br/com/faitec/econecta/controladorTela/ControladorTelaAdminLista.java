@@ -222,9 +222,14 @@ public class ControladorTelaAdminLista {
     }
 
     @FXML private void onNovoClick() {
-        if (usuarios) editarUsuario(null);
-        else try { ControladorDeCena.trocarCena("tela-cadastro-recurso.fxml"); }
-        catch (IOException erro) { erro(erro.getMessage()); }
+        try {
+            if (usuarios) {
+                ControladorDeCena.<ControladorTelaCadastroCliente>trocarCena("tela-cadastro-usuario.fxml",
+                        ControladorTelaCadastroCliente::habilitarCadastroAdministrativo);
+            } else {
+                ControladorDeCena.trocarCena("tela-cadastro-recurso.fxml");
+            }
+        } catch (IOException | IllegalArgumentException erro) { erro(erro.getMessage()); }
     }
 
     private void editarUsuario(Usuario original) {
