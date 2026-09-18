@@ -22,8 +22,6 @@ public class ControladorTelaRevisaoRecurso {
     @FXML private Label textoEstado;
     @FXML private Label textoDescricao;
     @FXML private Label textoLocalizacao;
-    @FXML private Label textoStatus;
-    @FXML private Label textoContato;
     @FXML private Button botaoContinuar;
 
     @FXML
@@ -92,10 +90,10 @@ public class ControladorTelaRevisaoRecurso {
             default -> dados.estadoItem;
         });
         textoDescricao.setText(dados.descricao);
-        textoLocalizacao.setText((dados.endereco.isBlank() ? "" : dados.endereco + " - ")
-                + dados.cidade + " / " + dados.estadoEndereco);
-        textoStatus.setText(dados.status);
-        textoContato.setText(dados.contato.isBlank() ? "Não informado" : dados.contato);
+        String endereco = dados.montarEndereco();
+        if (!dados.cidade.isBlank()) endereco += (endereco.isBlank() ? "" : " - ") + dados.cidade;
+        if (!dados.estadoEndereco.isBlank()) endereco += " / " + dados.estadoEndereco;
+        textoLocalizacao.setText(endereco);
         try {
             fotos = new ArquivoFotosDoacao().listar();
             atualizarFoto();

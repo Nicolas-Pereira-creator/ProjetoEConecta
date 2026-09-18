@@ -160,9 +160,9 @@ public class ControladorTelaHomePage {
 
             preencherFiltro(
                     filtroLocalizacao,
-                    "Localização",
+                    "Cidade",
                     doacoes.stream()
-                            .map(Doacao::localizacao)
+                            .map(Doacao::cidade)
                             .toList()
             );
 
@@ -279,7 +279,7 @@ public class ControladorTelaHomePage {
                                         doacao ->
                                                 corresponde(
                                                         filtroLocalizacao,
-                                                        doacao.localizacao()
+                                                        doacao.cidade()
                                                 )
                                 )
 
