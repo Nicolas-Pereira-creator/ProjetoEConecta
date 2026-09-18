@@ -1,31 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane prefWidth="1366"
-            prefHeight="768"
-            style="-fx-background-color: white;
-                   -fx-font-family: 'Segoe UI';
-                   -fx-font-size: 14px;"
-            xmlns="http://javafx.com/javafx/21.0.6"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaHomePage">
+<BorderPane prefHeight="768" prefWidth="1366" style="-fx-background-color: white;                    -fx-font-family: 'Segoe UI';                    -fx-font-size: 14px;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.faitec.econecta.controladorTela.ControladorTelaHomePage">
 
 <left>
-    <fx:include
-            fx:id="menuLateral"
-            source="menu-lateral.fxml"/>
+    <fx:include fx:id="menuLateral" source="menu-lateral.fxml" />
 </left>
 
 
 
     <center>
 
-        <VBox spacing="18"
-              style="-fx-padding: 36 28 24 28;">
+        <VBox spacing="18" style="-fx-padding: 36 28 24 28;">
 
 
 
@@ -33,235 +29,66 @@
 
                 <columnConstraints>
 
-                    <ColumnConstraints percentWidth="50"
-                                       hgrow="ALWAYS"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
 
-                    <ColumnConstraints percentWidth="50"
-                                       hgrow="ALWAYS"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
 
                 </columnConstraints>
-
-
-
-                <Button onAction="#onDoarClick"
-                        maxWidth="Infinity"
-                        prefHeight="92"
-                        style="-fx-background-color: #d3f7e7;
-                               -fx-border-color: #76caff;
-                               -fx-background-radius: 12;
-                               -fx-border-radius: 12;
-                               -fx-padding: 12 16;
-                               -fx-cursor: hand;">
-
-                    <graphic>
-
-                        <HBox alignment="CENTER_LEFT"
-                              spacing="14">
-
-                            <StackPane minWidth="52"
-                                       minHeight="52"
-                                       style="-fx-background-color: #65bc80;
-                                              -fx-background-radius: 40;">
-
-                                <ImageView fitWidth="30"
-                                           fitHeight="30"
-                                           preserveRatio="true">
-
-                                    <image>
-                                        <Image url="@../../../../assets/icons/icone_quero_doar.png"/>
-                                    </image>
-
-                                </ImageView>
-
-                            </StackPane>
-
-
-                            <VBox alignment="CENTER_LEFT">
-
-                                <Label text="Quero doar"
-                                       style="-fx-font-size: 20px;
-                                              -fx-font-weight: bold;"/>
-
-                                <Label text="Compartilhe o que você não usa mais&#10;e ajude quem precisa."
-                                       style="-fx-font-size: 13px;"/>
-
-                            </VBox>
-
-
-                            <Label text="➜"
-                                   style="-fx-font-size: 25px;
-                                          -fx-text-fill: #66a954;"/>
-
-                        </HBox>
-
-                    </graphic>
-
-                </Button>
-
-
-
-                <Button onAction="#onReceberClick"
-                        GridPane.columnIndex="1"
-                        maxWidth="Infinity"
-                        prefHeight="92"
-                        style="-fx-background-color: #e0f4ff;
-                               -fx-border-color: #76caff;
-                               -fx-background-radius: 12;
-                               -fx-border-radius: 12;
-                               -fx-padding: 12 16;
-                               -fx-cursor: hand;">
-
-                    <graphic>
-
-                        <HBox alignment="CENTER_LEFT"
-                              spacing="14">
-
-                            <StackPane minWidth="52"
-                                       minHeight="52"
-                                       style="-fx-background-color: #0076d9;
-                                              -fx-background-radius: 40;">
-
-                                <ImageView fitWidth="30"
-                                           fitHeight="30"
-                                           preserveRatio="true">
-
-                                    <image>
-                                        <Image url="@../../../../assets/icons/icone_quero_receber.png"/>
-                                    </image>
-
-                                </ImageView>
-
-                            </StackPane>
-
-
-                            <VBox alignment="CENTER_LEFT">
-
-                                <Label text="Quero receber"
-                                       style="-fx-font-size: 20px;
-                                              -fx-font-weight: bold;"/>
-
-                                <Label text="Encontre doações e solicite&#10;o que você precisa."
-                                       style="-fx-font-size: 13px;"/>
-
-                            </VBox>
-
-
-                            <Label text="➜"
-                                   style="-fx-font-size: 25px;
-                                          -fx-text-fill: #78a4e4;"/>
-
-                        </HBox>
-
-                    </graphic>
-
-                </Button>
+            <rowConstraints>
+               <RowConstraints />
+            </rowConstraints>
 
             </GridPane>
 
 
 
-            <Label text="Explore as doações disponíveis e solicite o que vai te ajudar"
-                   wrapText="true"
-                   style="-fx-font-weight: bold;
-                          -fx-font-size: 15px;"/>
+            <Label style="-fx-font-weight: bold;                           -fx-font-size: 15px;" text="Explore as doações disponíveis e solicite o que vai te ajudar" wrapText="true" />
 
 
-            <TextField fx:id="campoBusca"
-                       promptText="O que você está procurando?"
-                       accessibleText="Buscar doações"
-                       prefHeight="44"
-                       style="-fx-background-color: white;
-                              -fx-border-color: #a6c8e9;
-                              -fx-border-radius: 18;
-                              -fx-background-radius: 18;
-                              -fx-padding: 10 16;"/>
+            <TextField fx:id="campoBusca" accessibleText="Buscar doações" prefHeight="44" promptText="O que você está procurando?" style="-fx-background-color: white;                               -fx-border-color: #a6c8e9;                               -fx-border-radius: 18;                               -fx-background-radius: 18;                               -fx-padding: 10 16;" />
 
 
             <GridPane hgap="12">
 
                 <columnConstraints>
 
-                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25" />
 
-                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25" />
 
-                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25" />
 
-                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25" />
 
                 </columnConstraints>
 
 
-                <ComboBox fx:id="filtroCategoria"
-                          promptText="Categoria"
-                          accessibleText="Filtrar por categoria"
-                          maxWidth="Infinity"
-                          style="-fx-background-color: white;
-                                 -fx-border-color: #999;
-                                 -fx-border-radius: 8;
-                                 -fx-background-radius: 8;"/>
+                <ComboBox fx:id="filtroCategoria" accessibleText="Filtrar por categoria" maxWidth="Infinity" promptText="Categoria" style="-fx-background-color: white;                                  -fx-border-color: #999;                                  -fx-border-radius: 8;                                  -fx-background-radius: 8;" />
 
 
-                <ComboBox fx:id="filtroLocalizacao"
-                          promptText="Localização"
-                          accessibleText="Filtrar por localização"
-                          GridPane.columnIndex="1"
-                          maxWidth="Infinity"
-                          style="-fx-background-color: white;
-                                 -fx-border-color: #999;
-                                 -fx-border-radius: 8;
-                                 -fx-background-radius: 8;"/>
+                <ComboBox fx:id="filtroLocalizacao" accessibleText="Filtrar por localização" maxWidth="Infinity" promptText="Localização" style="-fx-background-color: white;                                  -fx-border-color: #999;                                  -fx-border-radius: 8;                                  -fx-background-radius: 8;" GridPane.columnIndex="1" />
 
 
-                <ComboBox fx:id="filtroEstado"
-                          promptText="Estado do item"
-                          accessibleText="Filtrar por estado do item"
-                          GridPane.columnIndex="2"
-                          maxWidth="Infinity"
-                          style="-fx-background-color: white;
-                                 -fx-border-color: #999;
-                                 -fx-border-radius: 8;
-                                 -fx-background-radius: 8;"/>
+                <ComboBox fx:id="filtroEstado" accessibleText="Filtrar por estado do item" maxWidth="Infinity" promptText="Estado do item" style="-fx-background-color: white;                                  -fx-border-color: #999;                                  -fx-border-radius: 8;                                  -fx-background-radius: 8;" GridPane.columnIndex="2" />
 
 
-                <ComboBox fx:id="ordenarPor"
-                          promptText="Ordenar por"
-                          accessibleText="Ordenar doações"
-                          GridPane.columnIndex="3"
-                          maxWidth="Infinity"
-                          style="-fx-background-color: white;
-                                 -fx-border-color: #999;
-                                 -fx-border-radius: 8;
-                                 -fx-background-radius: 8;"/>
+                <ComboBox fx:id="ordenarPor" accessibleText="Ordenar doações" maxWidth="Infinity" promptText="Ordenar por" style="-fx-background-color: white;                                  -fx-border-color: #999;                                  -fx-border-radius: 8;                                  -fx-background-radius: 8;" GridPane.columnIndex="3" />
+            <rowConstraints>
+               <RowConstraints />
+            </rowConstraints>
 
             </GridPane>
 
 
-            <Label fx:id="mensagemDoacoes"
-                   wrapText="true"
-                   visible="false"
-                   managed="false"
-                   style="-fx-text-fill: #52616b;
-                          -fx-padding: 16;"/>
+            <Label fx:id="mensagemDoacoes" managed="false" style="-fx-text-fill: #52616b;                           -fx-padding: 16;" visible="false" wrapText="true" />
 
 
 
-            <ScrollPane fitToWidth="true"
-                        hbarPolicy="NEVER"
-                        VBox.vgrow="ALWAYS"
-                        style="-fx-background: white;
-                               -fx-background-color: transparent;
-                               -fx-padding: 0;">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: white;                                -fx-background-color: transparent;                                -fx-padding: 0;" VBox.vgrow="ALWAYS">
 
                 <content>
 
-                    <TilePane fx:id="cardsDoacoes"
-                              prefColumns="4"
-                              hgap="18"
-                              vgap="20"
-                              alignment="TOP_LEFT"
-                              style="-fx-background-color: white;
-                                     -fx-padding: 2 4 14 2;"/>
+                    <TilePane fx:id="cardsDoacoes" alignment="TOP_LEFT" hgap="18" prefColumns="4" style="-fx-background-color: white;                                      -fx-padding: 2 4 14 2;" vgap="20" />
 
                 </content>
 
