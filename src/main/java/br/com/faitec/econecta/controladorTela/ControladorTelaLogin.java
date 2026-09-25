@@ -14,6 +14,8 @@ import java.io.IOException;
 import java.util.List;
 
 public class ControladorTelaLogin {
+    @FXML private javafx.scene.layout.StackPane areaLogin;
+    @FXML private javafx.scene.layout.AnchorPane conteudoLogin;
     public static final String FXML_PATH = "tela-login.fxml";
     private final ArquivoPreferenciaLogin preferenciaLogin = new ArquivoPreferenciaLogin();
 
@@ -22,6 +24,10 @@ public class ControladorTelaLogin {
 
     @FXML
     private void initialize() {
+        var escala = javafx.beans.binding.Bindings.min(
+                areaLogin.widthProperty().divide(807), areaLogin.heightProperty().divide(446));
+        conteudoLogin.scaleXProperty().bind(escala);
+        conteudoLogin.scaleYProperty().bind(escala);
         try {
             String usuario = preferenciaLogin.lerUsuario();
             campoUsuario.setText(usuario);

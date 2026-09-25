@@ -23,7 +23,7 @@
             <HBox><Label text="Eco" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #159447;"/><Label text="necta" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #00a4ef;"/></HBox>
         </HBox>
         <Label fx:id="tituloCadastro" text="Crie sua conta no Econecta" style="-fx-font-family: 'Georgia'; -fx-font-size: 16px; -fx-text-fill: black;"/>
-        <Label text="Conte um pouco sobre você e já começa a fazer a diferença!" style="-fx-font-size: 9px; -fx-text-fill: #333333;"/>
+        <Label text="Conte um pouco sobre você e faça parte dessa conexão!" style="-fx-font-size: 9px; -fx-text-fill: #333333;"/>
     </VBox>
     <HBox spacing="10" style="-fx-padding: 16 14 0 0;">
         <Button fx:id="botaoFotoPerfil" onAction="#onFotoPerfilClick" accessibleText="Adicionar foto de perfil" minWidth="122" prefWidth="122" minHeight="140" prefHeight="140"
