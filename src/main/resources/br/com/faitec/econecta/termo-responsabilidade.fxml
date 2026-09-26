@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Rectangle2D?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane prefWidth="1366" prefHeight="768" style="-fx-font-family: Arial; -fx-font-size: 20px;"
+ xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+ fx:controller="br.com.faitec.econecta.controladorTela.ControladorTermoResponsabilidade">
+ <background><Background><images><BackgroundImage repeatX="NO_REPEAT" repeatY="NO_REPEAT">
+  <image><Image url="@../../../../assets/fundo_tela_login.jpeg"/></image>
+  <size><BackgroundSize width="1" height="1" widthAsPercentage="true" heightAsPercentage="true" contain="false" cover="false"/></size>
+ </BackgroundImage></images></Background></background>
+ <top><HBox alignment="CENTER_LEFT" spacing="4" style="-fx-padding: 24 36; -fx-font-size: 30px;">
+  <ImageView fitWidth="42" fitHeight="36" preserveRatio="true"><image><Image url="@../../../../assets/logo_econecta.png"/></image><viewport><Rectangle2D minX="485" minY="190" width="710" height="540"/></viewport></ImageView>
+  <HBox><Label text="Eco" style="-fx-text-fill: #218d2f; -fx-font-weight: bold;"/><Label text="necta" style="-fx-text-fill: #009aff; -fx-font-weight: bold;"/></HBox>
+ </HBox></top>
+ <center><ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 12 36 0 36;">
+  <content><VBox spacing="24" minHeight="-Infinity">
+   <VBox spacing="10" VBox.vgrow="ALWAYS" minHeight="-Infinity">
+    <Label text="Termo de Responsabilidade – Econecta" wrapText="true" style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: black;"/>
+    <Label text="Ao utilizar o Econecta, você declara estar ciente de que a plataforma tem como objetivo conectar pessoas e instituições que desejam doar recursos com pessoas e instituições que necessitam deles." wrapText="true" maxWidth="Infinity" style="-fx-text-fill: black;"/>
+   </VBox>
+   <VBox spacing="10" VBox.vgrow="ALWAYS" minHeight="-Infinity">
+    <Label text="🤝 Responsabilidade pela doação" wrapText="true" style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: black;"/>
+    <Label text="O usuário que disponibiliza um recurso para doação é responsável pelas informações fornecidas sobre o item, incluindo sua descrição, estado de conservação, quantidade e demais características informadas no cadastro." wrapText="true" maxWidth="Infinity" style="-fx-text-fill: black;"/>
+   </VBox>
+   <VBox spacing="10" VBox.vgrow="ALWAYS" minHeight="-Infinity">
+    <Label text="📦 Responsabilidade pela entrega" wrapText="true" style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: black;"/>
+    <Label text="A entrega, retirada e combinação do recebimento do recurso são de responsabilidade dos usuários envolvidos na doação." wrapText="true" maxWidth="Infinity" style="-fx-text-fill: black;"/>
+   </VBox>
+   <VBox spacing="10" VBox.vgrow="ALWAYS" minHeight="-Infinity">
+    <Label text="⚠ Segurança" wrapText="true" style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: black;"/>
+    <Label text="Os usuários devem verificar as informações do recurso antes de aceitar ou receber uma doação. Não recomendamos o envio de dinheiro, dados bancários ou informações pessoais desnecessárias para outros usuários." wrapText="true" maxWidth="Infinity" style="-fx-text-fill: black;"/>
+   </VBox>
+  </VBox></content>
+ </ScrollPane></center>
+ <bottom><HBox alignment="CENTER_RIGHT" style="-fx-padding: 20 36 28 36;">
+  <Button fx:id="botaoAceitar" text="Aceitar e continuar  ➜" onAction="#onAceitarClick"
+   style="-fx-background-color: white; -fx-border-color: #74caff; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 14 24; -fx-font-weight: bold; -fx-text-fill: black; -fx-cursor: hand;"/>
+ </HBox></bottom>
+</BorderPane>

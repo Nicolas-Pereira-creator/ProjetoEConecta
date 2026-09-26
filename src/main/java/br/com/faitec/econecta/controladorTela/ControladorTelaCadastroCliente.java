@@ -120,6 +120,20 @@ public class ControladorTelaCadastroCliente {
             return;
         }
         try {
+            Usuario candidato = new Usuario(nomeCliente.getText().trim(), emailCliente.getText().trim(),
+                    telefoneCliente.getText().trim(), cpfCliente.getText().trim(), senhaUsuario.getText(),
+                    tipoPessoa.getSelectedToggle().getUserData().toString(), "usercomum", cidadeCliente.getText().trim());
+            br.com.faitec.econecta.apoio.ValidacaoUsuario.validar(candidato, ControladorArquivoUsuario.lerUsuarios(), -1);
+            if (cadastroAdministrativo && (!SessaoUsuario.administrador()
+                    || !administradorResponsavel.equals(SessaoUsuario.identificador()))) {
+                throw new IllegalArgumentException("Entre novamente como administrador para cadastrar este usuário.");
+            }
+            try {
+                if (!ControladorTermoResponsabilidade.solicitarAceite(areaCadastro.getScene().getWindow())) return;
+            } catch (IOException erro) {
+                mostrarMensagem(Alert.AlertType.ERROR, "Não foi possível abrir o termo de responsabilidade. Tente novamente.");
+                return;
+            }
             if (cadastroAdministrativo) {
                 if (!SessaoUsuario.administrador() || !administradorResponsavel.equals(SessaoUsuario.identificador())) {
                     throw new IllegalArgumentException("Entre novamente como administrador para cadastrar este usuário.");
