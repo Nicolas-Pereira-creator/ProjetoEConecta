@@ -30,10 +30,11 @@ public class ControladorTelaLogin {
         conteudoLogin.scaleYProperty().bind(escala);
         try {
             String usuario = preferenciaLogin.lerUsuario();
-            campoUsuario.setText(usuario);
+            if (!usuario.contains("@")) usuario = "";
+            campoEmail.setText(usuario);
             lembrarDeMim.setSelected(!usuario.isBlank());
         } catch (IOException erro) {
-            mostrarAviso("Não foi possível carregar o usuário lembrado.");
+            mostrarAviso("Não foi possível carregar o e-mail lembrado.");
         }
     }
 
@@ -44,13 +45,13 @@ public class ControladorTelaLogin {
                 preferenciaLogin.esquecerUsuario();
             } catch (IOException erro) {
                 lembrarDeMim.setSelected(true);
-                mostrarAviso("Não foi possível apagar o usuário lembrado. Tente novamente.");
+                mostrarAviso("Não foi possível apagar o e-mail lembrado. Tente novamente.");
             }
         }
     }
 
     @FXML
-    private TextField campoUsuario;
+    private TextField campoEmail;
 
     @FXML
     private PasswordField campoSenha;
@@ -62,11 +63,11 @@ public class ControladorTelaLogin {
 
     @FXML
     private void onLoginClick() throws IOException {
-        String usuario = campoUsuario.getText();
+        String email = campoEmail.getText().trim();
         String senha = campoSenha.getText();
 
-        if (usuario.isBlank() || senha.isBlank()) {
-            mostrarAviso("Preencha o usuário e a senha.");
+        if (email.isBlank() || senha.isBlank()) {
+            mostrarAviso("Preencha o e-mail e a senha.");
             return;
         }
 
@@ -79,16 +80,16 @@ public class ControladorTelaLogin {
         }
 
         for (Usuario cadastrado : usuarios) {
-            if (cadastrado.getNome().equals(usuario) && cadastrado.getSenha().equals(senha)) {
+            if (cadastrado.getEmail().trim().equalsIgnoreCase(email) && cadastrado.getSenha().equals(senha)) {
                 br.com.faitec.econecta.apoio.SessaoUsuario.entrar(cadastrado);
                 try {
                     if (lembrarDeMim.isSelected()) {
-                        preferenciaLogin.salvarUsuario(usuario);
+                        preferenciaLogin.salvarUsuario(cadastrado.getEmail().trim());
                     } else {
                         preferenciaLogin.esquecerUsuario();
                     }
                 } catch (IOException erro) {
-                    mostrarAviso("Login realizado, mas não foi possível salvar a preferência de lembrar o usuário.");
+                    mostrarAviso("Login realizado, mas não foi possível salvar a preferência de lembrar o e-mail.");
                 }
                 try {
                     ControladorDeCena.trocarCena(br.com.faitec.econecta.apoio.SessaoUsuario.telaInicial());
@@ -99,7 +100,7 @@ public class ControladorTelaLogin {
             }
         }
 
-        mostrarAviso("Usuário ou senha incorretos.");
+        mostrarAviso("E-mail ou senha incorretos.");
         campoSenha.clear();
         campoSenha.requestFocus();
     }

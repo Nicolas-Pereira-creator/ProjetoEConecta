@@ -67,7 +67,7 @@
         <VBox prefWidth="260" maxWidth="260" spacing="8">
             <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 6 12; -fx-background-color: white; -fx-border-color: #666; -fx-border-radius: 0; -fx-background-radius: 0; -fx-min-height: 46; -fx-pref-height: 46;">
                  <ImageView fitHeight="32" fitWidth="32" preserveRatio="true"><image><Image url="@../../../../assets/icons/icone_usuario.png" /></image></ImageView>
-                <TextField fx:id="campoUsuario" accessibleText="Usuário" promptText="Usuário" style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 5 0; -fx-prompt-text-fill: #333333; -fx-text-fill: #141414; -fx-pref-width: 150;" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="campoEmail" accessibleText="E-mail" promptText="E-mail" style="-fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 5 0; -fx-prompt-text-fill: #333333; -fx-text-fill: #141414; -fx-pref-width: 150;" HBox.hgrow="ALWAYS" />
             </HBox>
             <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 6 12; -fx-background-color: white; -fx-border-color: #666; -fx-border-radius: 0; -fx-background-radius: 0; -fx-min-height: 46; -fx-pref-height: 46;">
                 <StackPane minWidth="32" prefWidth="32">

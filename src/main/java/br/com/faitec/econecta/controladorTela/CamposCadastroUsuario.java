@@ -11,8 +11,10 @@ final class CamposCadastroUsuario {
             String texto = mudanca.getControlNewText();
             return texto.matches("[\\p{L} ]*") && texto.codePoints().filter(Character::isLetter).count() <= 15 ? mudanca : null;
         }));
-        cidade.setTextFormatter(new TextFormatter<String>(mudanca ->
-                mudanca.getControlNewText().matches("[\\p{L} ]*") ? mudanca : null));
+        cidade.setTextFormatter(new TextFormatter<String>(mudanca -> {
+            String texto = mudanca.getControlNewText();
+            return texto.matches("[\\p{L} ]*") && texto.codePoints().filter(Character::isLetter).count() <= 5 ? mudanca : null;
+        }));
         telefone.setPromptText("(00) 000000000");
         telefone.setTextFormatter(new TextFormatter<String>(mudanca -> {
             if (!mudanca.isContentChange()) return mudanca;
