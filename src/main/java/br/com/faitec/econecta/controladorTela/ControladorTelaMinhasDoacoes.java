@@ -18,6 +18,8 @@ import java.nio.file.Path;
 import java.text.Normalizer;
 import java.util.List;
 import java.util.Locale;
+import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoSolicitacao;
+import br.com.faitec.econecta.manipulacaoArquivo.ControladorArquivoSolicitacao.AcaoEntrega;
 
 public class ControladorTelaMinhasDoacoes {
     private static final double ALTURA_LINHA = 64;
@@ -293,7 +295,7 @@ public class ControladorTelaMinhasDoacoes {
 
         ColumnConstraints colunaCidade =
                 new ColumnConstraints();
-        colunaCidade.setPercentWidth(34);
+        colunaCidade.setPercentWidth(26);
 
         ColumnConstraints colunaStatus =
                 new ColumnConstraints();
@@ -301,7 +303,7 @@ public class ControladorTelaMinhasDoacoes {
 
         ColumnConstraints colunaAcoes =
                 new ColumnConstraints();
-        colunaAcoes.setPercentWidth(14);
+        colunaAcoes.setPercentWidth(22);
 
 
         linha.getColumnConstraints()
@@ -439,13 +441,6 @@ public class ControladorTelaMinhasDoacoes {
         acoes.setMaxHeight(ALTURA_LINHA);
         acoes.setStyle("-fx-border-color: #74caff; -fx-padding: 8;");
 
-        if ("Concluído".equals(situacao)) {
-            Label vazio = new Label("—");
-            vazio.setStyle("-fx-text-fill: #5D5D5D; -fx-font-size: 22px; -fx-font-weight: bold;");
-            acoes.getChildren().add(vazio);
-            return acoes;
-        }
-
         Button visualizar = botaoIcone("Visualizar doação",
                 "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5z M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
                 () -> abrirDetalhes(doacao, situacao));
@@ -458,7 +453,54 @@ public class ControladorTelaMinhasDoacoes {
             acoes.getChildren().add(solicitacao);
         }
 
+        if (List.of("Reservada", "Disponível", "Solicitada", "Cancelada").contains(situacao)) {
+            try {
+                var loader = new javafx.fxml.FXMLLoader(getClass().getResource("/br/com/faitec/econecta/acoes-entrega.fxml"));
+                MenuButton menu = loader.load();
+                configurarAcao(loader, "finalizar", "Reservada".equals(situacao), doacao, AcaoEntrega.FINALIZAR);
+                configurarAcao(loader, "cancelarReserva", "Reservada".equals(situacao), doacao, AcaoEntrega.CANCELAR_RESERVA);
+                configurarAcao(loader, "cancelarDoacao", !"Cancelada".equals(situacao), doacao, AcaoEntrega.CANCELAR_DOACAO);
+                configurarAcao(loader, "disponibilizar", "Cancelada".equals(situacao), doacao, AcaoEntrega.DISPONIBILIZAR);
+                acoes.getChildren().add(menu);
+            } catch (IOException erro) {
+                throw new IllegalStateException("Não foi possível carregar as ações de entrega.", erro);
+            }
+        }
         return acoes;
+    }
+
+    private void configurarAcao(javafx.fxml.FXMLLoader loader, String id, boolean visivel,
+                                Doacao doacao, AcaoEntrega acao) {
+        MenuItem item = (MenuItem) loader.getNamespace().get(id);
+        item.setVisible(visivel);
+        item.setOnAction(evento -> atualizarEntrega(doacao, acao));
+    }
+
+    private void atualizarEntrega(Doacao doacao, AcaoEntrega acao) {
+        String motivo = "";
+        boolean cancelar = acao == AcaoEntrega.CANCELAR_RESERVA || acao == AcaoEntrega.CANCELAR_DOACAO;
+        String explicacao = switch (acao) {
+            case FINALIZAR -> "Você confirma que a doação foi entregue? Ela ficará finalizada no histórico.";
+            case CANCELAR_RESERVA -> "A solicitação será encerrada e a doação ficará disponível novamente. Informe o motivo:";
+            case CANCELAR_DOACAO -> "A doação será retirada da oferta e a solicitação ativa será encerrada. Informe o motivo:";
+            case DISPONIBILIZAR -> "Os itens continuam disponíveis para doação? As solicitações anteriores permanecerão encerradas.";
+        };
+        Dialog<?> dialogo = cancelar ? new TextInputDialog() : new Alert(Alert.AlertType.CONFIRMATION);
+        dialogo.setTitle("Atualizar entrega");
+        dialogo.setHeaderText(doacao.descricao());
+        dialogo.setContentText(explicacao);
+        dialogo.initOwner(listaDoacoes.getScene().getWindow());
+        ButtonType confirmar = new ButtonType(acao == AcaoEntrega.FINALIZAR ? "Confirmar entrega" : "Confirmar", ButtonBar.ButtonData.OK_DONE);
+        dialogo.getDialogPane().getButtonTypes().setAll(confirmar, ButtonType.CANCEL);
+        var resultado = dialogo.showAndWait();
+        if (resultado.isEmpty() || (!cancelar && resultado.get() != confirmar)) return;
+        if (cancelar) motivo = resultado.get().toString();
+        try {
+            ControladorArquivoSolicitacao.atualizarEntrega(doacao.id(), doacao.status(), acao, motivo);
+            carregar();
+        } catch (IOException | IllegalArgumentException erro) {
+            new Alert(Alert.AlertType.ERROR, erro.getMessage()).showAndWait();
+        }
     }
 
     private Button botaoIcone(String texto, String svg, Runnable acao) {
@@ -587,7 +629,7 @@ public class ControladorTelaMinhasDoacoes {
                     case "Solicitada" ->
                             "#65b873";
 
-                    case "Concluído" ->
+                    case "Finalizada" ->
                             "#d03939";
 
                     case "Recusada" ->
@@ -723,11 +765,13 @@ public class ControladorTelaMinhasDoacoes {
                  "solicitada" ->
                     "Solicitada";
 
-            case "concluido",
+            case "finalizada",
+                 "finalizado",
+                 "concluido",
                  "concluida",
                  "doado",
                  "doada" ->
-                    "Concluído";
+                    "Finalizada";
 
             case "recusado",
                  "recusada" ->

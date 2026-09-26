@@ -53,6 +53,11 @@ public class ControladorTelaMinhasSolicitacoes {
             whatsapp.setOnAction(evento -> abrirWhatsAppDoDoador(pedido));
             card.getChildren().add(new HBox(whatsapp));
         }
+        if (!pedido.getProperty("motivoEncerramento", "").isBlank()) {
+            Label motivo = new Label("Motivo: " + pedido.getProperty("motivoEncerramento"));
+            motivo.setWrapText(true);
+            card.getChildren().add(motivo);
+        }
         card.setStyle("-fx-padding: 18; -fx-border-color: #cce7cf; -fx-border-radius: 10;");
         return card;
     }
@@ -88,6 +93,8 @@ public class ControladorTelaMinhasSolicitacoes {
     private String statusLegivel(String status) {
         return switch (status) {
             case "Aceita" -> "Aceita";
+            case "Finalizada" -> "Finalizada";
+            case "Cancelada" -> "Cancelada";
             case "Recusada" -> "Recusada";
             default -> "Solicitada";
         };

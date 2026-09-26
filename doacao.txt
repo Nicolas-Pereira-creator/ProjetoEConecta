@@ -4,3 +4,4 @@
 9df08d19-e5ec-4b47-9d03-6275794cc004;Kit de livros escolares;Livros;Reservada;12;OTIMO;MG;Nova Esperanca;CEP 14960000 - Rua do Colegio, nº 78;Sem contato;;11144477735
 bdb210a1-e58f-4754-9a41-4551b5df3005;Mesa pequena de madeira;Moveis;Reservada;1;BOM;MG;Pocos de Caldas;CEP 37701000 - Rua Verde, nº 310;Sem contato;;39053344705
 c7c3df1b-91c9-4458-9a12-1e72f509e006;Monitor antigo funcionando;Eletrônicos;Recusada;1;SINAIS_DE_USO;MG;Pouso Alegre;CEP 37550000 - Rua Comendador, nº 22;Sem contato;;10000000019
+05c3056f-64ca-4e29-8db9-396353efcd76;Doa-se cadeira para escritório.;Móveis;Finalizada;1;OTIMO;MG;Santa Rita do Sapucaí;CEP 37538000 - Rua Padre Bertollo, nº 353 - Prodmec;;dados/doacoes/05c3056f-64ca-4e29-8db9-396353efcd76/fotos/e7572b72-7772-4861-a958-2ea7e37b8e5a.jpeg;70003662659

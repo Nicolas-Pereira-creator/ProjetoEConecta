@@ -37,7 +37,8 @@ public class ControladorTelaSolicitarRecurso {
         botaoSolicitar.setText("Solicitar");
         textoCategoria.setText("Categoria: " + doacao.categoria());
         textoQuantidade.setText("Quantidade: " + doacao.quantidade());
-        textoEndereco.setText("Endereço: " + (doacao.endereco().isBlank() ? "" : doacao.endereco() + " - ") + doacao.localizacao());
+        textoEndereco.setText("CEP: " + (doacao.cep().isBlank() ? "Não informado" : doacao.cep())
+                + "\nCidade: " + (doacao.cidade() == null || doacao.cidade().isBlank() ? "Não informada" : doacao.cidade()));
         textoContato.setText("Contato liberado após aprovação do doador.");
         textoDoador.setText("Doador: Não informado");
         try {

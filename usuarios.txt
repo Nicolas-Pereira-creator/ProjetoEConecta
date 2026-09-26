@@ -3,3 +3,5 @@ Carlos Lima;carlos.admin@econecta.com;(35) 999222333;16899535009;admin123;pf;use
 Ana Souza;ana.souza@econecta.com;(35) 999333444;11144477735;senha123;pf;usercomum;Santa Barbara
 Joao Pedro;joao.pedro@econecta.com;(35) 999444555;39053344705;senha123;pf;usercomum;Nova Esperanca
 Laura Costa;laura.costa@econecta.com;(35) 997036694;10000000019;senha123;pf;usercomum;Pocos de Caldas
+Flávia;flaviacarolinah123@gmail.com;(35) 998884233;70003662659;12345;pf;usercomum;Santa Rita do Sapucaí
+Sophia;sophiarollo70@gmail.com;(35) 987081006;14443727698;12345;pf;usercomum;Baependi

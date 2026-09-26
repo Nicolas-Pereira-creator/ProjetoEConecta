@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<MenuButton text="Entrega" accessibleText="Atualizar entrega da doação"
+ xmlns:fx="http://javafx.com/fxml/1" style="-fx-background-color: #dff3e2; -fx-text-fill: black; -fx-background-radius: 8; -fx-cursor: hand;">
+ <items>
+  <MenuItem fx:id="finalizar" text="Confirmar entrega"/>
+  <MenuItem fx:id="cancelarReserva" text="Cancelar reserva"/>
+  <MenuItem fx:id="cancelarDoacao" text="Cancelar doação"/>
+  <MenuItem fx:id="disponibilizar" text="Disponibilizar novamente"/>
+ </items>
+</MenuButton>
