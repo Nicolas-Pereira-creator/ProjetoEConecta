@@ -29,19 +29,26 @@
                 <Label fx:id="mensagemAprovacao" wrapText="true"/>
             </VBox>
 
-            <GridPane hgap="26" vgap="20">
+            <GridPane hgap="26" vgap="8">
                 <columnConstraints>
                     <ColumnConstraints percentWidth="30" hgrow="ALWAYS"/>
                     <ColumnConstraints percentWidth="48" hgrow="ALWAYS"/>
                     <ColumnConstraints percentWidth="22" hgrow="ALWAYS"/>
                 </columnConstraints>
 
-                <VBox spacing="6" GridPane.columnIndex="0">
-                    <HBox spacing="0">
-                        <Label fx:id="tituloFotos" text="Adicione fotos à sua doação" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+                <HBox GridPane.columnIndex="0" GridPane.rowIndex="0"  spacing="0">
+                        <Label fx:id="tituloFotos" text="Adicione fotos para apresentar os itens disponíveis para doação." wrapText="true" minWidth="0" HBox.hgrow="ALWAYS" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
                         <Label fx:id="tituloFotosAsterisco" text="*" style="-fx-text-fill: #d00000; -fx-font-weight: bold; -fx-font-size: 15px;"/>
                     </HBox>
-                    <Button fx:id="botaoAdicionarFotos" onAction="#onAdicionarFotosClick" onDragOver="#onFotosDragOver" onDragDropped="#onFotosDragDropped" maxWidth="Infinity" prefHeight="155" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10; -fx-cursor: hand;">
+                <HBox GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.valignment="BOTTOM" spacing="0">
+                            <Label text="Categoria" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+                            <Label text="*" style="-fx-text-fill: #d00000; -fx-font-weight: bold; -fx-font-size: 15px;"/>
+                        </HBox>
+                <HBox GridPane.columnIndex="2" GridPane.rowIndex="0" GridPane.valignment="BOTTOM" spacing="0">
+                            <Label text="Quantidade" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+                            <Label text="*" style="-fx-text-fill: #d00000; -fx-font-weight: bold; -fx-font-size: 15px;"/>
+                        </HBox>
+                <Button GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.rowSpan="3" GridPane.fillHeight="true" fx:id="botaoAdicionarFotos" onAction="#onAdicionarFotosClick" onDragOver="#onFotosDragOver" onDragDropped="#onFotosDragDropped" maxWidth="Infinity" prefHeight="155" maxHeight="Infinity" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10; -fx-cursor: hand;">
                         <graphic>
                             <VBox alignment="CENTER" mouseTransparent="true">
                                 <Label text="Clique para adicionar fotos" style="-fx-text-fill: blue; -fx-font-size: 12px;"/>
@@ -49,38 +56,16 @@
                             </VBox>
                         </graphic>
                     </Button>
-                    <Label text="Fotos reais ajudam a gerar mais confiança." wrapText="true" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
-                </VBox>
-
-                <GridPane hgap="18" vgap="10" GridPane.columnIndex="1" GridPane.columnSpan="2">
-                    <columnConstraints>
-                        <ColumnConstraints percentWidth="64" hgrow="ALWAYS"/>
-                        <ColumnConstraints percentWidth="36" hgrow="ALWAYS"/>
-                    </columnConstraints>
-                    <VBox spacing="5" GridPane.columnIndex="0">
-                        <HBox spacing="0">
-                            <Label text="Categoria" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
-                            <Label text="*" style="-fx-text-fill: #d00000; -fx-font-weight: bold; -fx-font-size: 15px;"/>
-                        </HBox>
-                        <TextField fx:id="campoCategoria" accessibleText="Categoria" prefHeight="38" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;"/>
-                    </VBox>
-                    <VBox spacing="5" GridPane.columnIndex="1">
-                        <HBox spacing="0">
-                            <Label text="Quantidade" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
-                            <Label text="*" style="-fx-text-fill: #d00000; -fx-font-weight: bold; -fx-font-size: 15px;"/>
-                        </HBox>
-                        <TextField fx:id="campoQuantidade" accessibleText="Quantidade" prefHeight="38" maxWidth="150" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;"/>
-                    </VBox>
-                    <VBox spacing="5" GridPane.rowIndex="1" GridPane.columnSpan="2">
-                        <HBox spacing="0">
+                <ComboBox GridPane.columnIndex="1" GridPane.rowIndex="1"  fx:id="campoCategoria" accessibleText="Categoria" prefHeight="38" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;" promptText="Selecione a categoria" editable="false"/>
+                <TextField GridPane.columnIndex="2" GridPane.rowIndex="1"  fx:id="campoQuantidade" accessibleText="Quantidade" prefHeight="38" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10;"/>
+                <HBox GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="2" spacing="0">
                             <Label text="Descrição" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
                             <Label text="*" style="-fx-text-fill: #d00000; -fx-font-weight: bold; -fx-font-size: 15px;"/>
                         </HBox>
-                        <TextArea fx:id="campoDescricao" accessibleText="Descrição" wrapText="true" prefHeight="82" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10; -fx-control-inner-background: white;"/>
-                    </VBox>
-                </GridPane>
+                <TextArea GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="2" fx:id="campoDescricao" accessibleText="Descrição" wrapText="true" prefHeight="82" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #777; -fx-border-radius: 11; -fx-background-radius: 11; -fx-padding: 8 10; -fx-control-inner-background: white;"/>
+                <Label GridPane.columnIndex="0" GridPane.rowIndex="4"  text="Fotos reais ajudam a gerar mais confiança." wrapText="true" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
 
-                <VBox spacing="8" GridPane.rowIndex="1" GridPane.columnSpan="3">
+                <VBox spacing="8" GridPane.rowIndex="5" GridPane.columnSpan="3" style="-fx-padding: 12 0 0 0;">
                     <HBox spacing="0">
                         <Label text="Estado do item" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
                         <Label text="*" style="-fx-text-fill: #d00000; -fx-font-weight: bold; -fx-font-size: 15px;"/>
@@ -103,7 +88,7 @@
                     </GridPane>
                 </VBox>
 
-                <VBox spacing="10" GridPane.rowIndex="2" GridPane.columnSpan="3">
+                <VBox spacing="10" GridPane.rowIndex="6" GridPane.columnSpan="3" style="-fx-padding: 12 0 0 0;">
                     <Label text="Informe a localização de onde encontra-se a doação:" style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
                     <GridPane hgap="10" vgap="10">
                         <columnConstraints>

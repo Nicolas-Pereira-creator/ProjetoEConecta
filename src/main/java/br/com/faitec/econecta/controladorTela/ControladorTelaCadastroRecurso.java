@@ -33,7 +33,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class ControladorTelaCadastroRecurso {
-    @FXML private TextField campoCategoria;
+    @FXML private javafx.scene.control.ComboBox<String> campoCategoria;
     @FXML private TextField campoQuantidade;
     @FXML private javafx.scene.control.ComboBox<String> campoStatus;
     @FXML private javafx.scene.control.ComboBox<br.com.faitec.econecta.cadastros.Doacao> doacoesPendentes;
@@ -58,9 +58,10 @@ public class ControladorTelaCadastroRecurso {
         etapasCadastro.setManaged(false);
         painelAprovacao.setVisible(true);
         painelAprovacao.setManaged(true);
-        for (TextField campo : List.of(campoCategoria, campoQuantidade, campoEstadoEndereco,
+        for (TextField campo : List.of(campoQuantidade, campoEstadoEndereco,
                 campoCidade, campoEndereco, campoContato, campoCep, campoRua, campoNumero,
                 campoComplemento)) campo.setEditable(false);
+        campoCategoria.setDisable(true);
         campoDescricao.setEditable(false);
         estadoItem.getToggles().forEach(t -> ((javafx.scene.Node)t).setDisable(true));
         campoStatus.getItems().setAll("Em análise", "Disponível", "Recusada");
@@ -95,7 +96,7 @@ public class ControladorTelaCadastroRecurso {
 
     private void exibirDoacao(br.com.faitec.econecta.cadastros.Doacao d) {
         doacaoSelecionada = d;
-        campoCategoria.setText(d == null ? "" : d.categoria());
+        campoCategoria.setValue(d == null ? "" : d.categoria());
         campoQuantidade.setText(d == null ? "" : Integer.toString(d.quantidade()));
         campoDescricao.setText(d == null ? "" : d.descricao());
         campoEstadoEndereco.setText(d == null ? "" : d.estadoEndereco());
@@ -163,8 +164,9 @@ public class ControladorTelaCadastroRecurso {
     @FXML
     private void initialize() {
         var dados = RascunhoDoacao.atual;
+        campoCategoria.getItems().setAll(br.com.faitec.econecta.apoio.CategoriasDoacao.OPCOES);
         configurarFormatacaoCampos();
-        campoCategoria.setText(dados.categoria);
+        campoCategoria.setValue(campoCategoria.getItems().contains(dados.categoria) ? dados.categoria : null);
         campoQuantidade.setText(dados.quantidade);
         campoDescricao.setText(dados.descricao);
         campoStatus.getItems().setAll("Em análise");
@@ -322,7 +324,7 @@ public class ControladorTelaCadastroRecurso {
     private void onContinuarClick() throws IOException {
         if (modoAprovacao) { salvarStatus(); return; }
         var dados = RascunhoDoacao.atual;
-        dados.categoria = campoCategoria.getText().trim();
+        dados.categoria = campoCategoria.getValue() == null ? "" : campoCategoria.getValue();
         dados.quantidade = campoQuantidade.getText().trim();
         dados.descricao = campoDescricao.getText().trim();
         dados.estadoItem = estadoItem.getSelectedToggle() == null ? "" : estadoItem.getSelectedToggle().getUserData().toString();
