@@ -8,7 +8,7 @@ public final class ValidacaoUsuario {
 
     public static void validar(Usuario usuario, List<Usuario> existentes, int indiceIgnorado) {
         validarTexto(usuario.getNome(), "Nome", 4, 15);
-        validarTexto(usuario.getCidade(), "Cidade", 1, 5);
+        validarTexto(usuario.getCidade(), "Cidade", 5, Integer.MAX_VALUE);
         String email = usuario.getEmail();
         if (email == null || !email.matches("[^\\s@;]+@[^\\s@;]+\\.[^\\s@;]+"))
             throw new IllegalArgumentException("Informe um e-mail válido.");
