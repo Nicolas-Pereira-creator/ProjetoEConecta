@@ -152,9 +152,10 @@ public class ControladorTelaHomePage {
 
             preencherFiltro(
                     filtroCategoria,
-                    "Categoria",
-                    doacoes.stream()
-                            .map(Doacao::categoria)
+                    "Todas as categorias",
+                    java.util.stream.Stream.concat(
+                            br.com.faitec.econecta.apoio.CategoriasDoacao.OPCOES.stream(),
+                            doacoes.stream().map(Doacao::categoria))
                             .toList()
             );
 
@@ -242,7 +243,7 @@ public class ControladorTelaHomePage {
                 || filtro
                 .getSelectionModel()
                 .getSelectedIndex() <= 0
-                || filtro.getValue().equals(valor);
+                || normalizar(filtro.getValue()).equals(normalizar(valor));
     }
 
     private void atualizarCards() {
