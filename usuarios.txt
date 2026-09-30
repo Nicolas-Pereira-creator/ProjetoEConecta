@@ -1,7 +1,9 @@
 Marina Silva;marina.admin@econecta.com;(35) 997670342;52998224725;admin123;pf;useradmin;Pouso Alegre
-Carlos Lima;carlos.admin@econecta.com;(35) 999222333;16899535009;admin123;pf;useradmin;Belo Horizonte
-Ana Souza;ana.souza@econecta.com;(35) 999333444;11144477735;senha123;pf;usercomum;Santa Barbara
-Joao Pedro;joao.pedro@econecta.com;(35) 999444555;39053344705;senha123;pf;usercomum;Nova Esperanca
-Laura Costa;laura.costa@econecta.com;(35) 997036694;10000000019;senha123;pf;usercomum;Pocos de Caldas
-Flávia;flaviacarolinah123@gmail.com;(35) 998884233;70003662659;12345;pf;usercomum;Santa Rita do Sapucaí
-Sophia;sophiarollo70@gmail.com;(35) 987081006;14443727698;12345;pf;usercomum;Baependi
+Beatriz Almeida;beatriz.almeida@econecta.com;(35) 900000000;82746193078;usuario123;pf;usercomum;Pouso Alegre
+Rafael Santos;rafael.santos@econecta.com;(35) 900000001;82746206749;usuario123;pf;usercomum;Santa Rita do Sapucaí
+Camila Rocha;camila.rocha@econecta.com;(35) 900000002;82746220490;usuario123;pf;usercomum;Itajubá
+Lucas Oliveira;lucas.oliveira@econecta.com;(35) 900000003;82746234106;usuario123;pf;usercomum;Pouso Alegre
+Juliana Mendes;juliana.mendes@econecta.com;(35) 900000004;82746247852;usuario123;pf;usercomum;Conceição dos Ouros
+Bruno Ferreira;bruno.ferreira@econecta.com;(35) 900000005;82746261502;usuario123;pf;usercomum;Baependi
+Sofia Ribeiro;sofia.ribeiro@econecta.com;(35) 900000006;82746275201;usuario123;pf;usercomum;Itajubá
+Diego Martins;diego.martins@econecta.com;(35) 900000007;82746288966;usuario123;pf;usercomum;Santa Rita do Sapucaí
